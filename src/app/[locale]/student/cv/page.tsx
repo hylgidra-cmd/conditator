@@ -111,10 +111,10 @@ export default async function StudentCvPage({
           <div aria-hidden className={styles.heroScrim} />
           <div className="relative z-10 flex min-h-[152px] flex-col justify-center px-6 py-6 sm:min-h-[178px] sm:px-10 lg:min-h-[196px] lg:px-12">
             <div className="max-w-xl">
-              <h1 className="text-[28px] leading-[1.14] font-extrabold tracking-tight text-[#0b2017] sm:text-[36px] lg:text-[40px] dark:text-[#f4fbf8]">
+              <h1 className="text-[28px] leading-[1.14] font-extrabold tracking-tight text-[#161210] sm:text-[36px] lg:text-[40px] dark:text-[#fbf7f4]">
                 {tStudio("heroTitle")}
               </h1>
-              <p className="mt-2 text-sm font-medium text-[#47675a] sm:text-base dark:text-[#9ec5b4]">
+              <p className="mt-2 text-sm font-medium text-[#5b5653] sm:text-base dark:text-[#c3afa0]">
                 {tStudio("heroSubtitle")}
               </p>
             </div>

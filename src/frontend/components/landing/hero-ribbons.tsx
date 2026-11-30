@@ -122,23 +122,23 @@ export function HeroRibbons() {
       >
         <defs>
           <linearGradient id="heroRibbonFull1" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#04593b" stopOpacity="0.96" />
-            <stop offset="22%" stopColor="#10b981" stopOpacity="0.82" />
-            <stop offset="50%" stopColor="#34d399" stopOpacity="0.62" />
-            <stop offset="78%" stopColor="#10b981" stopOpacity="0.82" />
-            <stop offset="100%" stopColor="#04593b" stopOpacity="0.96" />
+            <stop offset="0%" stopColor="#9a3412" stopOpacity="0.96" />
+            <stop offset="22%" stopColor="#f05a12" stopOpacity="0.84" />
+            <stop offset="50%" stopColor="#ff8a3d" stopOpacity="0.64" />
+            <stop offset="78%" stopColor="#f05a12" stopOpacity="0.84" />
+            <stop offset="100%" stopColor="#9a3412" stopOpacity="0.96" />
           </linearGradient>
           <linearGradient id="heroRibbonFull2" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#34d399" stopOpacity="0.58" />
-            <stop offset="30%" stopColor="#6ee7b7" stopOpacity="0.45" />
-            <stop offset="50%" stopColor="#a7f3d0" stopOpacity="0.48" />
-            <stop offset="70%" stopColor="#6ee7b7" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#34d399" stopOpacity="0.58" />
+            <stop offset="0%" stopColor="#ff7a29" stopOpacity="0.58" />
+            <stop offset="30%" stopColor="#ffb07a" stopOpacity="0.46" />
+            <stop offset="50%" stopColor="#ffd4b0" stopOpacity="0.5" />
+            <stop offset="70%" stopColor="#ffb07a" stopOpacity="0.46" />
+            <stop offset="100%" stopColor="#ff7a29" stopOpacity="0.58" />
           </linearGradient>
           <linearGradient id="heroRibbonRim" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#ecfdf5" stopOpacity="0.35" />
-            <stop offset="50%" stopColor="#ffffff" stopOpacity="0.85" />
-            <stop offset="100%" stopColor="#ecfdf5" stopOpacity="0.35" />
+            <stop offset="0%" stopColor="#fff4eb" stopOpacity="0.35" />
+            <stop offset="50%" stopColor="#ffffff" stopOpacity="0.88" />
+            <stop offset="100%" stopColor="#fff4eb" stopOpacity="0.35" />
           </linearGradient>
         </defs>
 

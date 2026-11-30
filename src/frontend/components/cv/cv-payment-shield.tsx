@@ -256,7 +256,7 @@ export function CvPaymentShield({
 
         {/* Skrinshot / Fokus yo'qolishi / Ekran yozish aniqlanganda chiqadigan qora qalqon */}
         {blackout ? (
-          <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-[#041410]/98 p-6 text-center text-white backdrop-blur-xl">
+          <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-[#0e0b09]/98 p-6 text-center text-white backdrop-blur-xl">
             <div className="flex size-14 items-center justify-center rounded-2xl border border-emerald-400/35 bg-emerald-500/15 text-2xl">
               {"🔒"}
             </div>

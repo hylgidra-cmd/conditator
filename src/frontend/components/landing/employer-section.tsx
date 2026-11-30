@@ -35,10 +35,10 @@ export async function EmployerSection({ userRole }: { userRole?: Role }) {
       >
         <defs>
           <linearGradient id="empBandSweep" x1="0%" y1="50%" x2="100%" y2="50%">
-            <stop offset="0%" stopColor="#10b981" stopOpacity="0" />
-            <stop offset="30%" stopColor="#34d399" stopOpacity="0.22" />
-            <stop offset="70%" stopColor="#6ee7b7" stopOpacity="0.3" />
-            <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
+            <stop offset="0%" stopColor="#f05a12" stopOpacity="0" />
+            <stop offset="30%" stopColor="#ff7a29" stopOpacity="0.24" />
+            <stop offset="70%" stopColor="#ffb07a" stopOpacity="0.32" />
+            <stop offset="100%" stopColor="#f05a12" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path
@@ -70,7 +70,7 @@ export async function EmployerSection({ userRole }: { userRole?: Role }) {
             <div className="mt-7">
               <Link
                 href={ctaHref}
-                className="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-base font-bold text-[#042c1e] shadow-[0_14px_30px_-8px_rgba(0,0,0,0.45)] transition-all hover:-translate-y-0.5 hover:bg-[#ecfdf5]"
+                className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#ff7a29] via-[#f05a12] to-[#d94808] px-7 py-3.5 text-base font-bold text-white shadow-[0_14px_30px_-8px_rgba(240,90,18,0.62)] transition-all hover:-translate-y-0.5 hover:brightness-110"
               >
                 <span>{t("cta")}</span>
                 <ArrowRightIcon size={18} />

@@ -4,9 +4,8 @@ import { useEffect, useRef } from "react";
 import styles from "./sections.module.css";
 
 /**
- * Pure infinite-resolution vector 3D extruded emerald optical crystal block
- * housing the official faceted CANDIDATOR 'C' mark — razor-sharp at any DPI/zoom,
- * zero raster blur or fog.
+ * Pure infinite-resolution vector 3D extruded obsidian & solar-orange optical crystal block
+ * housing the official CANDIDATOR 'C' + orange necktie emblem — razor-sharp at any DPI/zoom.
  */
 function CrystalCBlockSvg() {
   return (
@@ -15,78 +14,71 @@ function CrystalCBlockSvg() {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden
-      className="pointer-events-none size-46 select-none drop-shadow-[0_24px_34px_rgba(2,28,19,0.52)] sm:size-54 lg:size-[232px]"
+      className="pointer-events-none size-46 select-none drop-shadow-[0_24px_34px_rgba(18,8,4,0.6)] sm:size-54 lg:size-[232px]"
     >
       <defs>
         {/* 3D Extruded Right/Bottom Crystal Glass Side-Wall Gradient */}
         <linearGradient id="ctaCubeSideWall" x1="185" y1="36" x2="246" y2="236" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#ecfdf5" stopOpacity="0.92" />
-          <stop offset="22%" stopColor="#6ee7b7" stopOpacity="0.82" />
-          <stop offset="56%" stopColor="#10b981" stopOpacity="0.78" />
-          <stop offset="84%" stopColor="#a7f3d0" stopOpacity="0.9" />
+          <stop offset="0%" stopColor="#fff4eb" stopOpacity="0.92" />
+          <stop offset="22%" stopColor="#ffb07a" stopOpacity="0.82" />
+          <stop offset="56%" stopColor="#f05a12" stopOpacity="0.8" />
+          <stop offset="84%" stopColor="#ffd4b0" stopOpacity="0.9" />
           <stop offset="100%" stopColor="#ffffff" stopOpacity="0.95" />
         </linearGradient>
 
-        {/* Front Emerald Optical Crystal Face Gradient */}
+        {/* Front Obsidian-Amber Optical Crystal Face Gradient */}
         <linearGradient id="ctaCubeFrontFace" x1="56" y1="38" x2="205" y2="235" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#34d399" />
-          <stop offset="38%" stopColor="#10b981" />
-          <stop offset="76%" stopColor="#059669" />
-          <stop offset="100%" stopColor="#046c4e" />
+          <stop offset="0%" stopColor="#ff8a3d" />
+          <stop offset="38%" stopColor="#f05a12" />
+          <stop offset="76%" stopColor="#b83b07" />
+          <stop offset="100%" stopColor="#5c1c05" />
         </linearGradient>
 
-        {/* Inner Recessed Emerald Chamber Depth */}
+        {/* Inner Recessed Obsidian Crystal Chamber Depth */}
         <linearGradient id="ctaCubeInnerChamber" x1="68" y1="54" x2="196" y2="222" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#10b981" stopOpacity="0.95" />
-          <stop offset="52%" stopColor="#05875e" stopOpacity="0.96" />
-          <stop offset="100%" stopColor="#034d35" stopOpacity="0.98" />
+          <stop offset="0%" stopColor="#261712" stopOpacity="0.96" />
+          <stop offset="55%" stopColor="#16110f" stopOpacity="0.98" />
+          <stop offset="100%" stopColor="#0d0a09" stopOpacity="0.99" />
         </linearGradient>
 
         {/* Glossy Top-Left Specular Glass Reflection Across Crystal Face */}
         <linearGradient id="ctaCubeGlassSheen" x1="60" y1="36" x2="170" y2="155" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.52" />
-          <stop offset="42%" stopColor="#d1fae5" stopOpacity="0.18" />
-          <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.46" />
+          <stop offset="42%" stopColor="#ffe4cf" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="#f05a12" stopOpacity="0" />
         </linearGradient>
 
         {/* Outer Bevel Rim Specular Highlight */}
         <linearGradient id="ctaCubeRimOuter" x1="48" y1="32" x2="222" y2="242" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="35%" stopColor="#a7f3d0" />
-          <stop offset="70%" stopColor="#34d399" />
-          <stop offset="100%" stopColor="#ecfdf5" />
+          <stop offset="35%" stopColor="#ffd4b0" />
+          <stop offset="70%" stopColor="#ff7a29" />
+          <stop offset="100%" stopColor="#fff4eb" />
         </linearGradient>
 
-        {/* 3D Extruded Side Depth of the White 'C' Mark */}
-        <linearGradient id="ctaCExtrude" x1="95" y1="75" x2="195" y2="205" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#d1fae5" />
-          <stop offset="55%" stopColor="#a7f3d0" />
-          <stop offset="100%" stopColor="#6ee7b7" />
-        </linearGradient>
-
-        {/* Pure Crisp Diamond-White Front & Top Facets of CANDIDATOR 'C' */}
-        <linearGradient id="ctaCFrontTop" x1="95" y1="72" x2="185" y2="145" gradientUnits="userSpaceOnUse">
+        {/* Pure Crisp Metallic-White 'C' Ring */}
+        <linearGradient id="ctaCMetal" x1="18" y1="12" x2="88" y2="92" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="100%" stopColor="#f0fdf4" />
-        </linearGradient>
-        <linearGradient id="ctaCFrontLeft" x1="88" y1="95" x2="142" y2="205" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="100%" stopColor="#ecfdf5" />
-        </linearGradient>
-        <linearGradient id="ctaCFrontBottom" x1="95" y1="158" x2="188" y2="208" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#f8fafc" />
-          <stop offset="100%" stopColor="#d1fae5" />
+          <stop offset="50%" stopColor="#f5ece6" />
+          <stop offset="100%" stopColor="#d6c8be" />
         </linearGradient>
 
-        {/* Crisp Shadow Cast by the 3D White 'C' onto the Inner Emerald Chamber */}
+        {/* Official Solar-Orange Necktie Gradient */}
+        <linearGradient id="ctaTieOrange" x1="50" y1="26" x2="50" y2="92" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#ff944d" />
+          <stop offset="45%" stopColor="#ff6b1a" />
+          <stop offset="100%" stopColor="#d94404" />
+        </linearGradient>
+
+        {/* Crisp Shadow Cast by the 3D Emblem onto the Inner Obsidian Chamber */}
         <filter id="ctaCShadow" x="-15%" y="-15%" width="135%" height="135%">
-          <feDropShadow dx="5" dy="7" stdDeviation="4.5" floodColor="#022c1e" floodOpacity="0.48" />
+          <feDropShadow dx="4" dy="6" stdDeviation="4.5" floodColor="#090503" floodOpacity="0.6" />
         </filter>
       </defs>
 
-      {/* Tilted 3D Perspective Group ( crisp vector math — zero bitmap blur! ) */}
+      {/* Tilted 3D Perspective Group (crisp vector math — zero bitmap blur!) */}
       <g transform="translate(140 140) rotate(9) skewX(-6) translate(-140 -140)">
-        {/* 1. Back/Right 3D Extruded Optical Crystal Side-Wall (offset +20px X, +10px Y) */}
+        {/* 1. Back/Right 3D Extruded Optical Crystal Side-Wall */}
         <rect
           x="68"
           y="46"
@@ -94,18 +86,18 @@ function CrystalCBlockSvg() {
           height="182"
           rx="36"
           fill="url(#ctaCubeSideWall)"
-          stroke="#ecfdf5"
+          stroke="#fff4eb"
           strokeOpacity="0.82"
           strokeWidth="1.6"
         />
 
-        {/* Internal Glass Corner Refraction Ribs Connecting Front & Back Crystal Faces */}
+        {/* Internal Glass Corner Refraction Ribs */}
         <line x1="196" y1="44" x2="216" y2="54" stroke="#ffffff" strokeOpacity="0.78" strokeWidth="2" strokeLinecap="round" />
-        <line x1="212" y1="72" x2="232" y2="82" stroke="#a7f3d0" strokeOpacity="0.65" strokeWidth="1.8" strokeLinecap="round" />
+        <line x1="212" y1="72" x2="232" y2="82" stroke="#ffd4b0" strokeOpacity="0.65" strokeWidth="1.8" strokeLinecap="round" />
         <line x1="212" y1="192" x2="232" y2="202" stroke="#ffffff" strokeOpacity="0.82" strokeWidth="2.2" strokeLinecap="round" />
-        <line x1="188" y1="216" x2="208" y2="226" stroke="#a7f3d0" strokeOpacity="0.72" strokeWidth="1.8" strokeLinecap="round" />
+        <line x1="188" y1="216" x2="208" y2="226" stroke="#ffd4b0" strokeOpacity="0.72" strokeWidth="1.8" strokeLinecap="round" />
 
-        {/* 2. Front Beveled Emerald Optical Crystal Slab */}
+        {/* 2. Front Beveled Solar-Orange Optical Crystal Slab */}
         <rect
           x="48"
           y="36"
@@ -117,7 +109,7 @@ function CrystalCBlockSvg() {
           strokeWidth="2.6"
         />
 
-        {/* 3. Recessed Inner Crystal Chamber with Crisp Inner Bevel Rim */}
+        {/* 3. Recessed Inner Obsidian Crystal Chamber with Crisp Orange-Amber Bevel */}
         <rect
           x="60"
           y="48"
@@ -125,8 +117,8 @@ function CrystalCBlockSvg() {
           height="158"
           rx="27"
           fill="url(#ctaCubeInnerChamber)"
-          stroke="#a7f3d0"
-          strokeOpacity="0.55"
+          stroke="#ffb07a"
+          strokeOpacity="0.58"
           strokeWidth="1.4"
         />
 
@@ -136,39 +128,32 @@ function CrystalCBlockSvg() {
           fill="url(#ctaCubeGlassSheen)"
         />
 
-        {/* 5. Official CANDIDATOR 3D Faceted Hexagon 'C' Emblem (100% Vector, Pure Crisp White!) */}
+        {/* 5. Official CANDIDATOR C + Solar Orange Necktie Vector Emblem */}
         <g transform="translate(65 62) scale(1.32)" filter="url(#ctaCShadow)">
-          {/* 3D Right Extrusion Depth Wall of 'C' (+4.5px X, +2.5px Y) */}
+          {/* Crisp sculpted 'C' ring */}
           <path
-            d="M54.5 9.5 L90.5 30.5 L73.5 40.5 L54.5 29.5 L35.5 40.5 L35.5 64.5 L54.5 75.5 L73.5 64.5 L90.5 74.5 L54.5 95.5 L18.5 74.5 L18.5 30.5 Z"
-            fill="url(#ctaCExtrude)"
-          />
-
-          {/* Main Pure-White Faceted Hexagon 'C' Body */}
-          <path
-            d="M50 7 L86 28 L69 38 L50 27 L31 38 L31 62 L50 73 L69 62 L86 72 L50 93 L14 72 L14 28 Z"
-            fill="url(#ctaCFrontLeft)"
-          />
-          {/* Top Bright Diamond-White Facet */}
-          <path
-            d="M50 7 L86 28 L69 38 L50 27 L14 28 Z"
-            fill="url(#ctaCFrontTop)"
-          />
-          {/* Left Vertical Crisp White Facet */}
-          <path
-            d="M14 28 L31 38 L31 62 L14 72 Z"
-            fill="#ffffff"
-          />
-          {/* Bottom Mint-Tinted White Facet */}
-          <path
-            d="M50 73 L69 62 L86 72 L50 93 L14 72 L31 62 Z"
-            fill="url(#ctaCFrontBottom)"
-          />
-          {/* Razor-Sharp Specular Edge Outline on 'C' */}
-          <path
-            d="M50 7 L86 28 L69 38 L50 27 L31 38 L31 62 L50 73 L69 62 L86 72 L50 93 L14 72 L14 28 Z"
+            d="M 80 28 A 39 39 0 1 0 80 72 L 67 62 A 23 23 0 1 1 67 38 Z"
+            fill="url(#ctaCMetal)"
             stroke="#ffffff"
             strokeWidth="0.9"
+            strokeLinejoin="round"
+          />
+          {/* Vivid Solar Orange Necktie Knot */}
+          <path
+            d="M 43 27 C 43 24.5 57 24.5 57 27 L 54.5 38.5 H 45.5 Z"
+            fill="url(#ctaTieOrange)"
+            stroke="#ffd4b0"
+            strokeOpacity="0.7"
+            strokeWidth="0.8"
+            strokeLinejoin="round"
+          />
+          {/* Vivid Solar Orange Necktie Blade */}
+          <path
+            d="M 46 40.5 H 54 L 59.5 81 L 50 91.5 L 40.5 81 Z"
+            fill="url(#ctaTieOrange)"
+            stroke="#ffd4b0"
+            strokeOpacity="0.65"
+            strokeWidth="0.8"
             strokeLinejoin="round"
           />
         </g>
@@ -182,7 +167,7 @@ function CrystalCBlockSvg() {
         />
         <path
           d="M 186 217 C 204 217 213 206 213 188"
-          stroke="#ecfdf5"
+          stroke="#fff4eb"
           strokeWidth="2.4"
           strokeLinecap="round"
         />
@@ -193,11 +178,11 @@ function CrystalCBlockSvg() {
 
 /**
  * Section 6 Studio-3D Centerpiece:
- * - Infinite-resolution vector 3D beveled emerald crystal 'C' block (z-20)
+ * - Infinite-resolution vector 3D beveled obsidian & solar-orange crystal 'C' + tie block (z-20)
  * - Dual synchronized 60fps HTML5 Canvases (backCanvas z-10, frontCanvas z-30)
- *   rendering a 100% seamless closed 360° 3D diamond-emerald crystal torus ring,
- *   travelling golden-champagne caustics, 4-ray diamond lens flares, and two
- *   intersecting hairline golden-mint starlight orbits.
+ *   rendering a 100% seamless closed 360° 3D diamond-solar crystal torus ring,
+ *   travelling golden-amber caustics, 4-ray diamond lens flares, and two
+ *   intersecting hairline champagne-orange starlight orbits.
  */
 export function CtaOrbit() {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -241,10 +226,10 @@ export function CtaOrbit() {
       rg.addColorStop(0, "#ffffff");
       rg.addColorStop(
         0.24,
-        warm ? "rgba(254, 240, 138, 0.96)" : "rgba(167, 243, 208, 0.96)",
+        warm ? "rgba(254, 240, 138, 0.96)" : "rgba(255, 212, 176, 0.96)",
       );
-      rg.addColorStop(0.58, "rgba(52, 211, 153, 0.42)");
-      rg.addColorStop(1, "rgba(16, 185, 129, 0)");
+      rg.addColorStop(0.58, "rgba(255, 122, 41, 0.44)");
+      rg.addColorStop(1, "rgba(240, 90, 18, 0)");
       ctx.fillStyle = rg;
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);
@@ -302,7 +287,7 @@ export function CtaOrbit() {
         };
       };
 
-      // ---------- 1. Secondary Intersecting Hairline Golden-Mint Filaments ----------
+      // ---------- 1. Secondary Intersecting Hairline Golden-Amber Filaments ----------
       const drawFilament = (
         orx: number,
         ory: number,
@@ -331,19 +316,18 @@ export function CtaOrbit() {
         rx * 0.94,
         ry * 1.24,
         -0.58,
-        frontHalf ? "rgba(254, 240, 138, 0.48)" : "rgba(167, 243, 208, 0.38)",
+        frontHalf ? "rgba(254, 240, 138, 0.5)" : "rgba(255, 200, 156, 0.4)",
         1.15,
       );
       drawFilament(
         rx * 1.07,
         ry * 0.72,
         0.07,
-        frontHalf ? "rgba(253, 230, 138, 0.44)" : "rgba(110, 231, 183, 0.28)",
+        frontHalf ? "rgba(255, 198, 150, 0.46)" : "rgba(255, 138, 61, 0.3)",
         1.05,
       );
 
       // ---------- 2. Seamless 360° Closed 3D Crystal-Glass Torus Ring ----------
-      // Exact integer-pixel complementary clip (zero shadowBlur inside clip so zero shadow step!)
       ctx.save();
       const splitL = cx - 98;
       const splitR = cx + 98;
@@ -381,7 +365,7 @@ export function CtaOrbit() {
         });
       }
 
-      // Soft ambient emerald halo polygon (replaces shadowBlur so clip edges are 100% invisible!)
+      // Soft ambient solar-orange halo polygon
       ctx.beginPath();
       ctx.moveTo(glowOuterPts[0].x, glowOuterPts[0].y);
       for (let i = 1; i < M; i++) ctx.lineTo(glowOuterPts[i].x, glowOuterPts[i].y);
@@ -389,15 +373,15 @@ export function CtaOrbit() {
       ctx.moveTo(glowInnerPts[0].x, glowInnerPts[0].y);
       for (let i = M - 1; i >= 0; i--) ctx.lineTo(glowInnerPts[i].x, glowInnerPts[i].y);
       ctx.closePath();
-      ctx.fillStyle = "rgba(110, 231, 183, 0.14)";
+      ctx.fillStyle = "rgba(255, 138, 61, 0.16)";
       ctx.fill("evenodd");
 
       // Pass 2A: Closed 360° Extruded Lower Crystal Side-Wall
       const wallGrad = ctx.createLinearGradient(cx - rx, cy, cx + rx, cy);
-      wallGrad.addColorStop(0, "rgba(236, 253, 245, 0.62)");
-      wallGrad.addColorStop(0.24, "rgba(52, 211, 153, 0.36)");
-      wallGrad.addColorStop(0.55, "rgba(6, 95, 70, 0.44)");
-      wallGrad.addColorStop(0.82, "rgba(110, 231, 183, 0.48)");
+      wallGrad.addColorStop(0, "rgba(255, 244, 235, 0.62)");
+      wallGrad.addColorStop(0.24, "rgba(255, 138, 61, 0.38)");
+      wallGrad.addColorStop(0.55, "rgba(154, 52, 18, 0.46)");
+      wallGrad.addColorStop(0.82, "rgba(255, 176, 122, 0.5)");
       wallGrad.addColorStop(1, "rgba(255, 255, 255, 0.68)");
 
       ctx.beginPath();
@@ -410,7 +394,7 @@ export function CtaOrbit() {
       ctx.fillStyle = wallGrad;
       ctx.fill("evenodd");
 
-      // Pass 2B: Closed 360° Translucent Diamond-Emerald-Champagne Crystal Ring Face
+      // Pass 2B: Closed 360° Translucent Diamond-Solar-Champagne Crystal Ring Face
       const glassGrad = ctx.createLinearGradient(
         cx - rx,
         cy + ry * 0.5,
@@ -418,9 +402,9 @@ export function CtaOrbit() {
         cy - ry * 0.5,
       );
       glassGrad.addColorStop(0, "rgba(255, 255, 255, 0.8)");
-      glassGrad.addColorStop(0.18, "rgba(254, 243, 199, 0.52)");
-      glassGrad.addColorStop(0.48, "rgba(167, 243, 208, 0.36)");
-      glassGrad.addColorStop(0.76, "rgba(52, 211, 153, 0.44)");
+      glassGrad.addColorStop(0.18, "rgba(254, 243, 199, 0.54)");
+      glassGrad.addColorStop(0.48, "rgba(255, 196, 150, 0.38)");
+      glassGrad.addColorStop(0.76, "rgba(255, 122, 41, 0.46)");
       glassGrad.addColorStop(1, "rgba(255, 255, 255, 0.84)");
 
       ctx.beginPath();
@@ -443,7 +427,7 @@ export function CtaOrbit() {
         const pB = projectOrbit(cEnd, rx, ry, mainTilt);
         const cg = ctx.createLinearGradient(pA.x, pA.y, pB.x, pB.y);
         cg.addColorStop(0, "rgba(255, 255, 255, 0)");
-        cg.addColorStop(0.5, "rgba(254, 249, 195, 0.82)");
+        cg.addColorStop(0.5, "rgba(254, 249, 195, 0.85)");
         cg.addColorStop(1, "rgba(255, 255, 255, 0)");
 
         ctx.beginPath();
@@ -476,8 +460,8 @@ export function CtaOrbit() {
       };
 
       strokeClosed(outerPts, "rgba(255, 255, 255, 0.96)", 2.1);
-      strokeClosed(innerPts, "rgba(209, 250, 229, 0.86)", 1.5);
-      strokeClosed(wallPts, "rgba(167, 243, 208, 0.68)", 1.15);
+      strokeClosed(innerPts, "rgba(255, 224, 198, 0.86)", 1.5);
+      strokeClosed(wallPts, "rgba(255, 196, 150, 0.68)", 1.15);
 
       ctx.restore();
 
@@ -629,8 +613,8 @@ export function CtaOrbit() {
       aria-hidden
       className="relative mx-auto flex h-[260px] w-full max-w-[580px] items-center justify-center sm:h-[300px] lg:h-[325px]"
     >
-      {/* Luminous emerald-mint volumetric aura behind the 3D crystal sculpture */}
-      <div className="pointer-events-none absolute h-52 w-72 rounded-full bg-emerald-300/28 blur-3xl" />
+      {/* Luminous solar-orange volumetric aura behind the 3D crystal sculpture */}
+      <div className="pointer-events-none absolute h-52 w-72 rounded-full bg-[#ff6b1a]/30 blur-3xl" />
 
       {/* Back half of thick 3D crystal orbital ring & starlight filaments (behind C block) */}
       <canvas
@@ -638,7 +622,7 @@ export function CtaOrbit() {
         className="pointer-events-none absolute inset-0 z-10 h-full w-full"
       />
 
-      {/* Levitating Infinite-Resolution Vector 3D Emerald Crystal 'C' Block */}
+      {/* Levitating Infinite-Resolution Vector 3D Obsidian & Orange Crystal 'C' Block */}
       <div className={`${styles.ctaCubeFloat} relative z-20 select-none`}>
         <CrystalCBlockSvg />
       </div>

@@ -22,9 +22,9 @@ const ORBIT_ORBS: OrbitOrb[] = [
   { phase: 0.25, speed: 0.52, ring: "primary", radius: 5.8, flare: true, tint: "#fde047" },
   { phase: 1.5, speed: 0.46, ring: "primary", radius: 6.4, flare: true, tint: "#ffffff" },
   { phase: 2.75, speed: 0.54, ring: "primary", radius: 5.5, flare: true, tint: "#fbbf24" },
-  { phase: 4.15, speed: 0.44, ring: "primary", radius: 4.2, flare: false, tint: "#a7f3d0" },
+  { phase: 4.15, speed: 0.44, ring: "primary", radius: 4.2, flare: false, tint: "#ffd4b0" },
   { phase: 0.9, speed: 0.39, ring: "secondary", radius: 4.8, flare: true, tint: "#fef08a" },
-  { phase: 3.4, speed: 0.41, ring: "secondary", radius: 4.4, flare: false, tint: "#6ee7b7" },
+  { phase: 3.4, speed: 0.41, ring: "secondary", radius: 4.4, flare: false, tint: "#ffb07a" },
   { phase: 1.1, speed: 0.33, ring: "gold", radius: 3.4, flare: false, tint: "#fde68a" },
   { phase: 2.2, speed: 0.36, ring: "gold", radius: 3.0, flare: false, tint: "#fef08a" },
 ];
@@ -45,8 +45,8 @@ function drawLightOrb(
   const grad = ctx.createRadialGradient(x, y, 0, x, y, haloR);
   grad.addColorStop(0, "#ffffff");
   grad.addColorStop(0.24, tint);
-  grad.addColorStop(0.54, "rgba(16, 185, 129, 0.52)");
-  grad.addColorStop(1, "rgba(16, 185, 129, 0)");
+  grad.addColorStop(0.54, "rgba(255, 107, 26, 0.54)");
+  grad.addColorStop(1, "rgba(240, 90, 18, 0)");
   ctx.fillStyle = grad;
   ctx.beginPath();
   ctx.arc(x, y, haloR, 0, Math.PI * 2);
@@ -196,44 +196,44 @@ export function HeroStage({ studentAlt, employerAlt, globeAlt }: Props) {
         const lx = cx - width * 0.48;
         const rx = cx + width * 0.48;
 
-        // Pass 1: Ambient emerald glow halo
+        // Pass 1: Ambient solar-orange glow halo
         strokePass(
           1.0,
           2,
           frontHalf ? 24 : 13,
           frontHalf
             ? isSecondary
-              ? "rgba(16, 185, 129, 0.22)"
-              : "rgba(16, 185, 129, 0.32)"
-            : "rgba(16, 185, 129, 0.14)",
-          "rgba(16, 185, 129, 0.72)",
+              ? "rgba(255, 107, 26, 0.24)"
+              : "rgba(255, 107, 26, 0.34)"
+            : "rgba(240, 90, 18, 0.14)",
+          "rgba(255, 107, 26, 0.72)",
           frontHalf ? 18 : 8,
         );
 
-        // Pass 2: Deep forest-emerald 3D outer glass bevel edge
+        // Pass 2: Deep copper-orange 3D outer glass bevel edge
         const baseGrad = ctx.createLinearGradient(lx, cy, rx, cy);
-        baseGrad.addColorStop(0, frontHalf ? "rgba(6, 95, 70, 0.78)" : "rgba(6, 95, 70, 0.42)");
-        baseGrad.addColorStop(0.28, frontHalf ? "rgba(4, 120, 87, 0.94)" : "rgba(4, 120, 87, 0.56)");
-        baseGrad.addColorStop(0.52, frontHalf ? "rgba(5, 150, 105, 0.98)" : "rgba(5, 150, 105, 0.6)");
-        baseGrad.addColorStop(0.76, frontHalf ? "rgba(4, 120, 87, 0.94)" : "rgba(4, 120, 87, 0.56)");
-        baseGrad.addColorStop(1, frontHalf ? "rgba(6, 95, 70, 0.78)" : "rgba(6, 95, 70, 0.42)");
+        baseGrad.addColorStop(0, frontHalf ? "rgba(154, 52, 18, 0.78)" : "rgba(154, 52, 18, 0.42)");
+        baseGrad.addColorStop(0.28, frontHalf ? "rgba(217, 72, 12, 0.94)" : "rgba(217, 72, 12, 0.56)");
+        baseGrad.addColorStop(0.52, frontHalf ? "rgba(240, 90, 18, 0.98)" : "rgba(240, 90, 18, 0.6)");
+        baseGrad.addColorStop(0.76, frontHalf ? "rgba(217, 72, 12, 0.94)" : "rgba(217, 72, 12, 0.56)");
+        baseGrad.addColorStop(1, frontHalf ? "rgba(154, 52, 18, 0.78)" : "rgba(154, 52, 18, 0.42)");
 
         strokePass(
           1.0,
           0,
           frontHalf ? 15.5 : 9.2,
           baseGrad,
-          "rgba(4, 120, 87, 0.65)",
+          "rgba(240, 90, 18, 0.65)",
           frontHalf ? 10 : 4,
         );
 
-        // Pass 3: Luminous translucent emerald core body
+        // Pass 3: Luminous translucent solar-amber core body
         const coreGrad = ctx.createLinearGradient(lx, cy, rx, cy);
-        coreGrad.addColorStop(0, frontHalf ? "rgba(167, 243, 208, 0.55)" : "rgba(167, 243, 208, 0.22)");
-        coreGrad.addColorStop(0.32, frontHalf ? "rgba(52, 211, 153, 0.92)" : "rgba(52, 211, 153, 0.42)");
-        coreGrad.addColorStop(0.5, frontHalf ? "rgba(209, 250, 229, 0.94)" : "rgba(209, 250, 229, 0.45)");
-        coreGrad.addColorStop(0.72, frontHalf ? "rgba(16, 185, 129, 0.9)" : "rgba(16, 185, 129, 0.42)");
-        coreGrad.addColorStop(1, frontHalf ? "rgba(167, 243, 208, 0.55)" : "rgba(167, 243, 208, 0.22)");
+        coreGrad.addColorStop(0, frontHalf ? "rgba(255, 212, 176, 0.58)" : "rgba(255, 212, 176, 0.24)");
+        coreGrad.addColorStop(0.32, frontHalf ? "rgba(255, 138, 61, 0.92)" : "rgba(255, 138, 61, 0.44)");
+        coreGrad.addColorStop(0.5, frontHalf ? "rgba(255, 232, 210, 0.94)" : "rgba(255, 232, 210, 0.45)");
+        coreGrad.addColorStop(0.72, frontHalf ? "rgba(255, 107, 26, 0.9)" : "rgba(255, 107, 26, 0.42)");
+        coreGrad.addColorStop(1, frontHalf ? "rgba(255, 212, 176, 0.58)" : "rgba(255, 212, 176, 0.24)");
 
         strokePass(1.0, -0.5, frontHalf ? 8.2 : 4.8, coreGrad);
 
@@ -250,7 +250,7 @@ export function HeroStage({ studentAlt, employerAlt, globeAlt }: Props) {
           1.008,
           4.4 * thicknessScale,
           frontHalf ? 1.8 : 1.0,
-          frontHalf ? "rgba(167, 243, 208, 0.82)" : "rgba(167, 243, 208, 0.28)",
+          frontHalf ? "rgba(255, 212, 176, 0.82)" : "rgba(255, 212, 176, 0.28)",
         );
       };
 
@@ -308,8 +308,8 @@ export function HeroStage({ studentAlt, employerAlt, globeAlt }: Props) {
         }
         if (pFirst && pLast) {
           const cg = ctx.createLinearGradient(pFirst.x, pFirst.y, pLast.x, pLast.y);
-          cg.addColorStop(0, "rgba(167, 243, 208, 0)");
-          cg.addColorStop(0.6, frontHalf ? "rgba(254, 240, 138, 0.85)" : "rgba(167, 243, 208, 0.25)");
+          cg.addColorStop(0, "rgba(255, 212, 176, 0)");
+          cg.addColorStop(0.6, frontHalf ? "rgba(254, 240, 138, 0.85)" : "rgba(255, 212, 176, 0.25)");
           cg.addColorStop(1, frontHalf ? "rgba(255, 255, 255, 0.98)" : "rgba(255, 255, 255, 0.45)");
           ctx.lineWidth = frontHalf ? 4.8 : 2.5;
           ctx.lineCap = "round";
@@ -321,11 +321,11 @@ export function HeroStage({ studentAlt, employerAlt, globeAlt }: Props) {
         ctx.restore();
       }
 
-      // Radiant emerald core burst right at the lower front of the Registan sphere
+      // Radiant solar-orange core burst right at the lower front of the Registan sphere
       if (frontHalf) {
         const anchor = projPrimary(Math.PI * 0.5, 1.0, 2);
         const pulse = 0.88 + Math.sin(t * 2.5) * 0.12;
-        drawLightOrb(ctx, anchor.x, anchor.y, 9.2 * pulse, "#6ee7b7", true, 0.96);
+        drawLightOrb(ctx, anchor.x, anchor.y, 9.2 * pulse, "#ffb07a", true, 0.96);
       }
 
       // Orbiting golden-white & emerald light orbs filtered strictly by depth

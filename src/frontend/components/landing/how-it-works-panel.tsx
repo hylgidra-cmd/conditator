@@ -296,14 +296,14 @@ export function HowItWorksPanel({
         lower.push({ x: pts[i].x - nx * half, y: pts[i].y - ny * half });
       }
 
-      // Pass 1: Continuous seamless 3D translucent emerald-champagne glass ribbon body
+      // Pass 1: Continuous seamless 3D translucent solar-orange champagne glass ribbon body
       const bodyGrad = ctx.createLinearGradient(0, 0, W, 0);
-      bodyGrad.addColorStop(0, "rgba(52, 211, 153, 0)");
-      bodyGrad.addColorStop(0.08, "rgba(52, 211, 153, 0.28)");
-      bodyGrad.addColorStop(0.35, "rgba(110, 231, 183, 0.34)");
-      bodyGrad.addColorStop(0.65, "rgba(167, 243, 208, 0.38)");
-      bodyGrad.addColorStop(0.92, "rgba(52, 211, 153, 0.34)");
-      bodyGrad.addColorStop(1, "rgba(52, 211, 153, 0.08)");
+      bodyGrad.addColorStop(0, "rgba(255, 122, 41, 0)");
+      bodyGrad.addColorStop(0.08, "rgba(255, 122, 41, 0.28)");
+      bodyGrad.addColorStop(0.35, "rgba(255, 168, 107, 0.34)");
+      bodyGrad.addColorStop(0.65, "rgba(255, 212, 176, 0.38)");
+      bodyGrad.addColorStop(0.92, "rgba(255, 122, 41, 0.34)");
+      bodyGrad.addColorStop(1, "rgba(255, 122, 41, 0.08)");
 
       ctx.beginPath();
       ctx.moveTo(upper[0].x, upper[0].y);
@@ -317,7 +317,7 @@ export function HowItWorksPanel({
       ctx.fillStyle = bodyGrad;
       ctx.fill();
 
-      // Continuous top white-mint specular rim
+      // Continuous top white-champagne specular rim
       const specGrad = ctx.createLinearGradient(0, 0, W, 0);
       specGrad.addColorStop(0, "rgba(255, 255, 255, 0)");
       specGrad.addColorStop(0.1, "rgba(255, 255, 255, 0.85)");
@@ -336,13 +336,13 @@ export function HowItWorksPanel({
       ctx.strokeStyle = specGrad;
       ctx.stroke();
 
-      // Continuous lower emerald refractive rim
+      // Continuous lower solar-orange refractive rim
       const edgeGrad = ctx.createLinearGradient(0, 0, W, 0);
-      edgeGrad.addColorStop(0, "rgba(16, 185, 129, 0)");
-      edgeGrad.addColorStop(0.1, "rgba(16, 185, 129, 0.42)");
-      edgeGrad.addColorStop(0.5, "rgba(5, 150, 105, 0.36)");
-      edgeGrad.addColorStop(0.92, "rgba(16, 185, 129, 0.46)");
-      edgeGrad.addColorStop(1, "rgba(16, 185, 129, 0.05)");
+      edgeGrad.addColorStop(0, "rgba(240, 90, 18, 0)");
+      edgeGrad.addColorStop(0.1, "rgba(240, 90, 18, 0.44)");
+      edgeGrad.addColorStop(0.5, "rgba(217, 72, 12, 0.38)");
+      edgeGrad.addColorStop(0.92, "rgba(240, 90, 18, 0.46)");
+      edgeGrad.addColorStop(1, "rgba(240, 90, 18, 0.05)");
 
       ctx.beginPath();
       ctx.moveTo(lower[0].x, lower[0].y);
@@ -377,7 +377,7 @@ export function HowItWorksPanel({
         ctx.stroke();
       }
 
-      // Pass 2: Travelling golden-mint caustic starlight flare along ribbon
+      // Pass 2: Travelling golden-amber caustic starlight flare along ribbon
       const starIdx = Math.min(
         pts.length - 1,
         Math.max(0, Math.floor(flowPhase * (pts.length - 1))),
@@ -387,15 +387,15 @@ export function HowItWorksPanel({
         const grad = ctx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, 16);
         grad.addColorStop(0, `rgba(255, 255, 255, ${(0.95 * sp.a).toFixed(2)})`);
         grad.addColorStop(0.32, `rgba(254, 240, 138, ${(0.75 * sp.a).toFixed(2)})`);
-        grad.addColorStop(0.68, `rgba(52, 211, 153, ${(0.35 * sp.a).toFixed(2)})`);
-        grad.addColorStop(1, "rgba(16, 185, 129, 0)");
+        grad.addColorStop(0.68, `rgba(255, 138, 61, ${(0.38 * sp.a).toFixed(2)})`);
+        grad.addColorStop(1, "rgba(240, 90, 18, 0)");
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(sp.x, sp.y, 16, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Pass 3: Soft warm champagne-emerald caustic glow directly beneath active pedestal
+      // Pass 3: Soft warm champagne-solar caustic glow directly beneath active pedestal
       const focusIdx = Math.min(
         pts.length - 1,
         Math.max(0, Math.round(focusPosRef.current * (pts.length - 1))),
@@ -403,9 +403,9 @@ export function HowItWorksPanel({
       const fp = pts[focusIdx];
       if (fp) {
         const aura = ctx.createRadialGradient(fp.x, fp.y - 2, 0, fp.x, fp.y - 2, 38);
-        aura.addColorStop(0, "rgba(217, 249, 157, 0.42)");
-        aura.addColorStop(0.48, "rgba(52, 211, 153, 0.22)");
-        aura.addColorStop(1, "rgba(16, 185, 129, 0)");
+        aura.addColorStop(0, "rgba(254, 240, 138, 0.42)");
+        aura.addColorStop(0.48, "rgba(255, 138, 61, 0.24)");
+        aura.addColorStop(1, "rgba(240, 90, 18, 0)");
         ctx.fillStyle = aura;
         ctx.beginPath();
         ctx.ellipse(fp.x, fp.y - 2, 38, 14, 0, 0, Math.PI * 2);
@@ -505,7 +505,7 @@ export function HowItWorksPanel({
             className={`${styles.howDayAsset} pointer-events-none relative z-10 size-[60px] select-none object-contain`}
           />
           <span className={`${styles.howNightHeaderOrb} pointer-events-none relative z-10 size-[58px] rounded-full`} />
-          <span className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-[#047857] dark:text-[#a7f3d0]">
+          <span className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-[#d94808] dark:text-[#ffd4b0]">
             <StudioStepIcon name={headerIcon} size={26} />
           </span>
         </div>
@@ -555,7 +555,7 @@ export function HowItWorksPanel({
                       <span
                         aria-hidden
                         className={cn(
-                          "pointer-events-none absolute inset-1 rounded-full bg-emerald-300/35 blur-md transition-opacity duration-300",
+                          "pointer-events-none absolute inset-1 rounded-full bg-[#ff8a3d]/35 blur-md transition-opacity duration-300",
                           isActive ? "opacity-100" : "opacity-0 group-hover:opacity-75",
                         )}
                       />
@@ -565,19 +565,19 @@ export function HowItWorksPanel({
                         alt=""
                         width={92}
                         height={92}
-                        className={`${styles.howDayAsset} pointer-events-none relative z-10 size-full select-none object-contain drop-shadow-[0_10px_18px_rgba(6,95,70,0.14)]`}
+                        className={`${styles.howDayAsset} pointer-events-none relative z-10 size-full select-none object-contain drop-shadow-[0_10px_18px_rgba(194,65,12,0.16)]`}
                       />
                       <span
                         aria-hidden
                         className={`${styles.howNightOrb} pointer-events-none relative z-10 size-[82px] rounded-full sm:size-[88px]`}
                       />
-                      {/* Bold Crisp Studio Emerald Icon centered inside refractive crystal sphere */}
+                      {/* Bold Crisp Studio Solar-Orange Icon centered inside refractive crystal sphere */}
                       <span
                         className={cn(
                           "pointer-events-none absolute inset-0 z-20 flex items-center justify-center transition-transform duration-300",
                           isActive
-                            ? "scale-105 text-[#047857] dark:text-[#ecfdf5]"
-                            : "text-[#047857]/90 group-hover:scale-105 dark:text-[#6ee7b7]",
+                            ? "scale-105 text-[#d94808] dark:text-[#fff4eb]"
+                            : "text-[#d94808]/90 group-hover:scale-105 dark:text-[#ffb07a]",
                         )}
                       >
                         <StudioStepIcon name={step.icon} size={31} />
@@ -587,14 +587,14 @@ export function HowItWorksPanel({
                       {step.completed ? (
                         <span
                           title={step.completedLabel}
-                          className="absolute top-0.5 right-0.5 z-30 inline-flex size-5 items-center justify-center rounded-full border border-white bg-[#059669] text-white shadow-xs"
+                          className="absolute top-0.5 right-0.5 z-30 inline-flex size-5 items-center justify-center rounded-full border border-white bg-[#f05a12] text-white shadow-xs"
                         >
                           <CheckIcon size={11} />
                         </span>
                       ) : null}
                     </div>
 
-                    {/* Grounded 3D Champagne-Emerald Glass Saucer Pedestal */}
+                    {/* Grounded 3D Champagne-Solar Glass Saucer Pedestal */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/landing/how-crystal-pedestal.png"
@@ -605,7 +605,7 @@ export function HowItWorksPanel({
                         styles.howDayAsset,
                         "pointer-events-none relative z-10 -mt-3.5 h-9 w-24 select-none object-contain transition-all duration-300 sm:-mt-4 sm:h-10 sm:w-28",
                         isActive
-                          ? "scale-105 brightness-105 drop-shadow-[0_6px_14px_rgba(16,185,129,0.28)]"
+                          ? "scale-105 brightness-105 drop-shadow-[0_6px_14px_rgba(240,90,18,0.28)]"
                           : "opacity-95",
                       )}
                     />
@@ -666,8 +666,8 @@ export function HowItWorksPanel({
                   className={cn(
                     "mx-auto max-w-[132px] rounded-lg px-1 py-0.5 text-center text-xs leading-tight font-extrabold transition-colors sm:text-[15px]",
                     isActive
-                      ? "text-[#065f46] dark:text-[#6ee7b7]"
-                      : "text-text hover:text-[#047857] dark:hover:text-[#6ee7b7]",
+                      ? "text-[#c2410c] dark:text-[#ffb07a]"
+                      : "text-text hover:text-[#d94808] dark:hover:text-[#ffb07a]",
                     FOCUS_RING,
                   )}
                 >
@@ -683,22 +683,22 @@ export function HowItWorksPanel({
       </div>
 
       {/* Interactive Fullstack Action Bar: Live DB Status + Direct Role-Aware Action */}
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#064e3b]/8 bg-[#ecfdf5]/55 px-3.5 py-2.5 sm:flex-nowrap dark:border-emerald-400/20 dark:bg-[#072219]/85">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#f05a12]/12 bg-[#fff4eb]/75 px-3.5 py-2.5 sm:flex-nowrap dark:border-[#ff7a29]/24 dark:bg-[#1b1411]/90">
         <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
-          <span className="inline-flex shrink-0 items-center rounded-full bg-[#059669]/12 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#065f46] dark:bg-emerald-400/18 dark:text-[#6ee7b7]">
+          <span className="inline-flex shrink-0 items-center rounded-full bg-[#f05a12]/12 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#c2410c] dark:bg-[#ff7a29]/18 dark:text-[#ffb07a]">
             {activeStep.stepBadge}
           </span>
           <span className="text-text truncate text-xs font-semibold sm:text-[13px]">
             {activeStep.desc}
           </span>
           {activeStep.completed ? (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#059669] px-2 py-0.5 text-[11px] font-bold text-white">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#f05a12] px-2 py-0.5 text-[11px] font-bold text-white">
               <CheckIcon size={10} />
               <span>{activeStep.completedLabel}</span>
             </span>
           ) : activeStep.liveBadge ? (
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#10b981]/25 bg-white/85 px-2.5 py-0.5 text-[11px] font-bold text-[#065f46] dark:border-emerald-400/30 dark:bg-[#0a2e22] dark:text-[#a7f3d0]">
-              <span className="size-1.5 rounded-full bg-[#10b981]" />
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#f05a12]/25 bg-white/90 px-2.5 py-0.5 text-[11px] font-bold text-[#c2410c] dark:border-[#ff7a29]/30 dark:bg-[#2a170e] dark:text-[#ffd4b0]">
+              <span className="size-1.5 rounded-full bg-[#f05a12]" />
               <span>{activeStep.liveBadge}</span>
             </span>
           ) : null}
@@ -707,7 +707,7 @@ export function HowItWorksPanel({
         <Link
           href={activeStep.href}
           className={cn(
-            "inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#065f46] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition-all hover:-translate-y-0.5 hover:bg-[#047857] dark:bg-gradient-to-r dark:from-[#10b981] dark:to-[#059669] dark:text-white dark:shadow-[0_6px_16px_-4px_rgba(16,185,129,0.5)]",
+            "inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#ff7a29] to-[#f05a12] px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_8px_18px_-6px_rgba(240,90,18,0.52)] transition-all hover:-translate-y-0.5 hover:brightness-110",
             FOCUS_RING,
           )}
         >

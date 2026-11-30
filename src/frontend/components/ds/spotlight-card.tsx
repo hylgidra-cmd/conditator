@@ -11,7 +11,7 @@ import { cn } from "./cn";
 export function SpotlightCard({
   children,
   className,
-  glowColor = "rgb(5 150 105 / 0.16)",
+  glowColor = "rgb(240 90 18 / 0.16)",
   ...rest
 }: {
   children: ReactNode;
@@ -33,7 +33,7 @@ export function SpotlightCard({
       ref={ref}
       onMouseMove={onMouseMove}
       className={cn(
-        "group border-line bg-card/90 shadow-soft dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_16px_40px_-16px_rgba(1,6,4,0.65)] hover:border-primary/50 hover:shadow-float dark:hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_20px_50px_-14px_rgba(16,185,129,0.25)] relative overflow-hidden rounded-3xl border backdrop-blur-xl transition-[border-color,box-shadow,transform] duration-300",
+        "group border-line bg-card/90 shadow-soft dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_16px_40px_-16px_rgba(4,2,1,0.72)] hover:border-primary/50 hover:shadow-float dark:hover:shadow-[inset_0_1px_0_0_rgba(255,212,176,0.14),0_20px_50px_-14px_rgba(255,107,26,0.28)] relative overflow-hidden rounded-3xl border backdrop-blur-xl transition-[border-color,box-shadow,transform] duration-300",
         className,
       )}
       {...rest}

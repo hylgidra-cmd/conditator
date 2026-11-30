@@ -55,8 +55,17 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="font-ui border-line/70 bg-[#f4f5f2] text-text relative border-t dark:border-emerald-400/14 dark:bg-[#030d09]">
-      <div className="grid w-full grid-cols-1 gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[1.5fr_1fr_1fr_1fr_auto] lg:items-start lg:gap-10 lg:px-12 lg:py-14">
+    <footer className="font-ui border-line/70 text-text relative overflow-hidden border-t bg-[#f5efe9] dark:border-orange-500/18 dark:bg-[#090808]">
+      {/* Signature Solar Orange bottom horizon glow inspired by candidator-six */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-56 opacity-70 dark:opacity-95"
+        style={{
+          background:
+            "radial-gradient(65% 95% at 50% 108%, rgba(255,107,26,0.42) 0%, rgba(240,90,18,0.16) 44%, transparent 74%)",
+        }}
+      />
+      <div className="relative z-10 grid w-full grid-cols-1 gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[1.5fr_1fr_1fr_1fr_auto] lg:items-start lg:gap-10 lg:px-12 lg:py-14">
         {/* Brand column */}
         <div className="space-y-3">
           <Link
@@ -133,6 +142,16 @@ export function SiteFooter() {
           <div className="border-line bg-card rounded-full border px-1 shadow-xs">
             <LocaleSwitcher direction="up" />
           </div>
+        </div>
+      </div>
+
+      {/* Oversized Glowing CANDIDATOR Wordmark Bar (inspired by candidator-six) */}
+      <div className="relative z-10 border-t border-black/[0.06] px-4 pt-6 pb-8 text-center sm:px-8 lg:px-12 dark:border-orange-500/15">
+        <div
+          aria-hidden
+          className="mx-auto select-none text-[clamp(2.8rem,10.5vw,8.5rem)] leading-[0.88] font-black tracking-[-0.04em] text-[#141313]/90 dark:bg-gradient-to-b dark:from-white dark:via-[#fff1e6] dark:to-[#ff8c42] dark:bg-clip-text dark:text-transparent"
+        >
+          {"CANDIDATOR"}
         </div>
       </div>
     </footer>

@@ -81,7 +81,7 @@ export function PlatformShowcase({ stats }: { stats: LandingStats }) {
       <div className="page-x">
         <Reveal>
           {/* Monumental Dark Forest Obsidian Planetarium Stage */}
-          <div className="relative isolate overflow-hidden rounded-[2.5rem] border border-emerald-500/30 bg-gradient-to-br from-[#03110D] via-[#061C16] to-[#08271F] p-6 text-white shadow-[0_32px_90px_-20px_rgb(3,17,13,0.7)] sm:p-10 lg:p-14">
+          <div className="relative isolate overflow-hidden rounded-[2.5rem] border border-emerald-500/30 bg-gradient-to-br from-[#0e0b09] via-[#120e0c] to-[#1a1411] p-6 text-white shadow-[0_32px_90px_-20px_rgba(14, 11, 9, 0.7)] sm:p-10 lg:p-14">
             {/* Ambient Aurora & Grid */}
             <div
               aria-hidden
@@ -130,7 +130,7 @@ export function PlatformShowcase({ stats }: { stats: LandingStats }) {
                   className={cn(
                     "cursor-pointer rounded-full px-5 py-2.5 text-xs font-extrabold transition-all duration-200 sm:text-sm",
                     mode === "student"
-                      ? "bg-gradient-to-r from-emerald-400 via-emerald-500 to-teal-400 text-slate-950 shadow-[0_8px_24px_-4px_rgb(16,185,129,0.65)]"
+                      ? "bg-gradient-to-r from-emerald-400 via-emerald-500 to-teal-400 text-slate-950 shadow-[0_8px_24px_-4px_rgba(216, 87, 14, 0.65)]"
                       : "text-emerald-100/75 hover:text-white",
                   )}
                 >
@@ -147,7 +147,7 @@ export function PlatformShowcase({ stats }: { stats: LandingStats }) {
                   className={cn(
                     "cursor-pointer rounded-full px-5 py-2.5 text-xs font-extrabold transition-all duration-200 sm:text-sm",
                     mode === "company"
-                      ? "bg-gradient-to-r from-emerald-400 via-emerald-500 to-teal-400 text-slate-950 shadow-[0_8px_24px_-4px_rgb(16,185,129,0.65)]"
+                      ? "bg-gradient-to-r from-emerald-400 via-emerald-500 to-teal-400 text-slate-950 shadow-[0_8px_24px_-4px_rgba(216, 87, 14, 0.65)]"
                       : "text-emerald-100/75 hover:text-white",
                   )}
                 >
@@ -166,7 +166,7 @@ export function PlatformShowcase({ stats }: { stats: LandingStats }) {
                     aria-hidden
                     style={{
                       background:
-                        "conic-gradient(from 0deg, transparent 68%, rgba(16, 185, 129, 0.28) 96%, rgba(52, 211, 153, 0.55) 100%)",
+                        "conic-gradient(from 0deg, transparent 68%, rgba(216, 87, 14, 0.28) 96%, rgba(241, 114, 33, 0.55) 100%)",
                       animationDuration: "8s",
                     }}
                     className="ds-orbit-slow pointer-events-none absolute inset-4 rounded-full"
@@ -177,8 +177,8 @@ export function PlatformShowcase({ stats }: { stats: LandingStats }) {
                     aria-hidden
                     className="ds-orbit-slow pointer-events-none absolute inset-4 rounded-full border border-dashed border-emerald-400/35"
                   >
-                    <span className="absolute -top-1.5 left-1/2 size-3 -translate-x-1/2 rounded-full bg-emerald-400 shadow-[0_0_16px_#34d399]" />
-                    <span className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rounded-full bg-teal-300 shadow-[0_0_16px_#2dd4bf]" />
+                    <span className="absolute -top-1.5 left-1/2 size-3 -translate-x-1/2 rounded-full bg-emerald-400 shadow-[0_0_16px_#f17221]" />
+                    <span className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rounded-full bg-teal-300 shadow-[0_0_16px_#f06e1b]" />
                   </div>
 
                   {/* 3. Counter-Rotating Middle Orbit with 4 Language Satellites */}
@@ -201,7 +201,7 @@ export function PlatformShowcase({ stats }: { stats: LandingStats }) {
                         <span
                           key={l.code}
                           className={cn(
-                            "absolute rounded-full border border-emerald-400/40 bg-[#041410] px-2 py-0.5 text-[9px] font-black text-emerald-300 shadow-md",
+                            "absolute rounded-full border border-emerald-400/40 bg-[#0e0b09] px-2 py-0.5 text-[9px] font-black text-emerald-300 shadow-md",
                             pos,
                           )}
                         >
@@ -245,20 +245,20 @@ export function PlatformShowcase({ stats }: { stats: LandingStats }) {
                         x2="100%"
                         y2="100%"
                       >
-                        <stop offset="0%" stopColor="#34d399" />
-                        <stop offset="50%" stopColor="#2dd4bf" />
+                        <stop offset="0%" stopColor="#f17221" />
+                        <stop offset="50%" stopColor="#f06e1b" />
                         <stop offset="100%" stopColor="#fbbf24" />
                       </linearGradient>
                     </defs>
                   </svg>
 
                   {/* 5. Central Pulsing AI Core Sphere */}
-                  <div className="relative z-10 flex size-44 flex-col items-center justify-center rounded-full border border-emerald-400/45 bg-gradient-to-b from-[#07261E] to-[#03120E] p-5 text-center shadow-[0_0_70px_-10px_rgb(16,185,129,0.7)] sm:size-48">
+                  <div className="relative z-10 flex size-44 flex-col items-center justify-center rounded-full border border-emerald-400/45 bg-gradient-to-b from-[#191310] to-[#0e0b09] p-5 text-center shadow-[0_0_70px_-10px_rgba(216, 87, 14, 0.7)] sm:size-48">
                     <div
                       aria-hidden
                       className="ds-pulse-ring pointer-events-none absolute -inset-3 rounded-full border border-emerald-400/35"
                     />
-                    <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-400 text-slate-950 shadow-[0_8px_20px_rgba(16,185,129,0.5)]">
+                    <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-400 text-slate-950 shadow-[0_8px_20px_rgba(216, 87, 14, 0.5)]">
                       <ActiveIcon size={24} />
                     </span>
                     <span className="mt-2.5 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-black tracking-widest text-emerald-300">
@@ -286,10 +286,10 @@ export function PlatformShowcase({ stats }: { stats: LandingStats }) {
                           "group absolute z-20 flex cursor-pointer items-center gap-2 rounded-2xl border px-3 py-2 text-left backdrop-blur-xl transition-all duration-300",
                           diagonalNodes[idx],
                           isActive
-                            ? "scale-105 border-emerald-300 bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 shadow-[0_0_30px_rgba(16,185,129,0.7)]"
+                            ? "scale-105 border-emerald-300 bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 shadow-[0_0_30px_rgba(216, 87, 14, 0.7)]"
                             : isDone
-                              ? "border-emerald-400/40 bg-[#07261E]/90 text-emerald-200"
-                              : "border-white/15 bg-[#041410]/90 text-white/85 hover:border-emerald-400/50",
+                              ? "border-emerald-400/40 bg-[#191310]/90 text-emerald-200"
+                              : "border-white/15 bg-[#0e0b09]/90 text-white/85 hover:border-emerald-400/50",
                         )}
                       >
                         <span
@@ -343,7 +343,7 @@ export function PlatformShowcase({ stats }: { stats: LandingStats }) {
                         className={cn(
                           "flex cursor-pointer flex-col justify-between rounded-2xl border p-4 text-left transition-all duration-300",
                           isActive
-                            ? "border-emerald-400 bg-gradient-to-br from-emerald-500/25 via-emerald-500/15 to-teal-500/10 shadow-[0_12px_30px_-8px_rgba(16,185,129,0.4)] -translate-y-0.5"
+                            ? "border-emerald-400 bg-gradient-to-br from-emerald-500/25 via-emerald-500/15 to-teal-500/10 shadow-[0_12px_30px_-8px_rgba(216, 87, 14, 0.4)] -translate-y-0.5"
                             : isDone
                               ? "border-emerald-500/30 bg-white/8"
                               : "border-white/10 bg-white/5 hover:border-white/25 hover:bg-white/8",

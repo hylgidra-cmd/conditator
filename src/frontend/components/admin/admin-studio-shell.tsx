@@ -121,13 +121,13 @@ export function AdminStudioShell({
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[248px_minmax(0,1fr)] lg:items-start">
           {/* Persistent Left Admin Sidebar */}
           <aside className={`${styles.sidebar} p-3.5 lg:sticky lg:top-22`}>
-            <div className="mb-3 flex items-center justify-between border-b border-[#e2f1ea] px-2 pb-3 dark:border-[#154531]">
-              <span className="text-xs font-extrabold tracking-wide text-[#0c241b] uppercase dark:text-[#e6f7ee]">
+            <div className="mb-3 flex items-center justify-between border-b border-[#f0e8e3] px-2 pb-3 dark:border-[#37271f]">
+              <span className="text-xs font-extrabold tracking-wide text-[#191412] uppercase dark:text-[#f6ede7]">
                 {t("panelTitle")}
               </span>
               <span
                 title={adminEmail}
-                className="inline-flex items-center gap-1 rounded-full border border-[#0e935f]/25 bg-[#e4f7ee] px-2.5 py-0.5 text-[11px] font-extrabold text-[#086e46] dark:border-[#34eab0]/35 dark:bg-[#0d3b29] dark:text-[#3be7a3]"
+                className="inline-flex items-center gap-1 rounded-full border border-[#d8530e]/25 bg-[#f6ece5] px-2.5 py-0.5 text-[11px] font-extrabold text-[#da4e0c] dark:border-[#f28237]/35 dark:bg-[#2e1e17] dark:text-[#f2853b]"
               >
                 <svg aria-hidden width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />

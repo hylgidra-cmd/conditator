@@ -66,7 +66,7 @@ export async function StudentJourney({ userRole }: { userRole?: Role }) {
         <div className={styles.journeyBandGrid}>
           {/* Left column: Eyebrow, Heading, Subtitle, CTA */}
           <div className={styles.journeyCopyCol}>
-            <p className="text-xs font-extrabold tracking-[0.16em] text-[#058a5b] uppercase dark:text-[#34d399]">
+            <p className="text-xs font-extrabold tracking-[0.16em] text-[#e04d0a] uppercase dark:text-[#ff8a3d]">
               {t("eyebrow")}
             </p>
             <h2
@@ -81,7 +81,7 @@ export async function StudentJourney({ userRole }: { userRole?: Role }) {
             <div className="mt-5">
               <Link
                 href={startHref}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0b7b52] to-[#055237] px-5 py-2.5 text-xs font-bold text-white shadow-[0_12px_24px_-8px_rgba(5,82,55,0.48)] transition-all hover:-translate-y-0.5 hover:brightness-110 dark:from-[#10b981] dark:to-[#059669] dark:shadow-[0_14px_28px_-8px_rgba(16,185,129,0.52)]"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#ff7a29] via-[#f05a12] to-[#cf4305] px-5 py-2.5 text-xs font-bold text-white shadow-[0_12px_24px_-8px_rgba(240,90,18,0.5)] transition-all hover:-translate-y-0.5 hover:brightness-110 dark:from-[#ff7a29] dark:to-[#f05a12] dark:shadow-[0_14px_28px_-8px_rgba(255,107,26,0.54)]"
               >
                 <span>{t("cta")}</span>
                 <ArrowRightIcon size={15} />

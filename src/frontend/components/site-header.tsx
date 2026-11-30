@@ -12,7 +12,7 @@ import { ActivePageBadge, NavLinks } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 
 const THEME_BUTTON = cn(
-  "border-line/90 text-text hover:border-primary/60 hover:bg-white inline-flex size-9 shrink-0 items-center justify-center rounded-full border bg-white/80 transition-colors dark:border-emerald-300/30 dark:bg-white/10 dark:text-white dark:hover:border-emerald-300/60 dark:hover:bg-white/20",
+  "border-line/90 text-text hover:border-primary/60 hover:bg-white inline-flex size-9 shrink-0 items-center justify-center rounded-full border bg-white/85 transition-colors dark:border-orange-400/28 dark:bg-white/10 dark:text-white dark:hover:border-orange-400/60 dark:hover:bg-white/15",
   FOCUS_RING,
 );
 
@@ -68,7 +68,7 @@ export async function SiteHeader() {
   );
 
   return (
-    <header className="font-ui border-line/50 sticky top-0 z-40 w-full border-b bg-[#fcfdfb]/94 backdrop-blur-md dark:border-emerald-400/14 dark:bg-[#04110c]/92">
+    <header className="font-ui border-line/60 sticky top-0 z-40 w-full border-b bg-[#faf8f6]/92 backdrop-blur-xl dark:border-orange-500/16 dark:bg-[#0b0a0a]/88">
       <div className="relative flex h-16 w-full items-center gap-4 px-4 transition-all sm:px-8 lg:h-[74px] lg:px-14">
         <Link
           href="/"
@@ -81,7 +81,7 @@ export async function SiteHeader() {
 
         <nav
           aria-label={t("mainNav")}
-          className="mx-auto hidden items-center gap-2 lg:flex"
+          className="mx-auto hidden items-center gap-1.5 rounded-full border border-black/[0.06] bg-white/75 px-2.5 py-1.5 shadow-[0_8px_28px_-14px_rgba(20,15,10,0.14)] backdrop-blur-xl lg:flex dark:border-orange-400/20 dark:bg-[#161311]/85 dark:shadow-[0_10px_30px_-14px_rgba(255,107,26,0.28)]"
         >
           <NavLinks
             items={user ? roleLinks : sections}
@@ -97,7 +97,7 @@ export async function SiteHeader() {
               <Link
                 href="/account"
                 className={cn(
-                  "hidden h-9 items-center gap-2 rounded-full border border-[#cce9dc] bg-[#f1fbf6] px-4 text-xs font-bold text-[#0c3f2c] shadow-[0_2px_8px_rgba(10,92,62,0.06)] transition-all hover:border-[#0e935f]/60 hover:bg-[#e5f7ee] lg:inline-flex dark:border-[#1c6648] dark:bg-[#0a2419] dark:text-[#dcfce9] dark:shadow-[0_4px_14px_rgba(0,0,0,0.35)] dark:hover:border-[#34eab0]/60 dark:hover:bg-[#0f3123]",
+                  "hidden h-9 items-center gap-2 rounded-full border border-[#f5ccb0] bg-[#fff4ec] px-4 text-xs font-bold text-[#9a3412] shadow-[0_2px_8px_rgba(240,90,18,0.08)] transition-all hover:border-[#f05a12]/60 hover:bg-[#ffe8d6] lg:inline-flex dark:border-orange-500/35 dark:bg-[#23150e] dark:text-[#ffb07a] dark:shadow-[0_4px_14px_rgba(0,0,0,0.4)] dark:hover:border-orange-400/65 dark:hover:bg-[#311c11]",
                   FOCUS_RING,
                 )}
               >
@@ -112,7 +112,7 @@ export async function SiteHeader() {
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="text-[#0c8a58] dark:text-[#34eab0]"
+                    className="text-[#f05a12] dark:text-[#ff8c42]"
                   >
                     <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
                     <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
@@ -128,7 +128,7 @@ export async function SiteHeader() {
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="text-[#0c8a58] dark:text-[#34eab0]"
+                    className="text-[#f05a12] dark:text-[#ff8c42]"
                   >
                     <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
                     <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
@@ -155,7 +155,7 @@ export async function SiteHeader() {
               <Link
                 href="/login"
                 className={cn(
-                  "border-line/90 text-text hover:border-primary/60 hover:bg-white inline-flex h-9 items-center justify-center rounded-full border bg-white/80 px-5 text-xs font-bold transition-all dark:border-emerald-300/32 dark:bg-[#081f17]/80 dark:text-white dark:hover:border-emerald-300/60 dark:hover:bg-[#0c2b20]",
+                  "border-line/90 text-text hover:border-primary/60 hover:bg-white inline-flex h-9 items-center justify-center rounded-full border bg-white/85 px-5 text-xs font-bold transition-all dark:border-orange-400/30 dark:bg-[#171311]/85 dark:text-white dark:hover:border-orange-400/60 dark:hover:bg-[#231b17]",
                   FOCUS_RING,
                 )}
               >
@@ -164,7 +164,7 @@ export async function SiteHeader() {
               <Link
                 href="/register"
                 className={cn(
-                  "inline-flex h-9 items-center justify-center rounded-full bg-gradient-to-r from-[#0e8f5d] to-[#045238] px-5 text-xs font-bold text-white shadow-[0_6px_14px_rgb(6,95,67,0.22)] transition-all hover:brightness-110 dark:from-[#10b981] dark:to-[#059669] dark:shadow-[0_8px_20px_-4px_rgba(16,185,129,0.48)]",
+                  "inline-flex h-9 items-center justify-center rounded-full bg-gradient-to-r from-[#ff6b1a] to-[#d94608] px-5 text-xs font-bold text-white shadow-[0_8px_18px_-4px_rgba(240,90,18,0.45)] transition-all hover:brightness-110 dark:from-[#ff7a29] dark:to-[#e04b08] dark:shadow-[0_8px_22px_-4px_rgba(255,107,26,0.55)]",
                   FOCUS_RING,
                 )}
               >

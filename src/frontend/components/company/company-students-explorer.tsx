@@ -528,10 +528,10 @@ export function CompanyStudentsExplorer({
 
           <div className="relative z-10 flex min-h-[178px] flex-col justify-center px-6 py-7 sm:min-h-[206px] sm:px-10 lg:min-h-[224px] lg:px-12">
             <div className="max-w-xl">
-              <h1 className="text-[28px] leading-[1.14] font-extrabold tracking-tight text-[#0b2017] sm:text-[36px] lg:text-[40px] dark:text-[#f4fbf8]">
+              <h1 className="text-[28px] leading-[1.14] font-extrabold tracking-tight text-[#161210] sm:text-[36px] lg:text-[40px] dark:text-[#fbf7f4]">
                 {t("heroTitle")}
               </h1>
-              <p className="mt-2 text-sm font-medium text-[#47675a] sm:text-base dark:text-[#9ec5b4]">
+              <p className="mt-2 text-sm font-medium text-[#5b5653] sm:text-base dark:text-[#c3afa0]">
                 {t("heroSubtitle")}
               </p>
 
@@ -542,7 +542,7 @@ export function CompanyStudentsExplorer({
                     onClick={() =>
                       setUnlockModalCvId(activeCandidate?.id ?? "plan")
                     }
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#0e935f]/28 bg-white/85 px-3.5 py-1.5 text-xs font-extrabold text-[#097349] shadow-sm transition hover:bg-white dark:border-[#34eab0]/38 dark:bg-[#09291d]/90 dark:text-[#3be7a3]"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#d8530e]/28 bg-white/85 px-3.5 py-1.5 text-xs font-extrabold text-[#d94f0d] shadow-sm transition hover:bg-white dark:border-[#f28237]/38 dark:bg-[#1b1512]/90 dark:text-[#f2853b]"
                   >
                     <svg
                       aria-hidden
@@ -583,7 +583,7 @@ export function CompanyStudentsExplorer({
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="pointer-events-none absolute left-3.5 text-[#5b7a6d] dark:text-[#8eb5a4]"
+                className="pointer-events-none absolute left-3.5 text-[#6f6a66] dark:text-[#a7a19c]"
               >
                 <circle cx="11" cy="11" r="8" />
                 <path d="m21 21-4.3-4.3" />
@@ -596,7 +596,7 @@ export function CompanyStudentsExplorer({
                   setAppliedQuery(e.target.value);
                 }}
                 placeholder={t("searchPlaceholder")}
-                className="h-11 w-full rounded-xl border border-[#d4e9de] bg-[#f8fcfa] pr-4 pl-10 text-sm font-medium outline-none transition focus:border-[#0e935f] focus:bg-white dark:border-[#1c5940] dark:bg-[#082117] dark:text-white dark:placeholder:text-[#7da694] dark:focus:border-[#34eab0]"
+                className="h-11 w-full rounded-xl border border-[#e8ddd5] bg-[#f8fcfa] pr-4 pl-10 text-sm font-medium outline-none transition focus:border-[#d8530e] focus:bg-white dark:border-[#d84f0e] dark:bg-[#16110f] dark:text-white dark:placeholder:text-[#97918c] dark:focus:border-[#f28237]"
               />
             </div>
 
@@ -613,7 +613,7 @@ export function CompanyStudentsExplorer({
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[260px_minmax(0,360px)_minmax(0,1fr)] lg:items-start">
           {/* ---------- COLUMN 1: LEFT FILTERS ---------- */}
           <aside className={`${styles.panel} p-4 sm:p-5`}>
-            <div className="flex items-center justify-between border-b border-[#e4f1eb] pb-3.5 dark:border-[#154531]">
+            <div className="flex items-center justify-between border-b border-[#f0eae5] pb-3.5 dark:border-[#37271f]">
               <div className="flex items-center gap-2">
                 <svg
                   aria-hidden
@@ -625,13 +625,13 @@ export function CompanyStudentsExplorer({
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="text-[#0c8a58] dark:text-[#34eab0]"
+                  className="text-[#d8520e] dark:text-[#f28237]"
                 >
                   <line x1="4" x2="20" y1="6" y2="6" />
                   <line x1="7" x2="17" y1="12" y2="12" />
                   <line x1="10" x2="14" y1="18" y2="18" />
                 </svg>
-                <h2 className="text-[15px] font-extrabold text-[#0d241b] dark:text-[#effaf4]">
+                <h2 className="text-[15px] font-extrabold text-[#191513] dark:text-[#f9f4f0]">
                   {t("filtersTitle")}
                 </h2>
               </div>
@@ -640,23 +640,23 @@ export function CompanyStudentsExplorer({
                 type="button"
                 onClick={clearAllFilters}
                 disabled={!hasAnyFilter}
-                className="cursor-pointer text-xs font-bold text-[#0c8a58] transition hover:underline disabled:cursor-default disabled:opacity-45 dark:text-[#34eab0]"
+                className="cursor-pointer text-xs font-bold text-[#d8520e] transition hover:underline disabled:cursor-default disabled:opacity-45 dark:text-[#f28237]"
               >
                 {t("clearBtn")}
               </button>
             </div>
 
             {/* 1. Yo'nalish (Direction) */}
-            <div className="border-b border-[#e4f1eb] py-4 dark:border-[#154531]">
+            <div className="border-b border-[#f0eae5] py-4 dark:border-[#37271f]">
               <button
                 type="button"
                 onClick={() => setOpenDirectionSec((v) => !v)}
                 className="flex w-full cursor-pointer items-center justify-between text-left"
               >
-                <span className="text-[13px] font-extrabold text-[#122b21] dark:text-[#e6f7ee]">
+                <span className="text-[13px] font-extrabold text-[#1f1a18] dark:text-[#f6ede7]">
                   {t("directionTitle")}
                 </span>
-                <span className="text-xs text-[#648275] dark:text-[#86b29f]">
+                <span className="text-xs text-[#77726f] dark:text-[#a29b96]">
                   {openDirectionSec ? "▴" : "▾"}
                 </span>
               </button>
@@ -674,9 +674,9 @@ export function CompanyStudentsExplorer({
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleDirection(dir)}
-                          className="size-4 cursor-pointer rounded border-[#b8d8c9] accent-[#0c8a58] dark:border-[#256b4e] dark:accent-[#27eba0]"
+                          className="size-4 cursor-pointer rounded border-[#d6c6ba] accent-[#d8520e] dark:border-[#d8520e] dark:accent-[#f17a2b]"
                         />
-                        <span className="font-medium text-[#223d32] dark:text-[#d4ede1]">
+                        <span className="font-medium text-[#342b26] dark:text-[#ebdfd6]">
                           {t(`directions.${dir}`)}
                         </span>
                       </label>
@@ -689,17 +689,17 @@ export function CompanyStudentsExplorer({
             {/* 2. Ko'nikmalar (Multi-Skill Tag Picker) */}
             <div
               ref={skillBoxRef}
-              className="relative border-b border-[#e4f1eb] py-4 dark:border-[#154531]"
+              className="relative border-b border-[#f0eae5] py-4 dark:border-[#37271f]"
             >
               <button
                 type="button"
                 onClick={() => setOpenSkillsSec((v) => !v)}
                 className="flex w-full cursor-pointer items-center justify-between text-left"
               >
-                <span className="text-[13px] font-extrabold text-[#122b21] dark:text-[#e6f7ee]">
+                <span className="text-[13px] font-extrabold text-[#1f1a18] dark:text-[#f6ede7]">
                   {t("skillsTitle")}
                 </span>
-                <span className="text-xs text-[#648275] dark:text-[#86b29f]">
+                <span className="text-xs text-[#77726f] dark:text-[#a29b96]">
                   {openSkillsSec ? "▴" : "▾"}
                 </span>
               </button>
@@ -708,12 +708,12 @@ export function CompanyStudentsExplorer({
                 <div className="mt-3">
                   <div
                     onClick={() => setSkillPickerOpen(true)}
-                    className="flex min-h-10 cursor-text flex-wrap items-center gap-1.5 rounded-xl border border-[#cde6da] bg-[#f8fcfa] px-2.5 py-1.5 pr-7 relative dark:border-[#1d5e43] dark:bg-[#072016]"
+                    className="flex min-h-10 cursor-text flex-wrap items-center gap-1.5 rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] px-2.5 py-1.5 pr-7 relative dark:border-[#d8500e] dark:bg-[#15100e]"
                   >
                     {selectedSkills.map((sk) => (
                       <span
                         key={sk}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#0e935f]/20 bg-[#dff6ea] px-2 py-0.5 text-[11px] font-bold text-[#09754b] dark:border-[#34eab0]/30 dark:bg-[#104631] dark:text-[#4ef0b2]"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#d8530e]/20 bg-[#f5e9e0] px-2 py-0.5 text-[11px] font-bold text-[#d94f0c] dark:border-[#f28237]/30 dark:bg-[#36241c] dark:text-[#f39049]"
                       >
                         <span>{prettySkillLabel(sk)}</span>
                         <button
@@ -748,7 +748,7 @@ export function CompanyStudentsExplorer({
                           ? t("skillsPlaceholder")
                           : ""
                       }
-                      className="min-w-[68px] flex-1 bg-transparent text-xs font-medium outline-none dark:text-white dark:placeholder:text-[#78a391]"
+                      className="min-w-[68px] flex-1 bg-transparent text-xs font-medium outline-none dark:text-white dark:placeholder:text-[#938d88]"
                     />
 
                     <button
@@ -758,16 +758,16 @@ export function CompanyStudentsExplorer({
                         setSkillPickerOpen((v) => !v);
                       }}
                       aria-label={t("skillsTitle")}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer text-xs text-[#5f7f72] dark:text-[#86b29f]"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer text-xs text-[#736e6b] dark:text-[#a29b96]"
                     >
                       ▾
                     </button>
                   </div>
 
                   {skillPickerOpen ? (
-                    <div className="mt-1.5 max-h-44 overflow-y-auto rounded-xl border border-[#cde6da] bg-white p-1.5 shadow-lg dark:border-[#1f6649] dark:bg-[#082419]">
+                    <div className="mt-1.5 max-h-44 overflow-y-auto rounded-xl border border-[#e4d8cf] bg-white p-1.5 shadow-lg dark:border-[#d8510e] dark:bg-[#181210]">
                       {filteredSkillOptions.length === 0 ? (
-                        <p className="px-2.5 py-2 text-xs text-[#648275] dark:text-[#86b29f]">
+                        <p className="px-2.5 py-2 text-xs text-[#77726f] dark:text-[#a29b96]">
                           {t("skillsEmpty")}
                         </p>
                       ) : (
@@ -779,11 +779,11 @@ export function CompanyStudentsExplorer({
                               addSkillFilter(opt.key);
                               setSkillPickerOpen(false);
                             }}
-                            className="flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold text-[#183328] transition hover:bg-[#eaf8f1] dark:text-[#dcf5e9] dark:hover:bg-[#0f3827]"
+                            className="flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold text-[#2a211d] transition hover:bg-[#f7f0eb] dark:text-[#f4e7de] dark:hover:bg-[#2c1e18]"
                           >
                             <span>{opt.label}</span>
                             {opt.count > 0 ? (
-                              <span className="text-[11px] text-[#6d8a7e] dark:text-[#7da895]">
+                              <span className="text-[11px] text-[#7f7b78] dark:text-[#98928d]">
                                 {opt.count}
                               </span>
                             ) : null}
@@ -797,16 +797,16 @@ export function CompanyStudentsExplorer({
             </div>
 
             {/* 3. Hudud (Region) */}
-            <div className="border-b border-[#e4f1eb] py-4 dark:border-[#154531]">
+            <div className="border-b border-[#f0eae5] py-4 dark:border-[#37271f]">
               <button
                 type="button"
                 onClick={() => setOpenRegionSec((v) => !v)}
                 className="flex w-full cursor-pointer items-center justify-between text-left"
               >
-                <span className="text-[13px] font-extrabold text-[#122b21] dark:text-[#e6f7ee]">
+                <span className="text-[13px] font-extrabold text-[#1f1a18] dark:text-[#f6ede7]">
                   {t("regionTitle")}
                 </span>
-                <span className="text-xs text-[#648275] dark:text-[#86b29f]">
+                <span className="text-xs text-[#77726f] dark:text-[#a29b96]">
                   {openRegionSec ? "▴" : "▾"}
                 </span>
               </button>
@@ -825,14 +825,14 @@ export function CompanyStudentsExplorer({
                             type="checkbox"
                             checked={checked}
                             onChange={() => toggleRegion(reg)}
-                            className="size-4 cursor-pointer rounded border-[#b8d8c9] accent-[#0c8a58] dark:border-[#256b4e] dark:accent-[#27eba0]"
+                            className="size-4 cursor-pointer rounded border-[#d6c6ba] accent-[#d8520e] dark:border-[#d8520e] dark:accent-[#f17a2b]"
                           />
-                          <span className="font-medium text-[#223d32] dark:text-[#d4ede1]">
+                          <span className="font-medium text-[#342b26] dark:text-[#ebdfd6]">
                             {reg}
                           </span>
                         </span>
                         {count > 0 ? (
-                          <span className="text-xs font-semibold text-[#6e8b7f] dark:text-[#7fa896]">
+                          <span className="text-xs font-semibold text-[#807c79] dark:text-[#99938e]">
                             ({count})
                           </span>
                         ) : null}
@@ -844,7 +844,7 @@ export function CompanyStudentsExplorer({
                     <button
                       type="button"
                       onClick={() => setShowAllRegions((v) => !v)}
-                      className="mt-1 inline-flex cursor-pointer items-center gap-1 text-xs font-bold text-[#0c8a58] hover:underline dark:text-[#34eab0]"
+                      className="mt-1 inline-flex cursor-pointer items-center gap-1 text-xs font-bold text-[#d8520e] hover:underline dark:text-[#f28237]"
                     >
                       <span>
                         {showAllRegions ? t("showLess") : t("showMore")}
@@ -863,10 +863,10 @@ export function CompanyStudentsExplorer({
                 onClick={() => setOpenWorkTypeSec((v) => !v)}
                 className="flex w-full cursor-pointer items-center justify-between text-left"
               >
-                <span className="text-[13px] font-extrabold text-[#122b21] dark:text-[#e6f7ee]">
+                <span className="text-[13px] font-extrabold text-[#1f1a18] dark:text-[#f6ede7]">
                   {t("workTypeTitle")}
                 </span>
-                <span className="text-xs text-[#648275] dark:text-[#86b29f]">
+                <span className="text-xs text-[#77726f] dark:text-[#a29b96]">
                   {openWorkTypeSec ? "▴" : "▾"}
                 </span>
               </button>
@@ -884,9 +884,9 @@ export function CompanyStudentsExplorer({
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleWorkType(wt)}
-                          className="size-4 cursor-pointer rounded border-[#b8d8c9] accent-[#0c8a58] dark:border-[#256b4e] dark:accent-[#27eba0]"
+                          className="size-4 cursor-pointer rounded border-[#d6c6ba] accent-[#d8520e] dark:border-[#d8520e] dark:accent-[#f17a2b]"
                         />
-                        <span className="font-medium text-[#223d32] dark:text-[#d4ede1]">
+                        <span className="font-medium text-[#342b26] dark:text-[#ebdfd6]">
                           {t(`workTypes.${wt}`)}
                         </span>
                       </label>
@@ -897,10 +897,10 @@ export function CompanyStudentsExplorer({
             </div>
 
             {/* 5. TZ 3: Kamida N ta kasb ko'nikmasi mos (0..6) */}
-            <div className="mt-4 border-t border-[#e4f1eb] pt-4 dark:border-[#154531]">
+            <div className="mt-4 border-t border-[#f0eae5] pt-4 dark:border-[#37271f]">
               <label
                 htmlFor="min-skill-match"
-                className="block text-[13px] font-extrabold text-[#122b21] dark:text-[#e6f7ee]"
+                className="block text-[13px] font-extrabold text-[#1f1a18] dark:text-[#f6ede7]"
               >
                 {"Kamida N ta ko'nikma mos"}
               </label>
@@ -908,7 +908,7 @@ export function CompanyStudentsExplorer({
                 id="min-skill-match"
                 value={minSkillMatch}
                 onChange={(e) => setMinSkillMatch(Number(e.target.value))}
-                className="mt-2 h-9 w-full cursor-pointer rounded-xl border border-[#cde6da] bg-[#f8fcfa] px-2.5 text-xs font-bold outline-none focus:border-[#0e935f] dark:border-[#1d5e43] dark:bg-[#072016] dark:text-white"
+                className="mt-2 h-9 w-full cursor-pointer rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] px-2.5 text-xs font-bold outline-none focus:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#15100e] dark:text-white"
               >
                 <option value={0}>{"Barchasi (0–6)"}</option>
                 {[1, 2, 3, 4, 5, 6].map((n) => (
@@ -923,7 +923,7 @@ export function CompanyStudentsExplorer({
           {/* ---------- COLUMN 2: CANDIDATES LIST ---------- */}
           <section className={`${styles.panel} p-4 sm:p-5`}>
             <div className="flex items-center justify-between gap-2 pb-3.5">
-              <h2 className="text-[15px] font-extrabold text-[#0d241b] dark:text-[#effaf4]">
+              <h2 className="text-[15px] font-extrabold text-[#191513] dark:text-[#f9f4f0]">
                 {t("selectedStudentsTitle", {
                   count: filteredCandidates.length,
                 })}
@@ -937,8 +937,8 @@ export function CompanyStudentsExplorer({
                   title={t("savedOnlyAria")}
                   className={`inline-flex size-8 cursor-pointer items-center justify-center rounded-lg border transition ${
                     savedOnly
-                      ? "border-[#0e935f] bg-[#e2f7ec] text-[#09754b] dark:border-[#34eab0] dark:bg-[#104530] dark:text-[#34eab0]"
-                      : "border-transparent text-[#5b7a6d] hover:bg-[#edf7f2] dark:text-[#8bb5a3] dark:hover:bg-[#0c2d20]"
+                      ? "border-[#d8530e] bg-[#f6ebe3] text-[#d94f0c] dark:border-[#f28237] dark:bg-[#35241b] dark:text-[#f28237]"
+                      : "border-transparent text-[#6f6a66] hover:bg-[#f6f1ee] dark:text-[#a59f9b] dark:hover:bg-[#1e1815]"
                   }`}
                 >
                   <svg
@@ -962,8 +962,8 @@ export function CompanyStudentsExplorer({
                   aria-label={t("searchBtn")}
                   className={`inline-flex size-8 cursor-pointer items-center justify-center rounded-lg border transition ${
                     listSearchOpen || listQuery
-                      ? "border-[#0e935f]/35 bg-[#e6f7ef] text-[#09754b] dark:border-[#34eab0]/40 dark:bg-[#0e3a28] dark:text-[#34eab0]"
-                      : "border-transparent text-[#5b7a6d] hover:bg-[#edf7f2] dark:text-[#8bb5a3] dark:hover:bg-[#0c2d20]"
+                      ? "border-[#d8530e]/35 bg-[#f6ede7] text-[#d94f0c] dark:border-[#f28237]/40 dark:bg-[#2d1f17] dark:text-[#f28237]"
+                      : "border-transparent text-[#6f6a66] hover:bg-[#f6f1ee] dark:text-[#a59f9b] dark:hover:bg-[#1e1815]"
                   }`}
                 >
                   <svg
@@ -991,17 +991,17 @@ export function CompanyStudentsExplorer({
                   value={listQuery}
                   onChange={(e) => setListQuery(e.target.value)}
                   placeholder={t("listSearchPlaceholder")}
-                  className="h-9 w-full rounded-xl border border-[#cde6da] bg-[#f8fcfa] px-3 text-xs font-medium outline-none focus:border-[#0e935f] dark:border-[#1d5e43] dark:bg-[#072016] dark:text-white dark:placeholder:text-[#78a391] dark:focus:border-[#34eab0]"
+                  className="h-9 w-full rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] px-3 text-xs font-medium outline-none focus:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#15100e] dark:text-white dark:placeholder:text-[#938d88] dark:focus:border-[#f28237]"
                 />
               </div>
             ) : null}
 
             {filteredCandidates.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#cde5d9] px-4 py-10 text-center dark:border-[#1c5940]">
-                <p className="text-sm font-bold text-[#153126] dark:text-[#e6f7ee]">
+              <div className="rounded-2xl border border-dashed border-[#e4d7ce] px-4 py-10 text-center dark:border-[#d84f0e]">
+                <p className="text-sm font-bold text-[#281f1a] dark:text-[#f6ede7]">
                   {t("emptyListTitle")}
                 </p>
-                <p className="mt-1 text-xs text-[#607f72] dark:text-[#88b2a0]">
+                <p className="mt-1 text-xs text-[#746f6b] dark:text-[#a29c98]">
                   {t("emptyListHint")}
                 </p>
               </div>
@@ -1033,22 +1033,22 @@ export function CompanyStudentsExplorer({
                           <img
                             src={cand.photo}
                             alt={cand.shortName}
-                            className="size-11 shrink-0 rounded-xl object-cover ring-1 ring-[#0e935f]/20 dark:ring-[#34eab0]/30"
+                            className="size-11 shrink-0 rounded-xl object-cover ring-1 ring-[#d8530e]/20 dark:ring-[#f28237]/30"
                           />
                         ) : (
-                          <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#d3f3e3] text-sm font-extrabold tracking-tight text-[#086d46] dark:bg-[#104530] dark:text-[#3be7a3]">
+                          <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#f1e1d5] text-sm font-extrabold tracking-tight text-[#da4e0c] dark:bg-[#35241b] dark:text-[#f2853b]">
                             {cand.initials}
                           </div>
                         )}
 
                         <div className="min-w-0">
-                          <h3 className="truncate text-sm font-extrabold text-[#0c2219] dark:text-[#f2fbf6]">
+                          <h3 className="truncate text-sm font-extrabold text-[#181412] dark:text-[#faf6f3]">
                             {cand.shortName}
                           </h3>
-                          <p className="truncate text-xs font-medium text-[#4a6a5d] dark:text-[#98c1b0]">
+                          <p className="truncate text-xs font-medium text-[#5e5956] dark:text-[#b2aca7]">
                             {cand.roleTitle}
                           </p>
-                          <div className="mt-1 flex items-center gap-1 text-[11px] font-medium text-[#5c7b6e] dark:text-[#86b09e]">
+                          <div className="mt-1 flex items-center gap-1 text-[11px] font-medium text-[#706b67] dark:text-[#a09a96]">
                             <svg
                               aria-hidden
                               width="12"
@@ -1059,7 +1059,7 @@ export function CompanyStudentsExplorer({
                               strokeWidth="2"
                               strokeLinecap="round"
                               strokeLinejoin="round"
-                              className="shrink-0 text-[#0c8a58] dark:text-[#34eab0]"
+                              className="shrink-0 text-[#d8520e] dark:text-[#f28237]"
                             >
                               <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                               <circle cx="12" cy="10" r="3" />
@@ -1074,7 +1074,7 @@ export function CompanyStudentsExplorer({
                       {topSkills.length > 0 ? (
                         <div className="flex shrink-0 flex-col items-end gap-1.5">
                           {cand.skillMatchCount !== null ? (
-                            <span className="rounded-full bg-[#e3f7ec] px-2 py-0.5 text-[10px] font-extrabold text-[#086d46] dark:bg-[#104530] dark:text-[#3be7a3]">
+                            <span className="rounded-full bg-[#f6ece4] px-2 py-0.5 text-[10px] font-extrabold text-[#da4e0c] dark:bg-[#35241b] dark:text-[#f2853b]">
                               {`Ko'nikmalar: ${cand.skillMatchCount} / 6`}
                             </span>
                           ) : null}
@@ -1085,7 +1085,7 @@ export function CompanyStudentsExplorer({
                           ))}
                         </div>
                       ) : cand.skillMatchCount !== null ? (
-                        <span className="shrink-0 rounded-full bg-[#e3f7ec] px-2 py-0.5 text-[10px] font-extrabold text-[#086d46] dark:bg-[#104530] dark:text-[#3be7a3]">
+                        <span className="shrink-0 rounded-full bg-[#f6ece4] px-2 py-0.5 text-[10px] font-extrabold text-[#da4e0c] dark:bg-[#35241b] dark:text-[#f2853b]">
                           {`Ko'nikmalar: ${cand.skillMatchCount} / 6`}
                         </span>
                       ) : null}
@@ -1099,7 +1099,7 @@ export function CompanyStudentsExplorer({
           {/* ---------- COLUMN 3: CV PREVIEW (FOLDED DOG-EAR DOCUMENT) ---------- */}
           <section className={`${styles.panel} p-4 sm:p-5 lg:sticky lg:top-22`}>
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
-              <h2 className="text-[16px] font-extrabold text-[#0d241b] dark:text-[#effaf4]">
+              <h2 className="text-[16px] font-extrabold text-[#191513] dark:text-[#f9f4f0]">
                 {t("cvPreviewTitle")}
               </h2>
 
@@ -1113,8 +1113,8 @@ export function CompanyStudentsExplorer({
                     title={t("bookmarkAria")}
                     className={`inline-flex size-9.5 cursor-pointer items-center justify-center rounded-xl border transition ${
                       likedSet.has(activeCandidate.id)
-                        ? "border-[#0e935f] bg-[#e2f7ec] text-[#09754b] dark:border-[#34eab0] dark:bg-[#114832] dark:text-[#34eab0]"
-                        : "border-[#cde5d9] bg-white text-[#355649] hover:border-[#0e935f] dark:border-[#1f6246] dark:bg-[#082319] dark:text-[#b6dfd0] dark:hover:border-[#34eab0]"
+                        ? "border-[#d8530e] bg-[#f6ebe3] text-[#d94f0c] dark:border-[#f28237] dark:bg-[#38261d] dark:text-[#f28237]"
+                        : "border-[#e4d7ce] bg-white text-[#4a4541] hover:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#17120f] dark:text-[#ddc7b8] dark:hover:border-[#f28237]"
                     }`}
                   >
                     <svg
@@ -1161,11 +1161,11 @@ export function CompanyStudentsExplorer({
             </div>
 
             {!activeCandidate ? (
-              <div className="rounded-2xl border border-dashed border-[#cde5d9] px-5 py-14 text-center dark:border-[#1c5940]">
-                <p className="text-sm font-bold text-[#153126] dark:text-[#e6f7ee]">
+              <div className="rounded-2xl border border-dashed border-[#e4d7ce] px-5 py-14 text-center dark:border-[#d84f0e]">
+                <p className="text-sm font-bold text-[#281f1a] dark:text-[#f6ede7]">
                   {t("emptyListTitle")}
                 </p>
-                <p className="mt-1 text-xs text-[#607f72] dark:text-[#88b2a0]">
+                <p className="mt-1 text-xs text-[#746f6b] dark:text-[#a29c98]">
                   {t("emptyListHint")}
                 </p>
               </div>
@@ -1185,8 +1185,8 @@ export function CompanyStudentsExplorer({
                       x2="100%"
                       y2="0%"
                     >
-                      <stop offset="0%" stopColor="#d3ede1" />
-                      <stop offset="100%" stopColor="#eef9f4" />
+                      <stop offset="0%" stopColor="#ebded5" />
+                      <stop offset="100%" stopColor="#f8f3ef" />
                     </linearGradient>
                     <linearGradient
                       id="dogEarDark"
@@ -1195,46 +1195,46 @@ export function CompanyStudentsExplorer({
                       x2="100%"
                       y2="0%"
                     >
-                      <stop offset="0%" stopColor="#196447" />
-                      <stop offset="100%" stopColor="#0d3727" />
+                      <stop offset="0%" stopColor="#d8500e" />
+                      <stop offset="100%" stopColor="#2b1d16" />
                     </linearGradient>
                   </defs>
                   <path
                     d="M1 1 L1 26 Q1 36 11 36 L37 36 Z"
-                    className="fill-[url(#dogEarLight)] stroke-[#b7dccb] dark:fill-[url(#dogEarDark)] dark:stroke-[#34eab0]/55"
+                    className="fill-[url(#dogEarLight)] stroke-[#dac7b9] dark:fill-[url(#dogEarDark)] dark:stroke-[#f28237]/55"
                     strokeWidth="1.2"
                   />
                 </svg>
 
                 <article className={`${styles.cvSheet} p-5 sm:p-6`}>
                   {/* Candidate Header */}
-                  <div className="flex flex-wrap items-start gap-4 border-b border-[#e5f1eb] pb-5 pr-6 dark:border-[#174d37]">
+                  <div className="flex flex-wrap items-start gap-4 border-b border-[#f0eae6] pb-5 pr-6 dark:border-[#3d2b22]">
                     {activeCandidate.photo ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={activeCandidate.photo}
                         alt={activeCandidate.fullName}
-                        className="size-15 shrink-0 rounded-2xl object-cover ring-1 ring-[#0e935f]/25 dark:ring-[#34eab0]/35"
+                        className="size-15 shrink-0 rounded-2xl object-cover ring-1 ring-[#d8530e]/25 dark:ring-[#f28237]/35"
                       />
                     ) : (
-                      <div className="flex size-15 shrink-0 items-center justify-center rounded-2xl bg-[#d6f4e5] text-lg font-extrabold tracking-tight text-[#086d46] dark:bg-[#114832] dark:text-[#3be7a3]">
+                      <div className="flex size-15 shrink-0 items-center justify-center rounded-2xl bg-[#f2e3d8] text-lg font-extrabold tracking-tight text-[#da4e0c] dark:bg-[#38261d] dark:text-[#f2853b]">
                         {activeCandidate.initials}
                       </div>
                     )}
 
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-xl font-extrabold tracking-tight text-[#0b2017] dark:text-[#f4fbf8]">
+                        <h3 className="text-xl font-extrabold tracking-tight text-[#161210] dark:text-[#fbf7f4]">
                           {activeCandidate.fullName}
                         </h3>
-                        <span className="inline-flex items-center rounded-full border border-[#0e935f]/20 bg-[#ebf9f2] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0a7a4e] dark:border-[#34eab0]/30 dark:bg-[#0d3927] dark:text-[#3be7a3]">
+                        <span className="inline-flex items-center rounded-full border border-[#d8530e]/20 bg-[#f8f1ec] px-2.5 py-0.5 text-[11px] font-extrabold text-[#d8500d] dark:border-[#f28237]/30 dark:bg-[#2c1e16] dark:text-[#f2853b]">
                           {t("aiQualityBadge", {
                             score: activeCandidate.aiScore,
                           })}
                         </span>
                       </div>
 
-                      <p className="mt-0.5 text-sm font-semibold text-[#48685b] dark:text-[#9ec5b4]">
+                      <p className="mt-0.5 text-sm font-semibold text-[#5c5754] dark:text-[#c3afa0]">
                         {activeCandidate.roleTitle}
                       </p>
 
@@ -1250,8 +1250,8 @@ export function CompanyStudentsExplorer({
 
                       {/* Contact details or Locked Subscription Notice */}
                       {activeCandidate.isLocked ? (
-                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#cde6da] bg-[#f4fbf7] px-3 py-2 text-xs dark:border-[#1c5c42] dark:bg-[#082419]">
-                          <span className="text-[#3e5f52] dark:text-[#9bc3b2]">
+                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#e4d8cf] bg-[#fbf7f4] px-3 py-2 text-xs dark:border-[#d84f0e] dark:bg-[#181210]">
+                          <span className="text-[#534e4a] dark:text-[#c1ac9d]">
                             {t("lockedTeaserNotice")}
                           </span>
                           <button
@@ -1259,7 +1259,7 @@ export function CompanyStudentsExplorer({
                             onClick={() =>
                               setUnlockModalCvId(activeCandidate.id)
                             }
-                            className="cursor-pointer font-extrabold text-[#0b8555] hover:underline dark:text-[#34eab0]"
+                            className="cursor-pointer font-extrabold text-[#d8520e] hover:underline dark:text-[#f28237]"
                           >
                             {t("unlockSubscriptionBtn")} →
                           </button>
@@ -1267,7 +1267,7 @@ export function CompanyStudentsExplorer({
                       ) : activeCandidate.contact.phone ||
                         activeCandidate.contact.email ||
                         activeCandidate.contact.telegram ? (
-                        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-[#47685b] dark:text-[#98c1b0]">
+                        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-[#5c5753] dark:text-[#b2aca7]">
                           {activeCandidate.contact.phone ? (
                             <span>{activeCandidate.contact.phone}</span>
                           ) : null}
@@ -1283,7 +1283,7 @@ export function CompanyStudentsExplorer({
                   </div>
 
                   {/* EDUCATION SECTION */}
-                  <div className="border-b border-[#e5f1eb] py-4 dark:border-[#174d37]">
+                  <div className="border-b border-[#f0eae6] py-4 dark:border-[#3d2b22]">
                     <div className="flex items-center gap-2">
                       <svg
                         aria-hidden
@@ -1295,18 +1295,18 @@ export function CompanyStudentsExplorer({
                         strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        className="text-[#0c8a58] dark:text-[#34eab0]"
+                        className="text-[#d8520e] dark:text-[#f28237]"
                       >
                         <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
                         <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
                       </svg>
-                      <h4 className="text-[15px] font-extrabold text-[#0d241b] dark:text-[#effaf4]">
+                      <h4 className="text-[15px] font-extrabold text-[#191513] dark:text-[#f9f4f0]">
                         {t("educationTitle")}
                       </h4>
                     </div>
 
                     {activeCandidate.education.length === 0 ? (
-                      <p className="mt-2.5 text-xs text-[#648275] dark:text-[#86b29f]">
+                      <p className="mt-2.5 text-xs text-[#77726f] dark:text-[#a29b96]">
                         {t("educationEmpty")}
                       </p>
                     ) : (
@@ -1325,18 +1325,18 @@ export function CompanyStudentsExplorer({
                               key={`${edu.institution}-${idx}`}
                               className="flex items-start gap-2.5"
                             >
-                              <span className="mt-1.5 size-2 shrink-0 rounded-full bg-[#0e935f] dark:bg-[#34eab0]" />
+                              <span className="mt-1.5 size-2 shrink-0 rounded-full bg-[#d8530e] dark:bg-[#f28237]" />
                               <div className="min-w-0">
-                                <p className="text-[13.5px] font-bold text-[#10291f] dark:text-[#eefaf3]">
+                                <p className="text-[13.5px] font-bold text-[#1d1816] dark:text-[#f9f3ef]">
                                   {edu.institution}
                                 </p>
                                 {degreeLine ? (
-                                  <p className="text-xs font-medium text-[#4f6e61] dark:text-[#9ec5b4]">
+                                  <p className="text-xs font-medium text-[#635e5a] dark:text-[#c3afa0]">
                                     {degreeLine}
                                   </p>
                                 ) : null}
                                 {yearsLine ? (
-                                  <p className="mt-0.5 text-xs text-[#6a887b] dark:text-[#82ad9a]">
+                                  <p className="mt-0.5 text-xs text-[#7d7875] dark:text-[#9d9792]">
                                     {yearsLine}
                                   </p>
                                 ) : null}
@@ -1350,7 +1350,7 @@ export function CompanyStudentsExplorer({
 
                   {/* PROJECTS SECTION (shown when candidate has projects) */}
                   {activeCandidate.projects.length > 0 ? (
-                    <div className="border-b border-[#e5f1eb] py-4 dark:border-[#174d37]">
+                    <div className="border-b border-[#f0eae6] py-4 dark:border-[#3d2b22]">
                       <div className="flex items-center gap-2">
                         <svg
                           aria-hidden
@@ -1362,13 +1362,13 @@ export function CompanyStudentsExplorer({
                           strokeWidth="2"
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          className="text-[#0c8a58] dark:text-[#34eab0]"
+                          className="text-[#d8520e] dark:text-[#f28237]"
                         >
                           <polygon points="12 2 2 7 12 12 22 7 12 2" />
                           <polyline points="2 17 12 22 22 17" />
                           <polyline points="2 12 12 17 22 12" />
                         </svg>
-                        <h4 className="text-[15px] font-extrabold text-[#0d241b] dark:text-[#effaf4]">
+                        <h4 className="text-[15px] font-extrabold text-[#191513] dark:text-[#f9f4f0]">
                           {t("projectsTitle")}
                         </h4>
                       </div>
@@ -1384,14 +1384,14 @@ export function CompanyStudentsExplorer({
                               key={`${proj.name}-${idx}`}
                               className="flex items-start gap-2.5"
                             >
-                              <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#10291f] dark:bg-[#9ec5b4]" />
+                              <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#1d1816] dark:bg-[#c3afa0]" />
                               <div className="min-w-0 flex-1">
-                                <p className="text-[13.5px] font-bold text-[#10291f] dark:text-[#eefaf3]">
+                                <p className="text-[13.5px] font-bold text-[#1d1816] dark:text-[#f9f3ef]">
                                   {proj.name}
                                   {proj.year ? ` (${proj.year})` : ""}
                                 </p>
                                 {proj.description ? (
-                                  <p className="mt-0.5 text-xs leading-relaxed text-[#4f6e61] dark:text-[#9ec5b4]">
+                                  <p className="mt-0.5 text-xs leading-relaxed text-[#635e5a] dark:text-[#c3afa0]">
                                     {proj.description}
                                   </p>
                                 ) : null}
@@ -1417,7 +1417,7 @@ export function CompanyStudentsExplorer({
 
                   {/* EXPERIENCE SECTION (shown when candidate has work experience) */}
                   {activeCandidate.experience.length > 0 ? (
-                    <div className="border-b border-[#e5f1eb] py-4 dark:border-[#174d37]">
+                    <div className="border-b border-[#f0eae6] py-4 dark:border-[#3d2b22]">
                       <div className="flex items-center gap-2">
                         <svg
                           aria-hidden
@@ -1429,7 +1429,7 @@ export function CompanyStudentsExplorer({
                           strokeWidth="2"
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          className="text-[#0c8a58] dark:text-[#34eab0]"
+                          className="text-[#d8520e] dark:text-[#f28237]"
                         >
                           <rect
                             width="20"
@@ -1441,7 +1441,7 @@ export function CompanyStudentsExplorer({
                           />
                           <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
                         </svg>
-                        <h4 className="text-[15px] font-extrabold text-[#0d241b] dark:text-[#effaf4]">
+                        <h4 className="text-[15px] font-extrabold text-[#191513] dark:text-[#f9f4f0]">
                           {t("experienceTitle")}
                         </h4>
                       </div>
@@ -1462,20 +1462,20 @@ export function CompanyStudentsExplorer({
                               key={`${exp.organization}-${idx}`}
                               className="flex items-start gap-2.5"
                             >
-                              <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#10291f] dark:bg-[#9ec5b4]" />
+                              <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#1d1816] dark:bg-[#c3afa0]" />
                               <div className="min-w-0 flex-1">
-                                <p className="text-[13.5px] font-bold text-[#10291f] dark:text-[#eefaf3]">
+                                <p className="text-[13.5px] font-bold text-[#1d1816] dark:text-[#f9f3ef]">
                                   {exp.position
                                     ? `${exp.position} · ${exp.organization}`
                                     : exp.organization}
                                 </p>
                                 {period ? (
-                                  <p className="text-[11px] font-medium text-[#6a887b] dark:text-[#82ad9a]">
+                                  <p className="text-[11px] font-medium text-[#7d7875] dark:text-[#9d9792]">
                                     {period}
                                   </p>
                                 ) : null}
                                 {exp.description ? (
-                                  <p className="mt-0.5 text-xs leading-relaxed text-[#4f6e61] dark:text-[#9ec5b4]">
+                                  <p className="mt-0.5 text-xs leading-relaxed text-[#635e5a] dark:text-[#c3afa0]">
                                     {exp.description}
                                   </p>
                                 ) : null}
@@ -1503,11 +1503,11 @@ export function CompanyStudentsExplorer({
                   {activeCandidate.projects.length === 0 &&
                   activeCandidate.experience.length === 0 &&
                   activeCandidate.about ? (
-                    <div className="border-b border-[#e5f1eb] py-4 dark:border-[#174d37]">
-                      <h4 className="text-[14px] font-extrabold text-[#0d241b] dark:text-[#effaf4]">
+                    <div className="border-b border-[#f0eae6] py-4 dark:border-[#3d2b22]">
+                      <h4 className="text-[14px] font-extrabold text-[#191513] dark:text-[#f9f4f0]">
                         {t("aboutTitle")}
                       </h4>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#4f6e61] dark:text-[#9ec5b4]">
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#635e5a] dark:text-[#c3afa0]">
                         {activeCandidate.about}
                       </p>
                     </div>
@@ -1521,7 +1521,7 @@ export function CompanyStudentsExplorer({
                         {activeCandidate.languages.map((lang) => (
                           <span
                             key={lang.name}
-                            className="inline-flex items-center rounded-lg border border-[#d6eae0] bg-[#f5fbf8] px-2.5 py-1 text-[11px] font-semibold text-[#2a4a3d] dark:border-[#1b593f] dark:bg-[#09261b] dark:text-[#c7ebd9]"
+                            className="inline-flex items-center rounded-lg border border-[#e9dfd7] bg-[#fbf8f5] px-2.5 py-1 text-[11px] font-semibold text-[#3e3936] dark:border-[#d84f0e] dark:bg-[#191411] dark:text-[#e9d6c9]"
                           >
                             {lang.level
                               ? `${prettySkillLabel(lang.name)} (${lang.level})`
@@ -1530,7 +1530,7 @@ export function CompanyStudentsExplorer({
                         ))}
 
                         {activeCandidate.personalityLabel ? (
-                          <span className="inline-flex items-center rounded-lg border border-[#0e935f]/25 bg-[#ebf9f2] px-2.5 py-1 text-[11px] font-bold text-[#09754b] dark:border-[#34eab0]/30 dark:bg-[#0e3a28] dark:text-[#4ef0b2]">
+                          <span className="inline-flex items-center rounded-lg border border-[#d8530e]/25 bg-[#f8f1ec] px-2.5 py-1 text-[11px] font-bold text-[#d94f0c] dark:border-[#f28237]/30 dark:bg-[#2d1f17] dark:text-[#f39049]">
                             {activeCandidate.personalityLabel}
                           </span>
                         ) : null}
@@ -1540,7 +1540,7 @@ export function CompanyStudentsExplorer({
                     <div className="flex flex-wrap items-center justify-between gap-2.5">
                       <Link
                         href={`/company/students/${activeCandidate.id}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0b8555] hover:underline dark:text-[#34eab0]"
+                        className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#d8520e] hover:underline dark:text-[#f28237]"
                       >
                         <span>{t("openFullCv")}</span>
                         <span>→</span>
@@ -1552,7 +1552,7 @@ export function CompanyStudentsExplorer({
                           onClick={() =>
                             setUnlockModalCvId(activeCandidate.id)
                           }
-                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#cde6da] bg-[#f4fbf7] px-3 py-1.5 text-xs font-bold text-[#09754b] transition hover:border-[#0e935f] dark:border-[#1e6146] dark:bg-[#0a291d] dark:text-[#3be7a3]"
+                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#e4d8cf] bg-[#fbf7f4] px-3 py-1.5 text-xs font-bold text-[#d94f0c] transition hover:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#1b1512] dark:text-[#f2853b]"
                         >
                           {t("unlockSubscriptionBtn")}
                         </button>
@@ -1561,7 +1561,7 @@ export function CompanyStudentsExplorer({
                           href={`/api/cv/${activeCandidate.id}/pdf`}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-[#cde6da] bg-[#f4fbf7] px-3 py-1.5 text-xs font-bold text-[#09754b] transition hover:border-[#0e935f] dark:border-[#1e6146] dark:bg-[#0a291d] dark:text-[#3be7a3]"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-[#e4d8cf] bg-[#fbf7f4] px-3 py-1.5 text-xs font-bold text-[#d94f0c] transition hover:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#1b1512] dark:text-[#f2853b]"
                         >
                           <svg
                             aria-hidden
@@ -1600,14 +1600,14 @@ export function CompanyStudentsExplorer({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl border border-[#cde6da] bg-white p-6 shadow-2xl dark:border-[#247353] dark:bg-[#071f16]"
+            className="w-full max-w-md rounded-3xl border border-[#e4d8cf] bg-white p-6 shadow-2xl dark:border-[#d8520e] dark:bg-[#15100e]"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h3 className="text-lg font-extrabold text-[#0c2219] dark:text-[#f2fbf6]">
+                <h3 className="text-lg font-extrabold text-[#181412] dark:text-[#faf6f3]">
                   {t("messageModal.title")}
                 </h3>
-                <p className="mt-1 text-xs text-[#557568] dark:text-[#98c1b0]">
+                <p className="mt-1 text-xs text-[#696461] dark:text-[#b2aca7]">
                   {t("messageModal.subtitle", {
                     name: messageTarget.fullName,
                   })}
@@ -1616,7 +1616,7 @@ export function CompanyStudentsExplorer({
               <button
                 type="button"
                 onClick={() => setMessageTarget(null)}
-                className="cursor-pointer rounded-lg px-2 py-1 text-sm font-bold text-[#5b7a6d] hover:bg-[#edf7f2] dark:text-[#98c1b0] dark:hover:bg-[#0d3123]"
+                className="cursor-pointer rounded-lg px-2 py-1 text-sm font-bold text-[#6f6a66] hover:bg-[#f6f1ee] dark:text-[#b2aca7] dark:hover:bg-[#211a17]"
               >
                 ✕
               </button>
@@ -1625,13 +1625,13 @@ export function CompanyStudentsExplorer({
             <div className="mt-4 space-y-3.5">
               {companyVacancies.length > 0 ? (
                 <div>
-                  <label className="mb-1.5 block text-xs font-bold text-[#183328] dark:text-[#d9f3e7]">
+                  <label className="mb-1.5 block text-xs font-bold text-[#2a211d] dark:text-[#f1e4db]">
                     {t("messageModal.vacancyLabel")}
                   </label>
                   <select
                     value={selectedVacancyId}
                     onChange={(e) => setSelectedVacancyId(e.target.value)}
-                    className="h-10 w-full rounded-xl border border-[#cde6da] bg-[#f8fcfa] px-3 text-xs font-semibold outline-none focus:border-[#0e935f] dark:border-[#1f6246] dark:bg-[#09261b] dark:text-white"
+                    className="h-10 w-full rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] px-3 text-xs font-semibold outline-none focus:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#191411] dark:text-white"
                   >
                     <option value="">{t("messageModal.vacancyNone")}</option>
                     {companyVacancies.map((vac) => (
@@ -1644,7 +1644,7 @@ export function CompanyStudentsExplorer({
               ) : null}
 
               <div>
-                <label className="mb-1.5 block text-xs font-bold text-[#183328] dark:text-[#d9f3e7]">
+                <label className="mb-1.5 block text-xs font-bold text-[#2a211d] dark:text-[#f1e4db]">
                   {t("messageModal.messageLabel")}
                 </label>
                 <textarea
@@ -1652,7 +1652,7 @@ export function CompanyStudentsExplorer({
                   value={messageText}
                   onChange={(e) => setMessageText(e.target.value)}
                   placeholder={t("messageModal.messagePlaceholder")}
-                  className="w-full rounded-xl border border-[#cde6da] bg-[#f8fcfa] p-3 text-xs leading-relaxed outline-none focus:border-[#0e935f] dark:border-[#1f6246] dark:bg-[#09261b] dark:text-white dark:placeholder:text-[#78a391]"
+                  className="w-full rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] p-3 text-xs leading-relaxed outline-none focus:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#191411] dark:text-white dark:placeholder:text-[#938d88]"
                 />
               </div>
 
@@ -1666,7 +1666,7 @@ export function CompanyStudentsExplorer({
                 <button
                   type="button"
                   onClick={() => setMessageTarget(null)}
-                  className="h-9.5 cursor-pointer rounded-xl border border-[#cde6da] px-3.5 text-xs font-bold text-[#355649] hover:bg-[#f2faf6] dark:border-[#1f6246] dark:text-[#bfe5d4] dark:hover:bg-[#0c2e20]"
+                  className="h-9.5 cursor-pointer rounded-xl border border-[#e4d8cf] px-3.5 text-xs font-bold text-[#4a4541] hover:bg-[#faf5f2] dark:border-[#d8500e] dark:text-[#e3cfc1] dark:hover:bg-[#1f1815]"
                 >
                   {t("messageModal.cancel")}
                 </button>
@@ -1674,7 +1674,7 @@ export function CompanyStudentsExplorer({
                   type="button"
                   disabled={sendingMessage}
                   onClick={() => submitDirectMessage(true)}
-                  className="h-9.5 cursor-pointer rounded-xl border border-[#0e935f]/35 bg-[#e6f7ef] px-3.5 text-xs font-extrabold text-[#09754b] hover:bg-[#d8f3e6] dark:border-[#34eab0]/40 dark:bg-[#0e3b29] dark:text-[#3be7a3]"
+                  className="h-9.5 cursor-pointer rounded-xl border border-[#d8530e]/35 bg-[#f6ede7] px-3.5 text-xs font-extrabold text-[#d94f0c] hover:bg-[#f1e4da] dark:border-[#f28237]/40 dark:bg-[#2e1f18] dark:text-[#f2853b]"
                 >
                   {t("messageModal.openChatOnly")}
                 </button>
@@ -1704,21 +1704,21 @@ export function CompanyStudentsExplorer({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[#cde6da] bg-white p-6 shadow-2xl dark:border-[#247353] dark:bg-[#071f16]"
+            className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[#e4d8cf] bg-white p-6 shadow-2xl dark:border-[#d8520e] dark:bg-[#15100e]"
           >
             <div className="mb-4 flex items-start justify-between gap-3">
               <div>
-                <h3 className="text-lg font-extrabold text-[#0c2219] dark:text-[#f2fbf6]">
+                <h3 className="text-lg font-extrabold text-[#181412] dark:text-[#faf6f3]">
                   {t("unlockModal.title")}
                 </h3>
-                <p className="mt-1 text-xs text-[#557568] dark:text-[#98c1b0]">
+                <p className="mt-1 text-xs text-[#696461] dark:text-[#b2aca7]">
                   {t("unlockModal.subtitle")}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setUnlockModalCvId(null)}
-                className="cursor-pointer rounded-lg px-2 py-1 text-sm font-bold text-[#5b7a6d] hover:bg-[#edf7f2] dark:text-[#98c1b0] dark:hover:bg-[#0d3123]"
+                className="cursor-pointer rounded-lg px-2 py-1 text-sm font-bold text-[#6f6a66] hover:bg-[#f6f1ee] dark:text-[#b2aca7] dark:hover:bg-[#211a17]"
               >
                 ✕
               </button>

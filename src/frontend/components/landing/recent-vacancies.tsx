@@ -69,7 +69,7 @@ export async function RecentVacancies({
 
           <Link
             href="/vacancies"
-            className="border-line bg-card/90 text-text hover:border-primary/50 hover:text-primary-text inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold shadow-xs transition-all dark:border-emerald-400/32 dark:bg-[#081f17]/90 dark:text-white dark:hover:border-emerald-300/65 dark:hover:text-[#6ee7b7]"
+            className="border-line bg-card/90 text-text hover:border-primary/50 hover:text-primary-text inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold shadow-xs transition-all dark:border-[#ff7a29]/30 dark:bg-[#191412]/90 dark:text-white dark:hover:border-[#ff944d]/65 dark:hover:text-[#ffb07a]"
           >
             <span>{t("viewAll")}</span>
             <ArrowRightIcon size={14} />
@@ -91,7 +91,7 @@ export async function RecentVacancies({
             </p>
             <Link
               href="/vacancies"
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-emerald-700 px-5 py-2.5 text-xs font-bold text-white transition-all hover:bg-emerald-800"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#ff7a29] to-[#f05a12] px-5 py-2.5 text-xs font-bold text-white shadow-[0_10px_22px_-8px_rgba(240,90,18,0.55)] transition-all hover:brightness-110"
             >
               <span>{t("emptyCta")}</span>
               <ArrowRightIcon size={14} />
@@ -109,7 +109,7 @@ export async function RecentVacancies({
               return (
                 <article
                   key={v.id}
-                  className="border-line/80 bg-card/92 hover:border-primary/45 hover:shadow-float flex flex-col justify-between rounded-3xl border p-5 shadow-xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 dark:border-emerald-400/24 dark:bg-gradient-to-b dark:from-[#09241b]/95 dark:to-[#061812]/95 dark:shadow-[0_18px_36px_-16px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(110,231,183,0.14)] dark:hover:border-emerald-300/55"
+                  className="border-line/80 bg-card/92 hover:border-primary/45 hover:shadow-float flex flex-col justify-between rounded-3xl border p-5 shadow-xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 dark:border-[#ff7a29]/24 dark:bg-gradient-to-b dark:from-[#1a1411]/95 dark:to-[#110d0b]/95 dark:shadow-[0_18px_36px_-16px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,176,122,0.14)] dark:hover:border-[#ff944d]/55"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
@@ -176,7 +176,7 @@ export async function RecentVacancies({
 
                     <Link
                       href={`/vacancies/${v.id}`}
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#059669]/12 px-3.5 py-1.5 text-xs font-bold text-[#047857] transition-colors hover:bg-[#059669] hover:text-white dark:border dark:border-emerald-400/30 dark:bg-[#0d3b2b]/80 dark:text-[#6ee7b7] dark:hover:bg-[#10b981] dark:hover:text-white"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#f05a12]/12 px-3.5 py-1.5 text-xs font-bold text-[#d94808] transition-colors hover:bg-[#f05a12] hover:text-white dark:border dark:border-[#ff7a29]/30 dark:bg-[#2b170e]/85 dark:text-[#ffb07a] dark:hover:bg-[#f05a12] dark:hover:text-white"
                     >
                       <span>{t("applyBtn")}</span>
                       <ArrowRightIcon size={13} />

@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Oʻzbekistonda vakansiyalar, online ish izlash, rezyume (CV) yaratish va nomzodlarni topish platformasi.",
     start_url: "/",
     display: "standalone",
-    background_color: "#022c22",
-    theme_color: "#047857",
+    background_color: "#0b0a0a",
+    theme_color: "#f05a12",
     icons: [
       {
         src: "/icon-192.png",

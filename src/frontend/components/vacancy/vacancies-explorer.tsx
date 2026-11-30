@@ -498,9 +498,9 @@ export function VacanciesExplorer({
           >
             <defs>
               <linearGradient id="vacOrbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#10b981" stopOpacity="0.12" />
-                <stop offset="50%" stopColor="#34eab0" stopOpacity="0.72" />
-                <stop offset="100%" stopColor="#059669" stopOpacity="0.18" />
+                <stop offset="0%" stopColor="#d8570e" stopOpacity="0.12" />
+                <stop offset="50%" stopColor="#f28237" stopOpacity="0.72" />
+                <stop offset="100%" stopColor="#e24f03" stopOpacity="0.18" />
               </linearGradient>
             </defs>
             <g transform="rotate(-17 210 132)">
@@ -519,7 +519,7 @@ export function VacanciesExplorer({
                 rx="178"
                 ry="54"
                 fill="none"
-                stroke="#6ee7b7"
+                stroke="#f39149"
                 strokeWidth="2.4"
                 strokeLinecap="round"
                 className={styles.orbitDash}
@@ -529,12 +529,12 @@ export function VacanciesExplorer({
 
           <div className="relative z-10 flex min-h-[216px] flex-col justify-center px-6 pt-8 pb-11 sm:min-h-[264px] sm:px-10 lg:min-h-[296px] lg:px-12">
             <div className="max-w-lg">
-              <h1 className="text-[30px] leading-[1.12] font-extrabold tracking-tight text-[#0b2017] sm:text-[40px] lg:text-[44px] dark:text-[#f4fbf8]">
+              <h1 className="text-[30px] leading-[1.12] font-extrabold tracking-tight text-[#161210] sm:text-[40px] lg:text-[44px] dark:text-[#fbf7f4]">
                 {t("heroTitleLine1")}{" "}
                 <br />
                 {t("heroTitleLine2")}
               </h1>
-              <p className="mt-2.5 text-sm font-medium text-[#48685b] sm:text-base dark:text-[#9ec5b4]">
+              <p className="mt-2.5 text-sm font-medium text-[#5c5754] sm:text-base dark:text-[#c3afa0]">
                 {t("heroSubtitle")}
               </p>
             </div>
@@ -559,7 +559,7 @@ export function VacanciesExplorer({
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="pointer-events-none absolute left-3.5 text-[#5b7a6d] dark:text-[#8eb5a4]"
+                className="pointer-events-none absolute left-3.5 text-[#6f6a66] dark:text-[#a7a19c]"
               >
                 <circle cx="11" cy="11" r="8" />
                 <path d="m21 21-4.3-4.3" />
@@ -572,7 +572,7 @@ export function VacanciesExplorer({
                   setAppliedQuery(e.target.value);
                 }}
                 placeholder={t("searchPlaceholder")}
-                className="h-11 w-full rounded-xl border border-[#d2e8dd] bg-[#f7fcfa] pr-3.5 pl-10 text-sm font-medium outline-none transition focus:border-[#0e935f] focus:bg-white dark:border-[#1e5c42] dark:bg-[#082218] dark:text-white dark:placeholder:text-[#7fa896] dark:focus:border-[#34eab0]"
+                className="h-11 w-full rounded-xl border border-[#e7dbd3] bg-[#f7fcfa] pr-3.5 pl-10 text-sm font-medium outline-none transition focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#17120f] dark:text-white dark:placeholder:text-[#99938e] dark:focus:border-[#f28237]"
               />
             </div>
 
@@ -588,7 +588,7 @@ export function VacanciesExplorer({
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="pointer-events-none absolute left-3.5 text-[#5b7a6d] dark:text-[#8eb5a4]"
+                className="pointer-events-none absolute left-3.5 text-[#6f6a66] dark:text-[#a7a19c]"
               >
                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                 <circle cx="12" cy="10" r="3" />
@@ -601,7 +601,7 @@ export function VacanciesExplorer({
                   setSelectedRegions(val ? [val] : []);
                 }}
                 aria-label={t("regionPlaceholder")}
-                className="h-11 w-full cursor-pointer appearance-none rounded-xl border border-[#d2e8dd] bg-[#f7fcfa] pr-9 pl-10 text-sm font-medium outline-none transition focus:border-[#0e935f] focus:bg-white dark:border-[#1e5c42] dark:bg-[#082218] dark:text-white dark:focus:border-[#34eab0]"
+                className="h-11 w-full cursor-pointer appearance-none rounded-xl border border-[#e7dbd3] bg-[#f7fcfa] pr-9 pl-10 text-sm font-medium outline-none transition focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#17120f] dark:text-white dark:focus:border-[#f28237]"
               >
                 <option value="">{t("regionPlaceholder")}</option>
                 {regionCounts.map(([reg]) => (
@@ -615,7 +615,7 @@ export function VacanciesExplorer({
                 width="13"
                 height="13"
                 viewBox="0 0 12 12"
-                className="pointer-events-none absolute right-3.5 text-[#5b7a6d] dark:text-[#8eb5a4]"
+                className="pointer-events-none absolute right-3.5 text-[#6f6a66] dark:text-[#a7a19c]"
               >
                 <path
                   d="M3 4.5 6 7.5 9 4.5"
@@ -642,8 +642,8 @@ export function VacanciesExplorer({
               onClick={() => handleQuickPill("ALL")}
               className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-4 text-xs font-extrabold transition ${
                 selectedWorkTypes.length === 0
-                  ? "border border-[#a8e2c8] bg-[#dcf6ea] text-[#096c45] dark:border-[#24805a] dark:bg-[#11422e] dark:text-[#34eab0]"
-                  : "border border-[#d7ebe1] bg-[#f7fcfa] text-[#355447] hover:border-[#0e935f]/45 dark:border-[#1c563e] dark:bg-[#092117] dark:text-[#b4decb]"
+                  ? "border border-[#dfc1ab] bg-[#f4e7de] text-[#d84f0e] dark:border-[#d8530e] dark:bg-[#34231b] dark:text-[#f28237]"
+                  : "border border-[#eae0d8] bg-[#f7fcfa] text-[#494440] hover:border-[#d8530e]/45 dark:border-[#d84f0e] dark:bg-[#16120f] dark:text-[#dbc6b7]"
               }`}
             >
               {t("pillAll")}
@@ -655,8 +655,8 @@ export function VacanciesExplorer({
               className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-bold transition ${
                 selectedWorkTypes.length === 1 &&
                 selectedWorkTypes[0] === "REMOTE"
-                  ? "border border-[#a8e2c8] bg-[#dcf6ea] text-[#096c45] dark:border-[#24805a] dark:bg-[#11422e] dark:text-[#34eab0]"
-                  : "border border-[#d7ebe1] bg-[#f7fcfa] text-[#355447] hover:border-[#0e935f]/45 dark:border-[#1c563e] dark:bg-[#092117] dark:text-[#b4decb]"
+                  ? "border border-[#dfc1ab] bg-[#f4e7de] text-[#d84f0e] dark:border-[#d8530e] dark:bg-[#34231b] dark:text-[#f28237]"
+                  : "border border-[#eae0d8] bg-[#f7fcfa] text-[#494440] hover:border-[#d8530e]/45 dark:border-[#d84f0e] dark:bg-[#16120f] dark:text-[#dbc6b7]"
               }`}
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -672,8 +672,8 @@ export function VacanciesExplorer({
               className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-bold transition ${
                 selectedWorkTypes.length === 1 &&
                 selectedWorkTypes[0] === "INTERNSHIP"
-                  ? "border border-[#a8e2c8] bg-[#dcf6ea] text-[#096c45] dark:border-[#24805a] dark:bg-[#11422e] dark:text-[#34eab0]"
-                  : "border border-[#d7ebe1] bg-[#f7fcfa] text-[#355447] hover:border-[#0e935f]/45 dark:border-[#1c563e] dark:bg-[#092117] dark:text-[#b4decb]"
+                  ? "border border-[#dfc1ab] bg-[#f4e7de] text-[#d84f0e] dark:border-[#d8530e] dark:bg-[#34231b] dark:text-[#f28237]"
+                  : "border border-[#eae0d8] bg-[#f7fcfa] text-[#494440] hover:border-[#d8530e]/45 dark:border-[#d84f0e] dark:bg-[#16120f] dark:text-[#dbc6b7]"
               }`}
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -689,8 +689,8 @@ export function VacanciesExplorer({
               className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-bold transition ${
                 selectedWorkTypes.length === 1 &&
                 selectedWorkTypes[0] === "FULL_TIME"
-                  ? "border border-[#a8e2c8] bg-[#dcf6ea] text-[#096c45] dark:border-[#24805a] dark:bg-[#11422e] dark:text-[#34eab0]"
-                  : "border border-[#d7ebe1] bg-[#f7fcfa] text-[#355447] hover:border-[#0e935f]/45 dark:border-[#1c563e] dark:bg-[#092117] dark:text-[#b4decb]"
+                  ? "border border-[#dfc1ab] bg-[#f4e7de] text-[#d84f0e] dark:border-[#d8530e] dark:bg-[#34231b] dark:text-[#f28237]"
+                  : "border border-[#eae0d8] bg-[#f7fcfa] text-[#494440] hover:border-[#d8530e]/45 dark:border-[#d84f0e] dark:bg-[#16120f] dark:text-[#dbc6b7]"
               }`}
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -704,7 +704,7 @@ export function VacanciesExplorer({
               <button
                 type="button"
                 onClick={resetAllFilters}
-                className="ml-auto cursor-pointer text-xs font-bold text-[#0c8454] hover:underline dark:text-[#34eab0]"
+                className="ml-auto cursor-pointer text-xs font-bold text-[#d8520e] hover:underline dark:text-[#f28237]"
               >
                 {t("clearFilters")}
               </button>
@@ -716,7 +716,7 @@ export function VacanciesExplorer({
         <div className="mt-6 grid grid-cols-1 items-start gap-4 lg:grid-cols-[238px_minmax(0,1fr)_306px] xl:grid-cols-[252px_minmax(0,1fr)_326px]">
           {/* ---------- COLUMN 1: LEFT FILTERS SIDEBAR ---------- */}
           <aside className={`${styles.panel} p-4 sm:p-5`}>
-            <div className="flex items-center justify-between border-b border-[#e2f0e9] pb-3 dark:border-[#144330]">
+            <div className="flex items-center justify-between border-b border-[#efe8e3] pb-3 dark:border-[#35251e]">
               <div className="flex items-center gap-2 text-sm font-extrabold">
                 <svg
                   aria-hidden
@@ -726,7 +726,7 @@ export function VacanciesExplorer({
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2.1"
-                  className="text-[#0c8a58] dark:text-[#34eab0]"
+                  className="text-[#d8520e] dark:text-[#f28237]"
                 >
                   <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
                 </svg>
@@ -735,7 +735,7 @@ export function VacanciesExplorer({
             </div>
 
             {/* Filter 1: Ish turi */}
-            <div className="border-b border-[#e2f0e9] py-3.5 dark:border-[#144330]">
+            <div className="border-b border-[#efe8e3] py-3.5 dark:border-[#35251e]">
               <button
                 type="button"
                 onClick={() => setOpenWorkTypeSec((v) => !v)}
@@ -750,14 +750,14 @@ export function VacanciesExplorer({
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
-                    className="text-[#0c8a58] dark:text-[#34eab0]"
+                    className="text-[#d8520e] dark:text-[#f28237]"
                   >
                     <rect width="20" height="14" x="2" y="7" rx="2" />
                     <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
                   </svg>
                   {t("workTypeTitle")}
                 </span>
-                <span className="text-[#5c7a6e] dark:text-[#8eb5a4]">
+                <span className="text-[#6f6a67] dark:text-[#a7a19c]">
                   {openWorkTypeSec ? "⌃" : "⌄"}
                 </span>
               </button>
@@ -776,17 +776,17 @@ export function VacanciesExplorer({
                           <span
                             className={`inline-flex size-4 items-center justify-center rounded border text-[10px] font-bold transition ${
                               checked
-                                ? "border-[#0e935f] bg-[#0e935f] text-white dark:border-[#24d28e] dark:bg-[#24d28e] dark:text-[#042417]"
-                                : "border-[#b8d4c6] bg-white dark:border-[#25644a] dark:bg-[#071d14]"
+                                ? "border-[#d8530e] bg-[#d8530e] text-white dark:border-[#f06610] dark:bg-[#f06610] dark:text-[#16110e]"
+                                : "border-[#d2c4ba] bg-white dark:border-[#d8510e] dark:bg-[#130f0d]"
                             }`}
                           >
                             {checked ? "✓" : ""}
                           </span>
-                          <span className="font-semibold text-[#234336] dark:text-[#d5f2e4]">
+                          <span className="font-semibold text-[#37322f] dark:text-[#f0e1d7]">
                             {t(`workTypes.${wt}`)}
                           </span>
                         </span>
-                        <span className="text-[11px] font-medium text-[#648276] dark:text-[#88b2a0]">
+                        <span className="text-[11px] font-medium text-[#77726f] dark:text-[#a29c98]">
                           ({workTypeCounts[wt]})
                         </span>
                       </label>
@@ -797,7 +797,7 @@ export function VacanciesExplorer({
             </div>
 
             {/* Filter 2: Hudud */}
-            <div className="border-b border-[#e2f0e9] py-3.5 dark:border-[#144330]">
+            <div className="border-b border-[#efe8e3] py-3.5 dark:border-[#35251e]">
               <button
                 type="button"
                 onClick={() => setOpenRegionSec((v) => !v)}
@@ -812,14 +812,14 @@ export function VacanciesExplorer({
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
-                    className="text-[#0c8a58] dark:text-[#34eab0]"
+                    className="text-[#d8520e] dark:text-[#f28237]"
                   >
                     <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                     <circle cx="12" cy="10" r="3" />
                   </svg>
                   {t("regionTitle")}
                 </span>
-                <span className="text-[#5c7a6e] dark:text-[#8eb5a4]">
+                <span className="text-[#6f6a67] dark:text-[#a7a19c]">
                   {openRegionSec ? "⌃" : "⌄"}
                 </span>
               </button>
@@ -838,17 +838,17 @@ export function VacanciesExplorer({
                           <span
                             className={`inline-flex size-4 items-center justify-center rounded border text-[10px] font-bold transition ${
                               checked
-                                ? "border-[#0e935f] bg-[#0e935f] text-white dark:border-[#24d28e] dark:bg-[#24d28e] dark:text-[#042417]"
-                                : "border-[#b8d4c6] bg-white dark:border-[#25644a] dark:bg-[#071d14]"
+                                ? "border-[#d8530e] bg-[#d8530e] text-white dark:border-[#f06610] dark:bg-[#f06610] dark:text-[#16110e]"
+                                : "border-[#d2c4ba] bg-white dark:border-[#d8510e] dark:bg-[#130f0d]"
                             }`}
                           >
                             {checked ? "✓" : ""}
                           </span>
-                          <span className="font-semibold text-[#234336] dark:text-[#d5f2e4]">
+                          <span className="font-semibold text-[#37322f] dark:text-[#f0e1d7]">
                             {reg}
                           </span>
                         </span>
-                        <span className="text-[11px] font-medium text-[#648276] dark:text-[#88b2a0]">
+                        <span className="text-[11px] font-medium text-[#77726f] dark:text-[#a29c98]">
                           ({count})
                         </span>
                       </label>
@@ -859,7 +859,7 @@ export function VacanciesExplorer({
                     <button
                       type="button"
                       onClick={() => setShowAllRegions((v) => !v)}
-                      className="mt-1 inline-flex cursor-pointer items-center gap-1 pt-1 text-xs font-bold text-[#0c8454] hover:underline dark:text-[#34eab0]"
+                      className="mt-1 inline-flex cursor-pointer items-center gap-1 pt-1 text-xs font-bold text-[#d8520e] hover:underline dark:text-[#f28237]"
                     >
                       <span>
                         {showAllRegions ? t("showLess") : t("showMore")}
@@ -887,7 +887,7 @@ export function VacanciesExplorer({
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
-                    className="text-[#0c8a58] dark:text-[#34eab0]"
+                    className="text-[#d8520e] dark:text-[#f28237]"
                   >
                     <rect width="20" height="12" x="2" y="6" rx="2" />
                     <circle cx="12" cy="12" r="2" />
@@ -895,7 +895,7 @@ export function VacanciesExplorer({
                   </svg>
                   {t("salaryTitle")}
                 </span>
-                <span className="text-[#5c7a6e] dark:text-[#8eb5a4]">
+                <span className="text-[#6f6a67] dark:text-[#a7a19c]">
                   {openSalarySec ? "⌃" : "⌄"}
                 </span>
               </button>
@@ -904,7 +904,7 @@ export function VacanciesExplorer({
                 <div className="mt-3 space-y-3">
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <span className="mb-1 block text-[10.5px] font-semibold text-[#5c7a6e] dark:text-[#8eb5a4]">
+                      <span className="mb-1 block text-[10.5px] font-semibold text-[#6f6a67] dark:text-[#a7a19c]">
                         {t("salaryFrom")}
                       </span>
                       <input
@@ -915,12 +915,12 @@ export function VacanciesExplorer({
                           const num = Number(e.target.value.replace(/\D/g, "")) || 0;
                           setSalaryMin(Math.min(num, salaryMax));
                         }}
-                        className="h-9 w-full rounded-lg border border-[#cfe6da] bg-[#f7fcfa] px-2.5 text-xs font-bold outline-none focus:border-[#0e935f] dark:border-[#1e5c42] dark:bg-[#082117] dark:text-white"
+                        className="h-9 w-full rounded-lg border border-[#e5d9d0] bg-[#f7fcfa] px-2.5 text-xs font-bold outline-none focus:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#16110f] dark:text-white"
                       />
                     </div>
 
                     <div>
-                      <span className="mb-1 block text-[10.5px] font-semibold text-[#5c7a6e] dark:text-[#8eb5a4]">
+                      <span className="mb-1 block text-[10.5px] font-semibold text-[#6f6a67] dark:text-[#a7a19c]">
                         {t("salaryTo")}
                       </span>
                       <input
@@ -935,7 +935,7 @@ export function VacanciesExplorer({
                             Math.max(salaryMin, Math.min(num, maxSalaryCeiling)),
                           );
                         }}
-                        className="h-9 w-full rounded-lg border border-[#cfe6da] bg-[#f7fcfa] px-2.5 text-xs font-bold outline-none focus:border-[#0e935f] dark:border-[#1e5c42] dark:bg-[#082117] dark:text-white"
+                        className="h-9 w-full rounded-lg border border-[#e5d9d0] bg-[#f7fcfa] px-2.5 text-xs font-bold outline-none focus:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#16110f] dark:text-white"
                       />
                     </div>
                   </div>
@@ -951,7 +951,7 @@ export function VacanciesExplorer({
                       onChange={(e) =>
                         setSalaryMin(Math.min(Number(e.target.value), salaryMax))
                       }
-                      className="w-full cursor-pointer accent-[#0e935f] dark:accent-[#27eba0]"
+                      className="w-full cursor-pointer accent-[#d8530e] dark:accent-[#f17a2b]"
                     />
                   </div>
                 </div>
@@ -968,14 +968,14 @@ export function VacanciesExplorer({
               </h2>
 
               <div className="flex items-center gap-2 text-xs">
-                <span className="font-semibold text-[#5b796d] dark:text-[#8eb5a4]">
+                <span className="font-semibold text-[#6e6966] dark:text-[#a7a19c]">
                   {t("sortLabel")}
                 </span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortKey)}
                   aria-label={t("sortLabel")}
-                  className="h-8 cursor-pointer rounded-lg border border-[#d2e8dd] bg-white px-2.5 text-xs font-bold outline-none focus:border-[#0e935f] dark:border-[#1e5c42] dark:bg-[#082218] dark:text-[#e6f9f0]"
+                  className="h-8 cursor-pointer rounded-lg border border-[#e7dbd3] bg-white px-2.5 text-xs font-bold outline-none focus:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#17120f] dark:text-[#f8eee7]"
                 >
                   <option value="match">{t("sortRelevant")}</option>
                   <option value="latest">{t("sortLatest")}</option>
@@ -992,7 +992,7 @@ export function VacanciesExplorer({
             {filteredVacancies.length === 0 ? (
               <div className={`${styles.panel} px-6 py-14 text-center`}>
                 <p className="text-sm font-bold">{t("emptyTitle")}</p>
-                <p className="mt-1 text-xs text-[#59776b] dark:text-[#8eb5a4]">
+                <p className="mt-1 text-xs text-[#6c6764] dark:text-[#a7a19c]">
                   {t("emptyHint")}
                 </p>
                 {hasAnyActiveFilter ? (
@@ -1022,7 +1022,7 @@ export function VacanciesExplorer({
                       <div>
                         <div className="flex items-start justify-between gap-2.5">
                           <div className="flex min-w-0 items-start gap-3">
-                            <span className="inline-flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#c9e8d8] bg-[#e6f7ef] text-[#0b8455] dark:border-[#1f6548] dark:bg-[#0f3827] dark:text-[#34eab0]">
+                            <span className="inline-flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#e6d6cb] bg-[#f6ede7] text-[#d8520e] dark:border-[#d8500e] dark:bg-[#2c1e18] dark:text-[#f28237]">
                               <VacancyCategoryIcon
                                 title={v.title}
                                 skills={v.skills}
@@ -1032,7 +1032,7 @@ export function VacanciesExplorer({
                               <h3 className="line-clamp-2 text-[14.5px] leading-snug font-extrabold tracking-tight">
                                 {v.title}
                               </h3>
-                              <p className="mt-0.5 truncate text-[11.5px] font-semibold text-[#58766a] dark:text-[#8eb5a4]">
+                              <p className="mt-0.5 truncate text-[11.5px] font-semibold text-[#6b6663] dark:text-[#a7a19c]">
                                 {v.companyName}
                               </p>
                             </div>
@@ -1048,8 +1048,8 @@ export function VacanciesExplorer({
                             aria-label={t("bookmarkAria")}
                             className={`inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg transition ${
                               isSaved
-                                ? "text-[#0c8a58] dark:text-[#34eab0]"
-                                : "text-[#6d8c80] hover:text-[#0c8a58] dark:text-[#7da896] dark:hover:text-[#34eab0]"
+                                ? "text-[#d8520e] dark:text-[#f28237]"
+                                : "text-[#817c78] hover:text-[#d8520e] dark:text-[#98928d] dark:hover:text-[#f28237]"
                             }`}
                           >
                             <svg
@@ -1066,7 +1066,7 @@ export function VacanciesExplorer({
                         </div>
 
                         <div className="mt-3.5 space-y-1.5 text-xs">
-                          <div className="flex items-center gap-1.5 text-[#49685b] dark:text-[#b2d8c7]">
+                          <div className="flex items-center gap-1.5 text-[#5d5854] dark:text-[#d6c2b4]">
                             <svg
                               aria-hidden
                               width="13"
@@ -1075,7 +1075,7 @@ export function VacanciesExplorer({
                               fill="none"
                               stroke="currentColor"
                               strokeWidth="2"
-                              className="shrink-0 text-[#0c8a58] dark:text-[#34eab0]"
+                              className="shrink-0 text-[#d8520e] dark:text-[#f28237]"
                             >
                               <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                               <circle cx="12" cy="10" r="3" />
@@ -1085,7 +1085,7 @@ export function VacanciesExplorer({
                             </span>
                           </div>
 
-                          <div className="flex items-center gap-1.5 font-extrabold text-[#0d241b] dark:text-[#effaf4]">
+                          <div className="flex items-center gap-1.5 font-extrabold text-[#191513] dark:text-[#f9f4f0]">
                             <svg
                               aria-hidden
                               width="13"
@@ -1094,7 +1094,7 @@ export function VacanciesExplorer({
                               fill="none"
                               stroke="currentColor"
                               strokeWidth="2"
-                              className="shrink-0 text-[#0c8a58] dark:text-[#34eab0]"
+                              className="shrink-0 text-[#d8520e] dark:text-[#f28237]"
                             >
                               <rect width="20" height="12" x="2" y="6" rx="2" />
                               <circle cx="12" cy="12" r="2" />
@@ -1143,13 +1143,13 @@ export function VacanciesExplorer({
                       onClick={() => handleQuickPill(wt)}
                       className="grid w-full cursor-pointer grid-cols-[92px_1fr_34px] items-center gap-2.5 text-left text-xs transition hover:opacity-85"
                     >
-                      <span className="truncate font-semibold text-[#38574a] dark:text-[#b9dfd0]">
+                      <span className="truncate font-semibold text-[#4c4743] dark:text-[#ddc9bb]">
                         {t(`workTypes.${wt}`)}
                       </span>
-                      <div className="h-3 overflow-hidden rounded-full bg-[#e4f3ec] dark:bg-[#0d3022]">
+                      <div className="h-3 overflow-hidden rounded-full bg-[#f2eae5] dark:bg-[#201a16]">
                         <div
                           style={{ width: `${widthPct}%` }}
-                          className="h-full rounded-full bg-gradient-to-r from-[#25d98e] to-[#0ea368] transition-all duration-500 dark:from-[#34eab0] dark:to-[#10b981]"
+                          className="h-full rounded-full bg-gradient-to-r from-[#f06b18] to-[#d8550e] transition-all duration-500 dark:from-[#f28237] dark:to-[#d8570e]"
                         />
                       </div>
                       <span className="text-right font-extrabold tabular-nums">
@@ -1164,7 +1164,7 @@ export function VacanciesExplorer({
             {/* Card 2: Tanlangan vakansiya (Selected Vacancy Preview) */}
             {selectedVacancy ? (
               <section className={`${styles.panel} p-5`}>
-                <div className="flex items-center gap-2 text-xs font-extrabold text-[#0c8454] dark:text-[#34eab0]">
+                <div className="flex items-center gap-2 text-xs font-extrabold text-[#d8520e] dark:text-[#f28237]">
                   <svg
                     aria-hidden
                     width="15"
@@ -1182,15 +1182,15 @@ export function VacanciesExplorer({
 
                 <Link
                   href={`/vacancies/${selectedVacancy.id}`}
-                  className="mt-2.5 block text-lg leading-snug font-extrabold tracking-tight hover:text-[#0c8454] dark:hover:text-[#34eab0]"
+                  className="mt-2.5 block text-lg leading-snug font-extrabold tracking-tight hover:text-[#d8520e] dark:hover:text-[#f28237]"
                 >
                   {selectedVacancy.title}
                 </Link>
-                <p className="mt-0.5 text-xs font-bold text-[#557467] dark:text-[#92bba9]">
+                <p className="mt-0.5 text-xs font-bold text-[#696460] dark:text-[#aca6a1]">
                   {selectedVacancy.companyName}
                 </p>
 
-                <dl className="mt-4 space-y-2 border-y border-[#e2f0e9] py-3.5 text-xs dark:border-[#144330]">
+                <dl className="mt-4 space-y-2 border-y border-[#efe8e3] py-3.5 text-xs dark:border-[#35251e]">
                   <div className="flex items-center gap-2">
                     <svg
                       aria-hidden
@@ -1200,7 +1200,7 @@ export function VacanciesExplorer({
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
-                      className="shrink-0 text-[#0c8a58] dark:text-[#34eab0]"
+                      className="shrink-0 text-[#d8520e] dark:text-[#f28237]"
                     >
                       <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                       <circle cx="12" cy="10" r="3" />
@@ -1219,7 +1219,7 @@ export function VacanciesExplorer({
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
-                      className="shrink-0 text-[#0c8a58] dark:text-[#34eab0]"
+                      className="shrink-0 text-[#d8520e] dark:text-[#f28237]"
                     >
                       <rect width="20" height="12" x="2" y="6" rx="2" />
                       <circle cx="12" cy="12" r="2" />
@@ -1239,7 +1239,7 @@ export function VacanciesExplorer({
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="2"
-                        className="shrink-0 text-[#0c8a58] dark:text-[#34eab0]"
+                        className="shrink-0 text-[#d8520e] dark:text-[#f28237]"
                       >
                         <rect width="20" height="14" x="2" y="7" rx="2" />
                         <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
@@ -1250,7 +1250,7 @@ export function VacanciesExplorer({
                     </div>
                   ) : null}
 
-                  <div className="flex items-center gap-2 text-[#567468] dark:text-[#96beac]">
+                  <div className="flex items-center gap-2 text-[#696461] dark:text-[#afa9a5]">
                     <svg
                       aria-hidden
                       width="14"
@@ -1259,7 +1259,7 @@ export function VacanciesExplorer({
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
-                      className="shrink-0 text-[#0c8a58] dark:text-[#34eab0]"
+                      className="shrink-0 text-[#d8520e] dark:text-[#f28237]"
                     >
                       <rect width="18" height="18" x="3" y="4" rx="2" />
                       <line x1="16" x2="16" y1="2" y2="6" />
@@ -1279,7 +1279,7 @@ export function VacanciesExplorer({
                 </dl>
 
                 {selectedVacancy.rawText ? (
-                  <p className="mt-3.5 line-clamp-4 text-xs leading-relaxed text-[#466558] dark:text-[#a8cfbe]">
+                  <p className="mt-3.5 line-clamp-4 text-xs leading-relaxed text-[#5a5551] dark:text-[#cdb9aa]">
                     {selectedVacancy.rawText}
                   </p>
                 ) : null}
@@ -1289,7 +1289,7 @@ export function VacanciesExplorer({
                     {selectedVacancy.skills.slice(0, 5).map((sk) => (
                       <span
                         key={sk}
-                        className="rounded-lg border border-[#cde6d9] bg-[#f3fbf7] px-2 py-0.5 text-[11px] font-bold text-[#1d4535] dark:border-[#1d5b41] dark:bg-[#0b281c] dark:text-[#bfe8d6]"
+                        className="rounded-lg border border-[#e4d8cf] bg-[#fbf6f3] px-2 py-0.5 text-[11px] font-bold text-[#382b25] dark:border-[#d84f0e] dark:bg-[#1b1613] dark:text-[#e6d0c1]"
                       >
                         {sk}
                       </span>
@@ -1299,7 +1299,7 @@ export function VacanciesExplorer({
 
                 <div className="mt-5 flex items-center gap-2.5">
                   {appliedSet.has(selectedVacancy.id) ? (
-                    <div className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#b4e8cd] bg-[#e3f7ec] text-xs font-extrabold text-[#0b7e50] dark:border-[#1e6a4a] dark:bg-[#0e3626] dark:text-[#4ade9b]">
+                    <div className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#e5cab7] bg-[#f6ece4] text-xs font-extrabold text-[#d8510e] dark:border-[#d8510e] dark:bg-[#2a1d16] dark:text-[#f38941]">
                       <span>✓ {t("alreadyAppliedBtn")}</span>
                     </div>
                   ) : (
@@ -1333,8 +1333,8 @@ export function VacanciesExplorer({
                     aria-label={t("bookmarkAria")}
                     className={`inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border transition ${
                       savedSet.has(selectedVacancy.id)
-                        ? "border-[#0e935f] bg-[#e5f7ee] text-[#0b8051] dark:border-[#34eab0] dark:bg-[#103d2a] dark:text-[#34eab0]"
-                        : "border-[#d2e8dd] bg-[#f7fcfa] text-[#456457] hover:border-[#0e935f] dark:border-[#1e5c42] dark:bg-[#082218] dark:text-[#b4decb]"
+                        ? "border-[#d8530e] bg-[#f6ede6] text-[#d8510e] dark:border-[#f28237] dark:bg-[#302119] dark:text-[#f28237]"
+                        : "border-[#e7dbd3] bg-[#f7fcfa] text-[#595450] hover:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#17120f] dark:text-[#dbc6b7]"
                     }`}
                   >
                     <svg
@@ -1370,29 +1370,29 @@ export function VacanciesExplorer({
             if (e.target === e.currentTarget) setApplyModalVacancy(null);
           }}
         >
-          <div className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[#cce7da] bg-white p-6 text-[#0d2119] shadow-2xl sm:p-7 dark:border-[#227352]/60 dark:bg-[#061b13] dark:text-[#effaf4]">
+          <div className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[#e5d8ce] bg-white p-6 text-[#181412] shadow-2xl sm:p-7 dark:border-[#d8520e]/60 dark:bg-[#120e0c] dark:text-[#f9f4f0]">
             <div className="mb-4 flex items-start justify-between gap-3">
               <div>
                 <h2 className="text-lg font-extrabold tracking-tight">
                   {applyModalVacancy.title}
                 </h2>
-                <p className="mt-0.5 text-xs text-[#547064] dark:text-[#8eb5a4]">
+                <p className="mt-0.5 text-xs text-[#66625e] dark:text-[#a7a19c]">
                   {applyModalVacancy.companyName}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setApplyModalVacancy(null)}
-                className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-[#d6ebe0] bg-[#f4fbf7] text-sm font-bold dark:border-[#1e5e44] dark:bg-[#0b291d]"
+                className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-[#eadfd7] bg-[#fbf7f4] text-sm font-bold dark:border-[#d8500e] dark:bg-[#1c1613]"
               >
                 ✕
               </button>
             </div>
 
             {applyContext.studentCvs.length === 0 ? (
-              <div className="space-y-4 rounded-2xl border border-[#d6ebe0] bg-[#f6fbf8] p-5 text-center dark:border-[#1c5c42] dark:bg-[#092319]">
+              <div className="space-y-4 rounded-2xl border border-[#eadfd7] bg-[#f6fbf8] p-5 text-center dark:border-[#d84f0e] dark:bg-[#181310]">
                 <p className="text-sm font-bold">{t("applyModal.noCvTitle")}</p>
-                <p className="text-xs text-[#547064] dark:text-[#8eb5a4]">
+                <p className="text-xs text-[#66625e] dark:text-[#a7a19c]">
                   {t("applyModal.noCvDesc")}
                 </p>
                 <Link
@@ -1430,7 +1430,7 @@ export function VacanciesExplorer({
                   <select
                     value={selectedCvId}
                     onChange={(e) => setSelectedCvId(e.target.value)}
-                    className="h-11 w-full rounded-xl border border-[#cde6d9] bg-[#f7fcfa] px-3 text-sm font-semibold outline-none focus:border-[#0e935f] dark:border-[#1e5e44] dark:bg-[#092319] dark:text-white"
+                    className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f7fcfa] px-3 text-sm font-semibold outline-none focus:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#181310] dark:text-white"
                   >
                     {paidCvs.map((cv) => (
                       <option key={cv.id} value={cv.id}>
@@ -1450,7 +1450,7 @@ export function VacanciesExplorer({
                     value={applyNote}
                     onChange={(e) => setApplyNote(e.target.value)}
                     placeholder={t("applyModal.notePlaceholder")}
-                    className="w-full rounded-xl border border-[#cde6d9] bg-[#f7fcfa] p-3 text-sm outline-none focus:border-[#0e935f] dark:border-[#1e5e44] dark:bg-[#092319] dark:text-white"
+                    className="w-full rounded-xl border border-[#e4d8cf] bg-[#f7fcfa] p-3 text-sm outline-none focus:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#181310] dark:text-white"
                   />
                 </div>
 
@@ -1458,7 +1458,7 @@ export function VacanciesExplorer({
                   <button
                     type="button"
                     onClick={() => setApplyModalVacancy(null)}
-                    className="h-10 cursor-pointer rounded-xl border border-[#d6ebe0] bg-[#f7fcfa] px-4 text-xs font-bold dark:border-[#1e5e44] dark:bg-[#0a261b]"
+                    className="h-10 cursor-pointer rounded-xl border border-[#eadfd7] bg-[#f7fcfa] px-4 text-xs font-bold dark:border-[#d8500e] dark:bg-[#1a1412]"
                   >
                     {t("applyModal.cancel")}
                   </button>

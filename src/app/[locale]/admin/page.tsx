@@ -184,7 +184,7 @@ export default async function AdminDashboardPage() {
     <div className="space-y-6">
       {/* Page Heading */}
       <div>
-        <h1 className="text-[26px] leading-tight font-extrabold tracking-tight text-[#0b2017] sm:text-[30px] dark:text-[#f4fbf8]">
+        <h1 className="text-[26px] leading-tight font-extrabold tracking-tight text-[#161210] sm:text-[30px] dark:text-[#fbf7f4]">
           {tStudio("platformStatus")}
         </h1>
       </div>
@@ -193,13 +193,13 @@ export default async function AdminDashboardPage() {
       <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
         {topKpis.map((item) => (
           <Link key={item.key} href={item.href} className={styles.kpiCard}>
-            <div className="text-[#0c8a58] dark:text-[#34eab0]">
+            <div className="text-[#d8520e] dark:text-[#f28237]">
               {item.icon}
             </div>
-            <p className="mt-2.5 text-xs font-bold text-[#35574a] dark:text-[#a8d2c1]">
+            <p className="mt-2.5 text-xs font-bold text-[#4a4542] dark:text-[#cfbaab]">
               {item.label}
             </p>
-            <p className="mt-1 text-2xl font-extrabold tracking-tight text-[#0a1f17] sm:text-[28px] dark:text-[#f4fbf8]">
+            <p className="mt-1 text-2xl font-extrabold tracking-tight text-[#15110f] sm:text-[28px] dark:text-[#fbf7f4]">
               {item.value}
             </p>
           </Link>
@@ -209,16 +209,16 @@ export default async function AdminDashboardPage() {
       {/* Row 2: 3 Status KPI Cards (Approved, Amber Pending, Vacancies) */}
       <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
         <Link href="/admin/companies" className={styles.kpiCard}>
-          <div className="text-[#0c8a58] dark:text-[#34eab0]">
+          <div className="text-[#d8520e] dark:text-[#f28237]">
             <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="12" r="10" />
               <path d="m9 12 2 2 4-4" />
             </svg>
           </div>
-          <p className="mt-2.5 text-xs font-bold text-[#35574a] dark:text-[#a8d2c1]">
+          <p className="mt-2.5 text-xs font-bold text-[#4a4542] dark:text-[#cfbaab]">
             {tStudio("kpi.approved")}
           </p>
-          <p className="mt-1 text-2xl font-extrabold tracking-tight text-[#0a1f17] sm:text-[28px] dark:text-[#f4fbf8]">
+          <p className="mt-1 text-2xl font-extrabold tracking-tight text-[#15110f] sm:text-[28px] dark:text-[#fbf7f4]">
             {fmtCount(stats.companiesApproved)}
           </p>
         </Link>
@@ -239,16 +239,16 @@ export default async function AdminDashboardPage() {
         </Link>
 
         <Link href="/admin/vacancies" className={styles.kpiCard}>
-          <div className="text-[#0c8a58] dark:text-[#34eab0]">
+          <div className="text-[#d8520e] dark:text-[#f28237]">
             <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
               <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
             </svg>
           </div>
-          <p className="mt-2.5 text-xs font-bold text-[#35574a] dark:text-[#a8d2c1]">
+          <p className="mt-2.5 text-xs font-bold text-[#4a4542] dark:text-[#cfbaab]">
             {tStudio("kpi.vacancies")}
           </p>
-          <p className="mt-1 text-2xl font-extrabold tracking-tight text-[#0a1f17] sm:text-[28px] dark:text-[#f4fbf8]">
+          <p className="mt-1 text-2xl font-extrabold tracking-tight text-[#15110f] sm:text-[28px] dark:text-[#fbf7f4]">
             {fmtCount(stats.vacancies)}
           </p>
         </Link>
@@ -258,22 +258,22 @@ export default async function AdminDashboardPage() {
       <section className="grid grid-cols-1 gap-5 lg:grid-cols-[1.2fr_1fr]">
         {/* Left: So'nggi amallar */}
         <div className={`${styles.panel} p-5`}>
-          <h2 className="text-[16px] font-extrabold text-[#0b2017] dark:text-[#f4fbf8]">
+          <h2 className="text-[16px] font-extrabold text-[#161210] dark:text-[#fbf7f4]">
             {tStudio("recentActions")}
           </h2>
 
-          <div className="mt-4 overflow-hidden rounded-xl border border-[#dfeee6] dark:border-[#164a35]">
-            <div className="grid grid-cols-[1fr_auto] gap-3 bg-[#ebf8f1] px-4 py-2.5 text-xs font-extrabold text-[#2a4c3e] dark:bg-[#0c3525] dark:text-[#9ed0bc]">
+          <div className="mt-4 overflow-hidden rounded-xl border border-[#ede5e0] dark:border-[#3a2921]">
+            <div className="grid grid-cols-[1fr_auto] gap-3 bg-[#f7f1ec] px-4 py-2.5 text-xs font-extrabold text-[#3f3a37] dark:bg-[#231b17] dark:text-[#cdb3a1]">
               <span>{tStudio("colAction")}</span>
               <span>{tStudio("colTime")}</span>
             </div>
 
             {logs.length === 0 ? (
-              <p className="px-4 py-8 text-center text-xs text-[#5b7a6d] dark:text-[#86b29f]">
+              <p className="px-4 py-8 text-center text-xs text-[#6f6a66] dark:text-[#a29b96]">
                 {tStudio("noActions")}
               </p>
             ) : (
-              <ul className="divide-y divide-[#e6f3ec] dark:divide-[#133e2c]">
+              <ul className="divide-y divide-[#f2ece7] dark:divide-[#31231c]">
                 {logs.map((log) => {
                   const rawTarget =
                     log.details.target ?? log.details.professionName ?? log.targetId;
@@ -306,10 +306,10 @@ export default async function AdminDashboardPage() {
                   return (
                     <li
                       key={log.id}
-                      className="grid grid-cols-[1fr_auto] items-center gap-3 px-4 py-3 text-xs transition-colors hover:bg-[#f5fbf8] dark:hover:bg-[#08261b]"
+                      className="grid grid-cols-[1fr_auto] items-center gap-3 px-4 py-3 text-xs transition-colors hover:bg-[#fbf8f5] dark:hover:bg-[#191310]"
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
-                        <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#e6f7ef] text-[#0c8a58] dark:bg-[#0e3b29] dark:text-[#34eab0]">
+                        <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#f6ede7] text-[#d8520e] dark:bg-[#2e1f18] dark:text-[#f28237]">
                           {log.targetType === "Payment" ? (
                             <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                               <rect width="20" height="14" x="2" y="5" rx="2" />
@@ -327,12 +327,12 @@ export default async function AdminDashboardPage() {
                             </svg>
                           )}
                         </span>
-                        <span className="truncate font-semibold text-[#10291f] dark:text-[#e7f8ef]">
+                        <span className="truncate font-semibold text-[#1d1816] dark:text-[#f7eee8]">
                           {actionText}
                         </span>
                       </div>
 
-                      <span className="shrink-0 font-medium text-[#5e7d70] dark:text-[#86b29f]">
+                      <span className="shrink-0 font-medium text-[#726d69] dark:text-[#a29b96]">
                         {formatDateTime(log.createdAt)}
                       </span>
                     </li>
@@ -347,7 +347,7 @@ export default async function AdminDashboardPage() {
         <div className={`${styles.panel} flex flex-col justify-between p-5`}>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[#0c8a58] dark:text-[#34eab0]">
+              <span className="text-[#d8520e] dark:text-[#f28237]">
                 <svg aria-hidden width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect width="14" height="10" x="5" y="7" rx="2" />
                   <path d="M12 7V4" />
@@ -355,16 +355,16 @@ export default async function AdminDashboardPage() {
                   <path d="M9 14h6" />
                 </svg>
               </span>
-              <h2 className="text-[16px] font-extrabold text-[#0b2017] dark:text-[#f4fbf8]">
+              <h2 className="text-[16px] font-extrabold text-[#161210] dark:text-[#fbf7f4]">
                 {tStudio("aiUsage")}
               </h2>
             </div>
 
             <div className="mt-4 flex items-baseline justify-between gap-2 text-xs">
-              <span className="font-bold text-[#4a6a5d] dark:text-[#98c1b0]">
+              <span className="font-bold text-[#5e5956] dark:text-[#b2aca7]">
                 {tStudio("monthlyLimit")}
               </span>
-              <span className="text-sm font-extrabold text-[#0b2017] dark:text-[#f4fbf8]">
+              <span className="text-sm font-extrabold text-[#161210] dark:text-[#fbf7f4]">
                 {limitLabel}
               </span>
             </div>
@@ -377,7 +377,7 @@ export default async function AdminDashboardPage() {
               />
             </div>
 
-            <p className="mt-2 text-xs font-medium text-[#547467] dark:text-[#98c1b0]">
+            <p className="mt-2 text-xs font-medium text-[#686360] dark:text-[#b2aca7]">
               {tStudio("spentLine", {
                 spent: usdFixed(ai.spentUsd),
                 pct: pctLabel,
@@ -386,33 +386,33 @@ export default async function AdminDashboardPage() {
 
             {/* Requests breakdown */}
             <div className="mt-5">
-              <p className="text-xs font-extrabold text-[#10291f] dark:text-[#e6f7ee]">
+              <p className="text-xs font-extrabold text-[#1d1816] dark:text-[#f6ede7]">
                 {tStudio("requestsTitle")}
               </p>
-              <div className="mt-2.5 divide-y divide-[#e4f1eb] rounded-xl border border-[#dfeee6] bg-[#f7fcfa] dark:divide-[#154531] dark:border-[#164a35] dark:bg-[#072117]">
+              <div className="mt-2.5 divide-y divide-[#f0eae5] rounded-xl border border-[#ede5e0] bg-[#f7fcfa] dark:divide-[#37271f] dark:border-[#3a2921] dark:bg-[#16110e]">
                 <div className="flex items-center justify-between px-3.5 py-2.5 text-xs">
-                  <span className="flex items-center gap-2 font-semibold text-[#234135] dark:text-[#d4ede1]">
-                    <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#0c8a58] dark:text-[#34eab0]">
+                  <span className="flex items-center gap-2 font-semibold text-[#372d28] dark:text-[#ebdfd6]">
+                    <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#d8520e] dark:text-[#f28237]">
                       <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
                       <path d="M14 2v4a2 2 0 0 0 2 2h4" />
                     </svg>
                     <span>{tStudio("cvGenLabel")}</span>
                   </span>
-                  <span className="font-extrabold text-[#0b2017] dark:text-[#f4fbf8]">
+                  <span className="font-extrabold text-[#161210] dark:text-[#fbf7f4]">
                     {fmtCount(cvGenTotal)}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between px-3.5 py-2.5 text-xs">
-                  <span className="flex items-center gap-2 font-semibold text-[#234135] dark:text-[#d4ede1]">
-                    <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#0c8a58] dark:text-[#34eab0]">
+                  <span className="flex items-center gap-2 font-semibold text-[#372d28] dark:text-[#ebdfd6]">
+                    <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#d8520e] dark:text-[#f28237]">
                       <polygon points="12 2 2 7 12 12 22 7 12 2" />
                       <polyline points="2 17 12 22 22 17" />
                       <polyline points="2 12 12 17 22 12" />
                     </svg>
                     <span>{tStudio("matchLabel")}</span>
                   </span>
-                  <span className="font-extrabold text-[#0b2017] dark:text-[#f4fbf8]">
+                  <span className="font-extrabold text-[#161210] dark:text-[#fbf7f4]">
                     {fmtCount(matchTotal)}
                   </span>
                 </div>
@@ -426,21 +426,21 @@ export default async function AdminDashboardPage() {
 
       {/* Row 4: Tezkor amallar (Quick Actions) */}
       <section className="space-y-3">
-        <h2 className="text-[16px] font-extrabold text-[#0b2017] dark:text-[#f4fbf8]">
+        <h2 className="text-[16px] font-extrabold text-[#161210] dark:text-[#fbf7f4]">
           {tStudio("quickActionsTitle")}
         </h2>
         <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
           {quickActions.map((qa) => (
             <Link key={qa.href} href={qa.href} className={styles.quickActionCard}>
               <span className="flex items-center gap-3">
-                <span className="text-[#0c8a58] dark:text-[#34eab0]">
+                <span className="text-[#d8520e] dark:text-[#f28237]">
                   {qa.icon}
                 </span>
-                <span className="text-xs font-extrabold text-[#0c241b] sm:text-[13px] dark:text-[#eefaf3]">
+                <span className="text-xs font-extrabold text-[#191412] sm:text-[13px] dark:text-[#f9f3ef]">
                   {qa.label}
                 </span>
               </span>
-              <span className="text-sm font-bold text-[#0c8a58] dark:text-[#34eab0]">
+              <span className="text-sm font-bold text-[#d8520e] dark:text-[#f28237]">
                 {arrowGlyph}
               </span>
             </Link>

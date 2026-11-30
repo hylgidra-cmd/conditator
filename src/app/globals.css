@@ -3,41 +3,41 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
- * Candidator — Neo-Editorial Emerald & Forest Obsidian dizayn tizimi (180° yangilangan).
- * Yorug' (Alabaster Sage + Crisp White Bento + Deep Forest Ink + Emerald/Teal) va
- * Tungi (Deep Obsidian Forest + Electric Emerald) rejimlar uchun yagona semantik tokenlar.
+ * Candidator — Obsidian & Solar Orange dizayn tizimi (yangi C+galstuk logotipi va futuristik SaaS uslubi).
+ * Yorug' (Warm Porcelain Alabaster + Carbon Black + Solar Orange) va
+ * Tungi (Deep Obsidian Cosmic + Luminous Solar Orange) rejimlar uchun yagona semantik tokenlar.
  */
 :root,
 :root[data-theme="light"],
 [data-theme="light"] {
   color-scheme: light;
-  --ds-primary: #059669;
-  --ds-primary-hover: #047857;
+  --ds-primary: #f05a12;
+  --ds-primary-hover: #d94608;
   --ds-on-primary: #ffffff;
-  --ds-primary-text: #047857;
-  --ds-primary-soft: #d1fae5;
-  --ds-ink: #061a14;
+  --ds-primary-text: #c84106;
+  --ds-primary-soft: #fff0e5;
+  --ds-ink: #141313;
   --ds-on-ink: #ffffff;
-  --ds-ink-hover: #0d2e24;
-  --ds-night: #05130f;
-  --ds-on-night: #f2fbf7;
-  --ds-bg: #f2f6f4;
-  --ds-tinted-bg: #e6efea;
+  --ds-ink-hover: #262321;
+  --ds-night: #0b0a0a;
+  --ds-on-night: #faf8f6;
+  --ds-bg: #faf8f6;
+  --ds-tinted-bg: #f3ede8;
   --ds-surface: #ffffff;
-  --ds-surface-cool: #f5faf7;
-  --ds-text: #071713;
-  --ds-muted: #475e57;
-  --ds-line: #d5e2dc;
-  --ds-cyan: #0d9488;
-  --ds-success: #059669;
-  --ds-success-soft: #d1fae5;
+  --ds-surface-cool: #fdf9f6;
+  --ds-text: #141313;
+  --ds-muted: #5c5550;
+  --ds-line: #e8ddd5;
+  --ds-cyan: #ff7a29;
+  --ds-success: #16a34a;
+  --ds-success-soft: #dcfce7;
   --ds-warning: #d97706;
   --ds-warning-soft: #fef3c7;
   --ds-danger: #e11d48;
   --ds-danger-soft: #ffe4e6;
-  --ds-shadow-color: 6 26 20;
-  --ds-edge: rgb(5 150 105 / 0.14);
-  --ds-glow: #a7f3d0;
+  --ds-shadow-color: 20 15 10;
+  --ds-edge: rgb(240 90 18 / 0.14);
+  --ds-glow: #fdba74;
 
   --background: var(--ds-bg);
   --surface: var(--ds-surface);
@@ -69,46 +69,57 @@
   --color-green-300: #86efac;
   --color-green-700: #15803d;
   --color-green-800: #166534;
-  --color-emerald-50: #ecfdf5;
-  --color-emerald-200: #a7f3d0;
-  --color-emerald-700: #047857;
-  --color-emerald-800: #065f46;
-  --color-gray-100: #eef3f0;
-  --color-gray-200: #dce5e0;
-  --color-gray-600: #475e57;
-  --color-gray-700: #263832;
+  --color-emerald-50: #fff5ed;
+  --color-emerald-100: #ffedd5;
+  --color-emerald-200: #fed7aa;
+  --color-emerald-300: #fdba74;
+  --color-emerald-400: #fb923c;
+  --color-emerald-500: #f97316;
+  --color-emerald-600: #ea580c;
+  --color-emerald-700: #c2410c;
+  --color-emerald-800: #9a3412;
+  --color-emerald-900: #7c2d12;
+  --color-emerald-950: #431407;
+  --color-teal-300: #fdba74;
+  --color-teal-400: #fb923c;
+  --color-teal-500: #f97316;
+  --color-teal-600: #ea580c;
+  --color-gray-100: #f3efec;
+  --color-gray-200: #e6dfd9;
+  --color-gray-600: #5c5550;
+  --color-gray-700: #332e2b;
 }
 
 :root[data-theme="dark"],
 [data-theme="dark"] {
   color-scheme: dark;
-  --ds-primary: #10b981;
-  --ds-primary-hover: #059669;
-  --ds-on-primary: #04120d;
-  --ds-primary-text: #34d399;
-  --ds-primary-soft: rgb(16 185 129 / 0.16);
-  --ds-ink: #f2fbf7;
-  --ds-on-ink: #050e0b;
-  --ds-ink-hover: #d1fae5;
-  --ds-night: #030907;
-  --ds-on-night: #f2fbf7;
-  --ds-bg: #050e0b;
-  --ds-tinted-bg: #081612;
-  --ds-surface: #0b1d17;
-  --ds-surface-cool: #102820;
-  --ds-text: #f2fbf7;
-  --ds-muted: #94b0a6;
-  --ds-line: rgb(52 211 153 / 0.16);
-  --ds-cyan: #2dd4bf;
-  --ds-success: #34d399;
-  --ds-success-soft: rgb(16 185 129 / 0.16);
+  --ds-primary: #ff6b1a;
+  --ds-primary-hover: #f05a12;
+  --ds-on-primary: #ffffff;
+  --ds-primary-text: #ff944d;
+  --ds-primary-soft: rgb(255 107 26 / 0.16);
+  --ds-ink: #faf8f6;
+  --ds-on-ink: #0b0a0a;
+  --ds-ink-hover: #ffedd5;
+  --ds-night: #070606;
+  --ds-on-night: #faf8f6;
+  --ds-bg: #0b0a0a;
+  --ds-tinted-bg: #12100f;
+  --ds-surface: #161311;
+  --ds-surface-cool: #1e1916;
+  --ds-text: #faf8f6;
+  --ds-muted: #a89d95;
+  --ds-line: rgb(255 107 26 / 0.18);
+  --ds-cyan: #ff944d;
+  --ds-success: #4ade80;
+  --ds-success-soft: rgb(34 197 94 / 0.16);
   --ds-warning: #fbbf24;
   --ds-warning-soft: rgb(245 158 11 / 0.16);
   --ds-danger: #fb7185;
   --ds-danger-soft: rgb(244 63 94 / 0.16);
-  --ds-shadow-color: 1 6 4;
-  --ds-edge: rgb(52 211 153 / 0.14);
-  --ds-glow: #059669;
+  --ds-shadow-color: 0 0 0;
+  --ds-edge: rgb(255 107 26 / 0.16);
+  --ds-glow: #ff6b1a;
 
   --background: var(--ds-bg);
   --surface: var(--ds-surface);
@@ -135,19 +146,30 @@
   --color-amber-800: #fde68a;
   --color-amber-900: #fef3c7;
   --color-amber-950: #fffbeb;
-  --color-green-50: #06211a;
-  --color-green-100: #0a2922;
-  --color-green-300: #10b981;
-  --color-green-700: #6ee7b7;
-  --color-green-800: #a7f3d0;
-  --color-emerald-50: #07261f;
-  --color-emerald-200: #134e3e;
-  --color-emerald-700: #34d399;
-  --color-emerald-800: #6ee7b7;
-  --color-gray-100: #0d211b;
-  --color-gray-200: #15332a;
-  --color-gray-600: #94b0a6;
-  --color-gray-700: #cde0d9;
+  --color-green-50: #0a2013;
+  --color-green-100: #102d1b;
+  --color-green-300: #4ade80;
+  --color-green-700: #86efac;
+  --color-green-800: #bbf7d0;
+  --color-emerald-50: #261409;
+  --color-emerald-100: #361c0c;
+  --color-emerald-200: #5c2d12;
+  --color-emerald-300: #ff9e5e;
+  --color-emerald-400: #ff7a29;
+  --color-emerald-500: #ff6b1a;
+  --color-emerald-600: #f05a12;
+  --color-emerald-700: #ff944d;
+  --color-emerald-800: #ffb07a;
+  --color-emerald-900: #7c2d12;
+  --color-emerald-950: #1f0e06;
+  --color-teal-300: #ffb07a;
+  --color-teal-400: #ff944d;
+  --color-teal-500: #ff6b1a;
+  --color-teal-600: #f05a12;
+  --color-gray-100: #1b1715;
+  --color-gray-200: #2a2320;
+  --color-gray-600: #a89d95;
+  --color-gray-700: #dfd6cf;
 }
 
 @theme inline {
@@ -194,8 +216,8 @@
   --shadow-float:
     0 0 0 1px var(--ds-edge),
     0 8px 20px -4px rgb(var(--ds-shadow-color) / 0.08),
-    0 28px 60px -16px rgb(5 150 105 / 0.16);
-  --shadow-primary: 0 12px 30px -8px rgb(5 150 105 / 0.45);
+    0 28px 60px -16px rgb(240 90 18 / 0.18);
+  --shadow-primary: 0 12px 30px -8px rgb(240 90 18 / 0.45);
 
   --font-sans: "Noto Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
@@ -243,10 +265,15 @@ body {
   color: var(--foreground);
 }
 
+::selection {
+  background-color: rgb(255 107 26 / 0.28);
+  color: inherit;
+}
+
 /* Zamonaviy nozik scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgb(5 150 105 / 0.35) transparent;
+  scrollbar-color: rgb(240 90 18 / 0.42) transparent;
 }
 *::-webkit-scrollbar {
   width: 7px;
@@ -256,11 +283,11 @@ body {
   background: transparent;
 }
 *::-webkit-scrollbar-thumb {
-  background-color: rgb(5 150 105 / 0.3);
+  background-color: rgb(240 90 18 / 0.36);
   border-radius: 9999px;
 }
 *::-webkit-scrollbar-thumb:hover {
-  background-color: rgb(5 150 105 / 0.55);
+  background-color: rgb(255 107 26 / 0.65);
 }
 
 :focus-visible {
@@ -331,7 +358,7 @@ body {
     background-image: linear-gradient(
       90deg,
       var(--ds-surface-cool) 0%,
-      rgb(5 150 105 / 0.14) 50%,
+      rgb(240 90 18 / 0.14) 50%,
       var(--ds-surface-cool) 100%
     );
     background-size: 200% 100%;
@@ -497,9 +524,9 @@ body {
 
 .bg-cyber-grid {
   background-image:
-    radial-gradient(rgb(5 150 105 / 0.18) 1px, transparent 1px),
-    linear-gradient(to right, rgb(5 150 105 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(13 148 136 / 0.06) 1px, transparent 1px);
+    radial-gradient(rgb(240 90 18 / 0.18) 1px, transparent 1px),
+    linear-gradient(to right, rgb(240 90 18 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 122 41 / 0.06) 1px, transparent 1px);
   background-size:
     24px 24px,
     48px 48px,
@@ -509,9 +536,9 @@ body {
 .text-gradient-blue {
   background-image: linear-gradient(
     135deg,
-    #061a14 0%,
-    #047857 52%,
-    #0d9488 100%
+    #141313 0%,
+    #d94608 52%,
+    #ff7a29 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -522,9 +549,55 @@ body {
   background-image: linear-gradient(
     135deg,
     #ffffff 0%,
-    #6ee7b7 50%,
-    #2dd4bf 100%
+    #ff944d 50%,
+    #ff6b1a 100%
   );
+}
+
+/* Obsidian & Solar Orange kosmik yulduz foni va aylanuvchi nurli hoshiya */
+.cosmic-starfield {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+    radial-gradient(rgba(255, 148, 77, 0.4) 1px, transparent 1px);
+  background-size:
+    52px 52px,
+    84px 84px;
+  background-position:
+    0 0,
+    26px 34px;
+}
+
+@keyframes solar-border-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.solar-glow-card {
+  position: relative;
+  overflow: hidden;
+}
+.solar-glow-card::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 107, 26, 0.42) 60deg,
+    transparent 120deg,
+    transparent 240deg,
+    rgba(255, 168, 92, 0.32) 300deg,
+    transparent 360deg
+  );
+  animation: solar-border-spin 12s linear infinite;
+  opacity: 0.45;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .solar-glow-card::before {
+    animation: none;
+  }
 }
 /* Landing illustration and motion */
 .orbit-hero {

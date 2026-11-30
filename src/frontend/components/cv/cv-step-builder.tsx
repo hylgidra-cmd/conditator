@@ -729,20 +729,20 @@ export function CvStepBuilder({
       {/* Top Wizard Control */}
       <div className={`${styles.panel} flex flex-wrap items-center justify-between gap-3 px-5 py-3`}>
         <div className="flex items-center gap-3">
-          <span className="inline-flex items-center rounded-full bg-[#e3f7ec] px-2.5 py-0.5 text-[11px] font-extrabold text-[#09754b] dark:bg-[#0f4530] dark:text-[#3be7a3]">
+          <span className="inline-flex items-center rounded-full bg-[#f6ece4] px-2.5 py-0.5 text-[11px] font-extrabold text-[#d94f0c] dark:bg-[#35231b] dark:text-[#f2853b]">
             {currentStep}/6
           </span>
-          <span className="text-xs font-extrabold tracking-wide text-[#10291f] dark:text-[#e6f7ee]">
+          <span className="text-xs font-extrabold tracking-wide text-[#1d1816] dark:text-[#f6ede7]">
             {stepsList[currentStep - 1]?.label}
           </span>
         </div>
 
         {/* CV Language Switcher in Header */}
         <div className="flex flex-wrap items-center gap-2">
-          <span className="hidden text-[11px] font-semibold text-[#5b7a6d] sm:inline dark:text-[#8bb5a3]">
+          <span className="hidden text-[11px] font-semibold text-[#6f6a66] sm:inline dark:text-[#a59f9b]">
             {t("cvLanguage")}:
           </span>
-          <div className="flex rounded-xl border border-[#cde6da] bg-[#f6fcf9] p-1 dark:border-[#1c5940] dark:bg-[#072016]">
+          <div className="flex rounded-xl border border-[#e4d8cf] bg-[#fcf9f6] p-1 dark:border-[#d84f0e] dark:bg-[#15100e]">
             {CV_LANGUAGES.map((lang) => {
               const isActive = draft.language === lang.code;
               return (
@@ -752,8 +752,8 @@ export function CvStepBuilder({
                   onClick={() => onChange({ ...draft, language: lang.code })}
                   className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-bold transition-all ${
                     isActive
-                      ? "bg-[#0c8a58] text-white shadow-xs dark:bg-[#27eba0] dark:text-[#032216]"
-                      : "text-[#517164] hover:text-[#0d241b] dark:text-[#8cb7a5] dark:hover:text-white"
+                      ? "bg-[#d8520e] text-white shadow-xs dark:bg-[#f17a2b] dark:text-white"
+                      : "text-[#65605d] hover:text-[#191513] dark:text-[#a7a19c] dark:hover:text-white"
                   }`}
                 >
                   {lang.label}
@@ -769,7 +769,7 @@ export function CvStepBuilder({
         {/* Left Column: Vertical Timeline Stepper (2 cols on desktop) */}
         <div className="lg:col-span-2">
           <nav className={`${styles.panel} sticky top-20 p-3.5`}>
-            <div className="relative space-y-2 pl-4 before:pointer-events-none before:absolute before:top-4 before:bottom-4 before:left-[6px] before:w-[1.5px] before:bg-[#cde6da] dark:before:bg-[#1a563e]">
+            <div className="relative space-y-2 pl-4 before:pointer-events-none before:absolute before:top-4 before:bottom-4 before:left-[6px] before:w-[1.5px] before:bg-[#e4d8cf] dark:before:bg-[#d84f0e]">
               {stepsList.map((s) => {
                 const isCurrent = currentStep === s.id;
                 const isPast = currentStep > s.id;
@@ -780,10 +780,10 @@ export function CvStepBuilder({
                       aria-hidden
                       className={`absolute -left-[16px] flex size-3.5 items-center justify-center rounded-full border-2 transition ${
                         isCurrent
-                          ? "border-[#0e935f] bg-[#0e935f] shadow-[0_0_0_4px_rgba(14,147,95,0.2)] dark:border-[#27eba0] dark:bg-[#27eba0] dark:shadow-[0_0_0_4px_rgba(39,235,160,0.22)]"
+                          ? "border-[#d8530e] bg-[#d8530e] shadow-[0_0_0_4px_rgba(216, 83, 14, 0.2)] dark:border-[#f17a2b] dark:bg-[#f17a2b] dark:shadow-[0_0_0_4px_rgba(241, 122, 43, 0.22)]"
                           : isPast
-                            ? "border-[#0e935f] bg-[#0e935f] dark:border-[#34eab0] dark:bg-[#34eab0]"
-                            : "border-[#b8d8c9] bg-white dark:border-[#22694c] dark:bg-[#061c13]"
+                            ? "border-[#d8530e] bg-[#d8530e] dark:border-[#f28237] dark:bg-[#f28237]"
+                            : "border-[#d6c6ba] bg-white dark:border-[#d8510e] dark:bg-[#120e0c]"
                       }`}
                     />
                     <button
@@ -791,10 +791,10 @@ export function CvStepBuilder({
                       onClick={() => setCurrentStep(s.id)}
                       className={`flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-bold transition-all ${
                         isCurrent
-                          ? "bg-[#dff6ea] text-[#097349] shadow-xs dark:bg-[#0f4530] dark:text-[#3be7a3]"
+                          ? "bg-[#f5e9e0] text-[#d94f0d] shadow-xs dark:bg-[#35231b] dark:text-[#f2853b]"
                           : isPast
-                            ? "text-[#143025] hover:bg-[#edf8f2] dark:text-[#d4ede1] dark:hover:bg-[#0b2f21]"
-                            : "text-[#58786b] hover:bg-[#f2faf6] dark:text-[#88b2a0] dark:hover:bg-[#09271b]"
+                            ? "text-[#271e19] hover:bg-[#f7f2ee] dark:text-[#ebdfd6] dark:hover:bg-[#1f1815]"
+                            : "text-[#6c6764] hover:bg-[#faf5f2] dark:text-[#a29c98] dark:hover:bg-[#1a1411]"
                       }`}
                     >
                       <span className="shrink-0 opacity-90">
@@ -2399,7 +2399,7 @@ export function CvStepBuilder({
             )}
 
             {/* Bottom Form Navigation Buttons */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#e4f1eb] pt-5 dark:border-[#154531]">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#f0eae5] pt-5 dark:border-[#37271f]">
               <div className="flex items-center gap-2">
                 {currentStep > 1 ? (
                   <button
@@ -2407,7 +2407,7 @@ export function CvStepBuilder({
                     onClick={() =>
                       setCurrentStep((prev) => Math.max(1, prev - 1))
                     }
-                    className="h-10 cursor-pointer rounded-xl border border-[#cde6da] bg-white px-4 text-xs font-bold text-[#2b4d3f] transition hover:border-[#0e935f] dark:border-[#1f6246] dark:bg-[#072016] dark:text-[#c7ebd9] dark:hover:border-[#34eab0]"
+                    className="h-10 cursor-pointer rounded-xl border border-[#e4d8cf] bg-white px-4 text-xs font-bold text-[#403b38] transition hover:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#15100e] dark:text-[#e9d6c9] dark:hover:border-[#f28237]"
                   >
                     ← {t("prev")}
                   </button>
@@ -2417,7 +2417,7 @@ export function CvStepBuilder({
                   type="button"
                   disabled={saving}
                   onClick={onSave}
-                  className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-[#cde6da] bg-white px-4 text-xs font-bold text-[#143025] transition hover:border-[#0e935f] hover:bg-[#f4fbf7] disabled:opacity-55 dark:border-[#1f6246] dark:bg-[#072016] dark:text-[#e4f8ee] dark:hover:border-[#34eab0]"
+                  className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-[#e4d8cf] bg-white px-4 text-xs font-bold text-[#271e19] transition hover:border-[#d8530e] hover:bg-[#fbf7f4] disabled:opacity-55 dark:border-[#d8500e] dark:bg-[#15100e] dark:text-[#f7ede5] dark:hover:border-[#f28237]"
                 >
                   <svg
                     aria-hidden
@@ -2444,7 +2444,7 @@ export function CvStepBuilder({
               <button
                 type="button"
                 onClick={() => setFullscreenOpen(true)}
-                className="inline-flex h-10 cursor-pointer items-center rounded-xl border border-[#0e935f]/35 bg-[#e6f7ef] px-3 text-xs font-bold text-[#09754b] lg:hidden dark:border-[#34eab0]/40 dark:bg-[#0e3b29] dark:text-[#3be7a3]"
+                className="inline-flex h-10 cursor-pointer items-center rounded-xl border border-[#d8530e]/35 bg-[#f6ede7] px-3 text-xs font-bold text-[#d94f0c] lg:hidden dark:border-[#f28237]/40 dark:bg-[#2e1f18] dark:text-[#f2853b]"
               >
                 {"⛶ "}
                 {t("fullscreenPreview")}
@@ -2479,7 +2479,7 @@ export function CvStepBuilder({
         <div className="hidden lg:col-span-5 lg:block">
           <div className={`${styles.panel} sticky top-20 space-y-3.5 p-4 sm:p-5`}>
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-[16px] font-extrabold text-[#0d241b] dark:text-[#effaf4]">
+              <h2 className="text-[16px] font-extrabold text-[#191513] dark:text-[#f9f4f0]">
                 {tStudio("previewHeading")}
               </h2>
 
@@ -2492,8 +2492,8 @@ export function CvStepBuilder({
                     onClick={() => setZoomScale(scale)}
                     className={`cursor-pointer rounded-lg px-2 py-1 text-[10px] font-bold transition-colors ${
                       zoomScale === scale
-                        ? "bg-[#0c8a58] text-white dark:bg-[#27eba0] dark:text-[#032216]"
-                        : "border border-[#cde6da] bg-[#f8fcfa] text-[#557568] hover:text-[#0d241b] dark:border-[#1d5e43] dark:bg-[#072016] dark:text-[#8bb5a3]"
+                        ? "bg-[#d8520e] text-white dark:bg-[#f17a2b] dark:text-white"
+                        : "border border-[#e4d8cf] bg-[#f8fcfa] text-[#696461] hover:text-[#191513] dark:border-[#d8500e] dark:bg-[#15100e] dark:text-[#a59f9b]"
                     }`}
                   >
                     {Math.round(scale * 100)}%
@@ -2503,7 +2503,7 @@ export function CvStepBuilder({
                   type="button"
                   onClick={() => setFullscreenOpen(true)}
                   title={t("fullscreenPreview")}
-                  className="cursor-pointer rounded-lg border border-[#cde6da] bg-[#f8fcfa] px-2.5 py-1 text-[11px] font-bold text-[#143025] transition hover:border-[#0e935f] dark:border-[#1d5e43] dark:bg-[#072016] dark:text-[#e4f8ee]"
+                  className="cursor-pointer rounded-lg border border-[#e4d8cf] bg-[#f8fcfa] px-2.5 py-1 text-[11px] font-bold text-[#271e19] transition hover:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#15100e] dark:text-[#f7ede5]"
                 >
                   {"⛶"}
                 </button>
@@ -2522,7 +2522,7 @@ export function CvStepBuilder({
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="pointer-events-none absolute left-3 text-[#0c8a58] dark:text-[#34eab0]"
+                className="pointer-events-none absolute left-3 text-[#d8520e] dark:text-[#f28237]"
               >
                 <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
                 <path d="M14 2v4a2 2 0 0 0 2 2h4" />
@@ -2535,7 +2535,7 @@ export function CvStepBuilder({
                   onChange({ ...draft, templateId: nextId });
                   setSelectedCategory(getCategoryForTemplate(nextId));
                 }}
-                className="h-10 w-full cursor-pointer rounded-xl border border-[#cde6da] bg-[#f8fcfa] pr-3 pl-9 text-xs font-extrabold text-[#0d241b] outline-none transition focus:border-[#0e935f] dark:border-[#1d5e43] dark:bg-[#072016] dark:text-[#effaf4] dark:focus:border-[#34eab0]"
+                className="h-10 w-full cursor-pointer rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] pr-3 pl-9 text-xs font-extrabold text-[#191513] outline-none transition focus:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#15100e] dark:text-[#f9f4f0] dark:focus:border-[#f28237]"
               >
                 {Object.entries(CV_TEMPLATE_NAMES).map(([id, name]) => (
                   <option key={id} value={id}>
@@ -2550,7 +2550,7 @@ export function CvStepBuilder({
               isPaid={Boolean(isPaid)}
               onUnlockClick={savedAt ? onOpenPayment : undefined}
             >
-              <div className="relative w-full overflow-hidden rounded-2xl border border-[#d6eae0] bg-white shadow-sm dark:border-[#1c5940]">
+              <div className="relative w-full overflow-hidden rounded-2xl border border-[#e9dfd7] bg-white shadow-sm dark:border-[#d84f0e]">
                 <div
                   className="flex justify-center transition-transform duration-200"
                   style={{

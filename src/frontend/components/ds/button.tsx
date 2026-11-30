@@ -8,7 +8,7 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    "bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 text-white shadow-[0_10px_26px_-8px_rgb(5,150,105,0.58)] hover:brightness-105 active:translate-y-px",
+    "bg-gradient-to-r from-[#ff7a29] via-[#f05a12] to-[#d94808] text-white shadow-[0_10px_26px_-8px_rgb(240,90,18,0.58)] hover:brightness-105 active:translate-y-px",
   dark: "bg-ink text-on-ink hover:bg-ink-hover active:translate-y-px shadow-soft",
   outline:
     "border border-line bg-card/90 text-text backdrop-blur-md hover:border-primary/60 hover:bg-card-cool",

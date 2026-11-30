@@ -32,7 +32,7 @@ export function CvStarterChoice({
           className="group border-primary/40 bg-card shadow-float hover:border-primary focus:ring-primary/25 relative flex flex-col items-center justify-center rounded-3xl border p-8 text-center backdrop-blur-xl transition-all hover:-translate-y-1 focus:ring-4 focus:outline-none"
         >
           {/* Recommended Pill Badge */}
-          <div className="absolute -top-3.5 rounded-full bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 px-3.5 py-1 text-xs font-bold text-white shadow-[0_6px_18px_-4px_rgb(5,150,105,0.6)]">
+          <div className="absolute -top-3.5 rounded-full bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 px-3.5 py-1 text-xs font-bold text-white shadow-[0_6px_18px_-4px_rgba(226, 79, 3, 0.6)]">
             {t("importBadge")}
           </div>
 

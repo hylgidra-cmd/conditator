@@ -140,7 +140,7 @@ export function PromoBillboardClient({
       {/* 2. Asymmetric Split Bento Stage: Dark Obsidian Promo Hub + Live Vacancies Deck */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* LEFT (5 cols): Deep Forest Obsidian Interactive Promo & AI Studio Hub */}
-        <div className="relative flex flex-col justify-between overflow-hidden rounded-[2rem] border border-emerald-500/30 bg-gradient-to-br from-[#041410] via-[#07221B] to-[#0A2E25] p-6 text-white shadow-[0_28px_65px_-16px_rgb(4,20,16,0.55)] sm:p-8 lg:col-span-5">
+        <div className="relative flex flex-col justify-between overflow-hidden rounded-[2rem] border border-emerald-500/30 bg-gradient-to-br from-[#0e0b09] via-[#16110f] to-[#1e1714] p-6 text-white shadow-[0_28px_65px_-16px_rgba(14, 11, 9, 0.55)] sm:p-8 lg:col-span-5">
           {/* Animated orbital halo inside dark card */}
           <div
             aria-hidden
@@ -222,7 +222,7 @@ export function PromoBillboardClient({
           <div className="relative z-10 flex flex-wrap gap-3">
             <Link
               href={spotlightMode === 0 ? "/register?role=COMPANY" : "/student/cv"}
-              className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-400 via-emerald-500 to-teal-400 px-5 py-3 text-xs font-black text-slate-950 shadow-[0_10px_25px_-6px_rgb(16,185,129,0.6)] transition-all hover:-translate-y-0.5 sm:text-sm"
+              className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-400 via-emerald-500 to-teal-400 px-5 py-3 text-xs font-black text-slate-950 shadow-[0_10px_25px_-6px_rgba(216, 87, 14, 0.6)] transition-all hover:-translate-y-0.5 sm:text-sm"
             >
               <span>
                 {spotlightMode === 0 ? labels.slide1.cta : labels.slide3.cta}

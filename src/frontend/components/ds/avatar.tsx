@@ -8,7 +8,7 @@ export type AvatarTone =
 const TONES: Record<AvatarTone, string> = {
   primary: "bg-primary text-on-primary",
   violet: "bg-[#d9d0ff] text-[#2a1a73]",
-  teal: "bg-[#bfe9e4] text-[#0d3d38]",
+  teal: "bg-[#e6d1c2] text-[#2f1f17]",
   sun: "bg-[#ffd66b] text-[#4a3500]",
   night: "bg-night text-on-night",
   cool: "bg-card-cool text-text",

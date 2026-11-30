@@ -61,7 +61,7 @@ export function StudentsSubscriptionBar({
         className={`relative overflow-hidden rounded-3xl border p-5 backdrop-blur-xl sm:p-6 ${
           hasActiveAbuna
             ? "border-emerald-500/35 bg-emerald-500/10"
-            : "border-emerald-500/35 bg-gradient-to-br from-[#051812] via-[#08261D] to-[#0D3D31] text-white shadow-[0_20px_50px_-15px_rgb(5,24,18,0.55)]"
+            : "border-emerald-500/35 bg-gradient-to-br from-[#100c0a] via-[#191310] to-[#2f1f17] text-white shadow-[0_20px_50px_-15px_rgba(16, 12, 10, 0.55)]"
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-4">

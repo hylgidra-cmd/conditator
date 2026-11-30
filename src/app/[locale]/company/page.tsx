@@ -91,7 +91,7 @@ export default async function CompanyPage() {
       {/* Prominent Company Subscription Purchase Banner */}
       {!hasActiveAbuna ? (
         <Reveal delay={75}>
-          <section className="relative overflow-hidden rounded-3xl border border-emerald-500/35 bg-gradient-to-br from-[#051812] via-[#08261D] to-[#0D3D31] p-6 text-white shadow-[0_20px_50px_-15px_rgb(5,24,18,0.55)]">
+          <section className="relative overflow-hidden rounded-3xl border border-emerald-500/35 bg-gradient-to-br from-[#100c0a] via-[#191310] to-[#2f1f17] p-6 text-white shadow-[0_20px_50px_-15px_rgba(16, 12, 10, 0.55)]">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="max-w-xl space-y-1.5">
                 <h2 className="text-base font-black text-white sm:text-lg">

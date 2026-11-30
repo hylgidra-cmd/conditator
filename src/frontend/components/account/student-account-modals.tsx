@@ -110,7 +110,7 @@ function ModalShell({
       }}
     >
       <div
-        className={`relative max-h-[90dvh] w-full ${maxWidth} overflow-y-auto rounded-3xl border border-[#cce7da] bg-white p-6 text-[#0d2119] shadow-[0_28px_70px_-16px_rgba(4,40,26,0.34)] sm:p-7 dark:border-[#227352]/60 dark:bg-[#061b13] dark:text-[#effaf4] dark:shadow-[0_30px_80px_-14px_rgba(0,0,0,0.85)]`}
+        className={`relative max-h-[90dvh] w-full ${maxWidth} overflow-y-auto rounded-3xl border border-[#e5d8ce] bg-white p-6 text-[#181412] shadow-[0_28px_70px_-16px_rgba(24, 18, 15, 0.34)] sm:p-7 dark:border-[#d8520e]/60 dark:bg-[#120e0c] dark:text-[#f9f4f0] dark:shadow-[0_30px_80px_-14px_rgba(0,0,0,0.85)]`}
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
@@ -118,7 +118,7 @@ function ModalShell({
               {title}
             </h2>
             {subtitle ? (
-              <p className="mt-1 text-xs text-[#547064] sm:text-sm dark:text-[#8eb5a4]">
+              <p className="mt-1 text-xs text-[#66625e] sm:text-sm dark:text-[#a7a19c]">
                 {subtitle}
               </p>
             ) : null}
@@ -127,7 +127,7 @@ function ModalShell({
             type="button"
             onClick={onClose}
             aria-label={t("close")}
-            className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#d6ebe0] bg-[#f4fbf7] text-[#355447] transition-colors hover:border-[#0e935f] hover:text-[#0b8455] dark:border-[#1e5e44] dark:bg-[#0b291d] dark:text-[#b4decb] dark:hover:border-[#34eab0] dark:hover:text-white"
+            className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#eadfd7] bg-[#fbf7f4] text-[#494440] transition-colors hover:border-[#d8530e] hover:text-[#d8520e] dark:border-[#d8500e] dark:bg-[#1c1613] dark:text-[#dbc6b7] dark:hover:border-[#f28237] dark:hover:text-white"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
               <path d="M18 6 6 18M6 6l12 12" />
@@ -220,8 +220,8 @@ export function EditProfileModal({
         {error ? <FormAlert>{error}</FormAlert> : null}
 
         {/* Photo Picker */}
-        <div className="flex items-center gap-4 rounded-2xl border border-[#d9eee3] bg-[#f6fbf8] p-4 dark:border-[#1c5c42] dark:bg-[#0a261b]">
-          <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#12b374] to-[#077d4f] text-2xl font-extrabold text-white shadow-md">
+        <div className="flex items-center gap-4 rounded-2xl border border-[#ede2da] bg-[#f6fbf8] p-4 dark:border-[#d84f0e] dark:bg-[#1a1412]">
+          <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#d8570e] to-[#dd4f08] text-2xl font-extrabold text-white shadow-md">
             {avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -234,7 +234,7 @@ export function EditProfileModal({
             )}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#0d8a59] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:brightness-110">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#d8520e] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:brightness-110">
               <span>{t("uploadPhoto")}</span>
               <input
                 type="file"
@@ -247,7 +247,7 @@ export function EditProfileModal({
               <button
                 type="button"
                 onClick={() => setAvatarUrl(null)}
-                className="cursor-pointer rounded-xl border border-[#d6ebe0] bg-white px-3 py-2 text-xs font-semibold text-[#547064] transition hover:border-red-400 hover:text-red-600 dark:border-[#1e5e44] dark:bg-[#082017] dark:text-[#9ec5b4]"
+                className="cursor-pointer rounded-xl border border-[#eadfd7] bg-white px-3 py-2 text-xs font-semibold text-[#66625e] transition hover:border-red-400 hover:text-red-600 dark:border-[#d8500e] dark:bg-[#15110f] dark:text-[#c3afa0]"
               >
                 {t("removePhoto")}
               </button>
@@ -257,7 +257,7 @@ export function EditProfileModal({
 
         <div className="space-y-3.5">
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-[#234236] dark:text-[#c7ebd9]">
+            <label className="mb-1.5 block text-xs font-bold text-[#382d28] dark:text-[#e9d6c9]">
               {t("fieldFullName")}
             </label>
             <input
@@ -266,12 +266,12 @@ export function EditProfileModal({
               maxLength={100}
               onChange={(e) => setFullName(e.target.value)}
               placeholder={t("placeholderFullName")}
-              className="h-11 w-full rounded-xl border border-[#cde6d9] bg-[#f7fcfa] px-3.5 text-sm font-medium outline-none transition focus:border-[#0e935f] focus:bg-white dark:border-[#1e5e44] dark:bg-[#092319] dark:text-white dark:focus:border-[#34eab0]"
+              className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f7fcfa] px-3.5 text-sm font-medium outline-none transition focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#181310] dark:text-white dark:focus:border-[#f28237]"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-[#234236] dark:text-[#c7ebd9]">
+            <label className="mb-1.5 block text-xs font-bold text-[#382d28] dark:text-[#e9d6c9]">
               {t("fieldEducation")}
             </label>
             <input
@@ -280,13 +280,13 @@ export function EditProfileModal({
               maxLength={180}
               onChange={(e) => setEducationSummary(e.target.value)}
               placeholder={t("placeholderEducation")}
-              className="h-11 w-full rounded-xl border border-[#cde6d9] bg-[#f7fcfa] px-3.5 text-sm font-medium outline-none transition focus:border-[#0e935f] focus:bg-white dark:border-[#1e5e44] dark:bg-[#092319] dark:text-white dark:focus:border-[#34eab0]"
+              className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f7fcfa] px-3.5 text-sm font-medium outline-none transition focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#181310] dark:text-white dark:focus:border-[#f28237]"
             />
           </div>
 
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-bold text-[#234236] dark:text-[#c7ebd9]">
+              <label className="mb-1.5 block text-xs font-bold text-[#382d28] dark:text-[#e9d6c9]">
                 {t("fieldCity")}
               </label>
               <input
@@ -295,12 +295,12 @@ export function EditProfileModal({
                 maxLength={100}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder={t("placeholderCity")}
-                className="h-11 w-full rounded-xl border border-[#cde6d9] bg-[#f7fcfa] px-3.5 text-sm font-medium outline-none transition focus:border-[#0e935f] focus:bg-white dark:border-[#1e5e44] dark:bg-[#092319] dark:text-white dark:focus:border-[#34eab0]"
+                className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f7fcfa] px-3.5 text-sm font-medium outline-none transition focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#181310] dark:text-white dark:focus:border-[#f28237]"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-bold text-[#234236] dark:text-[#c7ebd9]">
+              <label className="mb-1.5 block text-xs font-bold text-[#382d28] dark:text-[#e9d6c9]">
                 {t("fieldPhone")}
               </label>
               <input
@@ -309,7 +309,7 @@ export function EditProfileModal({
                 maxLength={50}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder={t("placeholderPhone")}
-                className="h-11 w-full rounded-xl border border-[#cde6d9] bg-[#f7fcfa] px-3.5 text-sm font-medium outline-none transition focus:border-[#0e935f] focus:bg-white dark:border-[#1e5e44] dark:bg-[#092319] dark:text-white dark:focus:border-[#34eab0]"
+                className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f7fcfa] px-3.5 text-sm font-medium outline-none transition focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#181310] dark:text-white dark:focus:border-[#f28237]"
               />
             </div>
           </div>
@@ -319,14 +319,14 @@ export function EditProfileModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-10 cursor-pointer rounded-xl border border-[#d6ebe0] bg-[#f7fcfa] px-4 text-xs font-bold text-[#355447] transition hover:bg-[#eaf6f0] dark:border-[#1e5e44] dark:bg-[#0a261b] dark:text-[#bce2d0]"
+            className="h-10 cursor-pointer rounded-xl border border-[#eadfd7] bg-[#f7fcfa] px-4 text-xs font-bold text-[#494440] transition hover:bg-[#f5efeb] dark:border-[#d8500e] dark:bg-[#1a1412] dark:text-[#e0ccbe]"
           >
             {t("cancel")}
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="h-10 cursor-pointer rounded-xl bg-gradient-to-b from-[#0e935f] to-[#076e46] px-5 text-xs font-bold text-white shadow-sm transition hover:brightness-110 disabled:opacity-60"
+            className="h-10 cursor-pointer rounded-xl bg-gradient-to-b from-[#d8530e] to-[#dc4e0a] px-5 text-xs font-bold text-white shadow-sm transition hover:brightness-110 disabled:opacity-60"
           >
             {saving ? t("saving") : t("save")}
           </button>
@@ -402,11 +402,11 @@ export function PrivacySettingsModal({
       <div className="space-y-4">
         {error ? <FormAlert>{error}</FormAlert> : null}
 
-        <div className="rounded-2xl border border-[#cce7da] bg-[#effaf4] p-4 dark:border-[#1f684a] dark:bg-[#0b2a1e]">
+        <div className="rounded-2xl border border-[#e5d8ce] bg-[#f9f4f0] p-4 dark:border-[#d8510e] dark:bg-[#1c1613]">
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="text-sm font-bold">{t("cvSearchableTitle")}</p>
-              <p className="mt-0.5 text-xs text-[#4f6d61] dark:text-[#93bba9]">
+              <p className="mt-0.5 text-xs text-[#625d5a] dark:text-[#aca6a2]">
                 {canEnableVisibility
                   ? t("cvSearchableHint")
                   : t("cvSearchableLockedHint")}
@@ -420,8 +420,8 @@ export function PrivacySettingsModal({
               onClick={() => setIsVisible((v) => !v)}
               className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
                 isVisible
-                  ? "bg-[#0e935f] dark:bg-[#22c987]"
-                  : "bg-[#c8ded3] dark:bg-[#194634]"
+                  ? "bg-[#d8530e] dark:bg-[#e6600f]"
+                  : "bg-[#ddd1c9] dark:bg-[#382922]"
               }`}
             >
               <span
@@ -441,14 +441,14 @@ export function PrivacySettingsModal({
                 key={item.key}
                 type="button"
                 onClick={() => toggleFlag(item.key)}
-                className="flex w-full cursor-pointer items-center justify-between rounded-2xl border border-[#daeee3] bg-[#f7fcfa] px-4 py-3 text-left transition hover:border-[#0e935f]/45 dark:border-[#1b573e] dark:bg-[#092218] dark:hover:border-[#34eab0]/45"
+                className="flex w-full cursor-pointer items-center justify-between rounded-2xl border border-[#ede3db] bg-[#f7fcfa] px-4 py-3 text-left transition hover:border-[#d8530e]/45 dark:border-[#d84f0e] dark:bg-[#171210] dark:hover:border-[#f28237]/45"
               >
                 <span className="text-sm font-semibold">{item.label}</span>
                 <span
                   className={`inline-flex size-5 items-center justify-center rounded-md border text-xs font-bold transition ${
                     checked
-                      ? "border-[#0e935f] bg-[#0e935f] text-white dark:border-[#22c987] dark:bg-[#22c987] dark:text-[#042115]"
-                      : "border-[#bdd7ca] bg-white dark:border-[#25664b] dark:bg-[#061811]"
+                      ? "border-[#d8530e] bg-[#d8530e] text-white dark:border-[#e6600f] dark:bg-[#e6600f] dark:text-[#140f0d]"
+                      : "border-[#d5c8bf] bg-white dark:border-[#d8510e] dark:bg-[#100d0b]"
                   }`}
                 >
                   {checked ? "✓" : ""}
@@ -462,7 +462,7 @@ export function PrivacySettingsModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-10 cursor-pointer rounded-xl border border-[#d6ebe0] bg-[#f7fcfa] px-4 text-xs font-bold text-[#355447] transition hover:bg-[#eaf6f0] dark:border-[#1e5e44] dark:bg-[#0a261b] dark:text-[#bce2d0]"
+            className="h-10 cursor-pointer rounded-xl border border-[#eadfd7] bg-[#f7fcfa] px-4 text-xs font-bold text-[#494440] transition hover:bg-[#f5efeb] dark:border-[#d8500e] dark:bg-[#1a1412] dark:text-[#e0ccbe]"
           >
             {t("cancel")}
           </button>
@@ -470,7 +470,7 @@ export function PrivacySettingsModal({
             type="button"
             disabled={saving}
             onClick={handleSave}
-            className="h-10 cursor-pointer rounded-xl bg-gradient-to-b from-[#0e935f] to-[#076e46] px-5 text-xs font-bold text-white shadow-sm transition hover:brightness-110 disabled:opacity-60"
+            className="h-10 cursor-pointer rounded-xl bg-gradient-to-b from-[#d8530e] to-[#dc4e0a] px-5 text-xs font-bold text-white shadow-sm transition hover:brightness-110 disabled:opacity-60"
           >
             {saving ? t("saving") : t("save")}
           </button>
@@ -513,10 +513,10 @@ export function AccountSecurityModal({
       onClose={onClose}
     >
       <div className="space-y-3.5">
-        <div className="rounded-2xl border border-[#d9eee3] bg-[#f6fbf8] p-4 dark:border-[#1c5c42] dark:bg-[#092319]">
+        <div className="rounded-2xl border border-[#ede2da] bg-[#f6fbf8] p-4 dark:border-[#d84f0e] dark:bg-[#181310]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-xs font-semibold text-[#567367] dark:text-[#8eb5a4]">
+              <p className="text-xs font-semibold text-[#686461] dark:text-[#a7a19c]">
                 {t("securityEmailLabel")}
               </p>
               <p className="mt-0.5 text-sm font-bold">{email}</p>
@@ -524,14 +524,14 @@ export function AccountSecurityModal({
             <span
               className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold ${
                 emailVerified
-                  ? "bg-[#e3f7ec] text-[#0b7f51] dark:bg-[#103d2a] dark:text-[#4ade9b]"
+                  ? "bg-[#f6ece4] text-[#d8510e] dark:bg-[#302119] dark:text-[#f38941]"
                   : "bg-amber-500/15 text-amber-700 dark:text-amber-300"
               }`}
             >
               {emailVerified ? `✓ ${t("verifiedBadge")}` : t("unverifiedBadge")}
             </span>
           </div>
-          <p className="mt-2.5 text-xs text-[#567367] dark:text-[#8eb5a4]">
+          <p className="mt-2.5 text-xs text-[#686461] dark:text-[#a7a19c]">
             {t("securityCreatedInfo", { date: createdAtLabel })}
           </p>
         </div>
@@ -540,39 +540,39 @@ export function AccountSecurityModal({
           <button
             type="button"
             onClick={onOpenPassword}
-            className="flex cursor-pointer items-center justify-between rounded-2xl border border-[#d6ebe0] bg-[#f8fcfa] p-4 text-left transition hover:border-[#0e935f] dark:border-[#1e5e44] dark:bg-[#0a261b] dark:hover:border-[#34eab0]"
+            className="flex cursor-pointer items-center justify-between rounded-2xl border border-[#eadfd7] bg-[#f8fcfa] p-4 text-left transition hover:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#1a1412] dark:hover:border-[#f28237]"
           >
             <div>
               <p className="text-sm font-bold">{t("changePasswordAction")}</p>
-              <p className="mt-0.5 text-xs text-[#567367] dark:text-[#8eb5a4]">
+              <p className="mt-0.5 text-xs text-[#686461] dark:text-[#a7a19c]">
                 {t("passwordProtectionHint")}
               </p>
             </div>
-            <span className="text-lg text-[#0d8a59] dark:text-[#34eab0]">›</span>
+            <span className="text-lg text-[#d8520e] dark:text-[#f28237]">›</span>
           </button>
 
           <button
             type="button"
             onClick={onOpenSessions}
-            className="flex cursor-pointer items-center justify-between rounded-2xl border border-[#d6ebe0] bg-[#f8fcfa] p-4 text-left transition hover:border-[#0e935f] dark:border-[#1e5e44] dark:bg-[#0a261b] dark:hover:border-[#34eab0]"
+            className="flex cursor-pointer items-center justify-between rounded-2xl border border-[#eadfd7] bg-[#f8fcfa] p-4 text-left transition hover:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#1a1412] dark:hover:border-[#f28237]"
           >
             <div>
               <p className="text-sm font-bold">{t("sessionsTitle")}</p>
-              <p className="mt-0.5 text-xs text-[#567367] dark:text-[#8eb5a4]">
+              <p className="mt-0.5 text-xs text-[#686461] dark:text-[#a7a19c]">
                 {t("viewDevicesHint")}
               </p>
             </div>
-            <span className="text-lg text-[#0d8a59] dark:text-[#34eab0]">›</span>
+            <span className="text-lg text-[#d8520e] dark:text-[#f28237]">›</span>
           </button>
         </div>
 
-        <div className="rounded-2xl border border-[#d9eee3] bg-[#f6fbf8] p-4 dark:border-[#1c5c42] dark:bg-[#092319]">
+        <div className="rounded-2xl border border-[#ede2da] bg-[#f6fbf8] p-4 dark:border-[#d84f0e] dark:bg-[#181310]">
           <p className="text-sm font-bold">{t("signOutOthersTitle")}</p>
-          <p className="mt-1 text-xs text-[#567367] dark:text-[#8eb5a4]">
+          <p className="mt-1 text-xs text-[#686461] dark:text-[#a7a19c]">
             {t("signOutOthersDesc")}
           </p>
           {revokedDone ? (
-            <p className="mt-3 text-xs font-bold text-[#0c8555] dark:text-[#4ade9b]">
+            <p className="mt-3 text-xs font-bold text-[#d8520e] dark:text-[#f38941]">
               ✓ {t("signOutOthersSuccess")}
             </p>
           ) : (
@@ -580,7 +580,7 @@ export function AccountSecurityModal({
               type="button"
               disabled={revoking}
               onClick={handleRevokeOthers}
-              className="mt-3 cursor-pointer rounded-xl border border-[#0e935f]/35 bg-white px-4 py-2 text-xs font-bold text-[#0b7e50] transition hover:bg-[#e7f7ef] disabled:opacity-60 dark:border-[#34eab0]/35 dark:bg-[#0d3022] dark:text-[#5ef0b6]"
+              className="mt-3 cursor-pointer rounded-xl border border-[#d8530e]/35 bg-white px-4 py-2 text-xs font-bold text-[#d8510e] transition hover:bg-[#f6eee8] disabled:opacity-60 dark:border-[#f28237]/35 dark:bg-[#201a16] dark:text-[#f39149]"
             >
               {revoking ? t("saving") : t("signOutOthersBtn")}
             </button>
@@ -643,21 +643,21 @@ export function ActiveSessionsModal({ onClose }: { onClose: () => void }) {
       <div className="space-y-3">
         {loading ? (
           <div className="space-y-2.5 py-3">
-            <div className="h-16 animate-pulse rounded-2xl bg-[#eaf6f0] dark:bg-[#0c2b1f]" />
-            <div className="h-16 animate-pulse rounded-2xl bg-[#eaf6f0] dark:bg-[#0c2b1f]" />
+            <div className="h-16 animate-pulse rounded-2xl bg-[#f5efeb] dark:bg-[#1d1714]" />
+            <div className="h-16 animate-pulse rounded-2xl bg-[#f5efeb] dark:bg-[#1d1714]" />
           </div>
         ) : sessions.length === 0 ? (
-          <p className="py-6 text-center text-sm text-[#567367] dark:text-[#8eb5a4]">
+          <p className="py-6 text-center text-sm text-[#686461] dark:text-[#a7a19c]">
             {t("noSessions")}
           </p>
         ) : (
           sessions.map((s) => (
             <div
               key={s.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#d9eee3] bg-[#f7fcfa] p-4 dark:border-[#1c5c42] dark:bg-[#092319]"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#ede2da] bg-[#f7fcfa] p-4 dark:border-[#d84f0e] dark:bg-[#181310]"
             >
               <div className="flex items-center gap-3">
-                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#e5f7ee] text-[#0b8455] dark:bg-[#103b29] dark:text-[#34eab0]">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#f6ede6] text-[#d8520e] dark:bg-[#2e2019] dark:text-[#f28237]">
                   {s.isMobile ? (
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
@@ -675,12 +675,12 @@ export function ActiveSessionsModal({ onClose }: { onClose: () => void }) {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-bold">{s.deviceLabel}</span>
                     {s.isCurrent ? (
-                      <span className="rounded-full bg-[#e2f7ec] px-2.5 py-0.5 text-[11px] font-bold text-[#0b7f51] dark:bg-[#11422e] dark:text-[#4ade9b]">
+                      <span className="rounded-full bg-[#f6ebe3] px-2.5 py-0.5 text-[11px] font-bold text-[#d8510e] dark:bg-[#34231b] dark:text-[#f38941]">
                         {t("currentDevice")}
                       </span>
                     ) : null}
                   </div>
-                  <p className="mt-0.5 text-xs text-[#567367] dark:text-[#8eb5a4]">
+                  <p className="mt-0.5 text-xs text-[#686461] dark:text-[#a7a19c]">
                     {s.ipAddress ? `${s.ipAddress} · ` : ""}
                     {new Date(s.createdAt).toLocaleDateString()}
                   </p>
@@ -707,7 +707,7 @@ export function ActiveSessionsModal({ onClose }: { onClose: () => void }) {
               type="button"
               disabled={busyId === "others"}
               onClick={revokeOthers}
-              className="cursor-pointer rounded-xl border border-[#0e935f]/35 bg-[#effaf4] px-4 py-2 text-xs font-bold text-[#0b7f51] transition hover:bg-[#e1f5ea] disabled:opacity-60 dark:border-[#34eab0]/35 dark:bg-[#0c2d20] dark:text-[#4ade9b]"
+              className="cursor-pointer rounded-xl border border-[#d8530e]/35 bg-[#f9f4f0] px-4 py-2 text-xs font-bold text-[#d8510e] transition hover:bg-[#f4eae2] disabled:opacity-60 dark:border-[#f28237]/35 dark:bg-[#1e1815] dark:text-[#f38941]"
             >
               {t("signOutOthersBtn")}
             </button>
@@ -766,14 +766,14 @@ export function ChangePasswordModal({ onClose }: { onClose: () => void }) {
     >
       {done ? (
         <div className="space-y-4 py-2 text-center">
-          <div className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-[#e3f7ec] text-xl font-bold text-[#0b8455] dark:bg-[#103d2a] dark:text-[#4ade9b]">
+          <div className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-[#f6ece4] text-xl font-bold text-[#d8520e] dark:bg-[#302119] dark:text-[#f38941]">
             ✓
           </div>
           <p className="text-sm font-bold">{t("passwordUpdatedSuccess")}</p>
           <button
             type="button"
             onClick={onClose}
-            className="h-10 cursor-pointer rounded-xl bg-[#0d8a59] px-6 text-xs font-bold text-white"
+            className="h-10 cursor-pointer rounded-xl bg-[#d8520e] px-6 text-xs font-bold text-white"
           >
             {t("close")}
           </button>
@@ -791,7 +791,7 @@ export function ChangePasswordModal({ onClose }: { onClose: () => void }) {
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
               autoComplete="current-password"
-              className="h-11 w-full rounded-xl border border-[#cde6d9] bg-[#f7fcfa] px-3.5 text-sm outline-none focus:border-[#0e935f] dark:border-[#1e5e44] dark:bg-[#092319] dark:text-white dark:focus:border-[#34eab0]"
+              className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f7fcfa] px-3.5 text-sm outline-none focus:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#181310] dark:text-white dark:focus:border-[#f28237]"
             />
           </div>
 
@@ -804,7 +804,7 @@ export function ChangePasswordModal({ onClose }: { onClose: () => void }) {
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               autoComplete="new-password"
-              className="h-11 w-full rounded-xl border border-[#cde6d9] bg-[#f7fcfa] px-3.5 text-sm outline-none focus:border-[#0e935f] dark:border-[#1e5e44] dark:bg-[#092319] dark:text-white dark:focus:border-[#34eab0]"
+              className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f7fcfa] px-3.5 text-sm outline-none focus:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#181310] dark:text-white dark:focus:border-[#f28237]"
             />
           </div>
 
@@ -817,16 +817,16 @@ export function ChangePasswordModal({ onClose }: { onClose: () => void }) {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               autoComplete="new-password"
-              className="h-11 w-full rounded-xl border border-[#cde6d9] bg-[#f7fcfa] px-3.5 text-sm outline-none focus:border-[#0e935f] dark:border-[#1e5e44] dark:bg-[#092319] dark:text-white dark:focus:border-[#34eab0]"
+              className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f7fcfa] px-3.5 text-sm outline-none focus:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#181310] dark:text-white dark:focus:border-[#f28237]"
             />
           </div>
 
-          <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#547064] dark:text-[#8eb5a4]">
+          <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#66625e] dark:text-[#a7a19c]">
             <input
               type="checkbox"
               checked={showPass}
               onChange={(e) => setShowPass(e.target.checked)}
-              className="accent-[#0e935f]"
+              className="accent-[#d8530e]"
             />
             <span>{t("showPasswords")}</span>
           </label>
@@ -835,14 +835,14 @@ export function ChangePasswordModal({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               onClick={onClose}
-              className="h-10 cursor-pointer rounded-xl border border-[#d6ebe0] bg-[#f7fcfa] px-4 text-xs font-bold text-[#355447] dark:border-[#1e5e44] dark:bg-[#0a261b] dark:text-[#bce2d0]"
+              className="h-10 cursor-pointer rounded-xl border border-[#eadfd7] bg-[#f7fcfa] px-4 text-xs font-bold text-[#494440] dark:border-[#d8500e] dark:bg-[#1a1412] dark:text-[#e0ccbe]"
             >
               {t("cancel")}
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="h-10 cursor-pointer rounded-xl bg-gradient-to-b from-[#0e935f] to-[#076e46] px-5 text-xs font-bold text-white shadow-sm disabled:opacity-60"
+              className="h-10 cursor-pointer rounded-xl bg-gradient-to-b from-[#d8530e] to-[#dc4e0a] px-5 text-xs font-bold text-white shadow-sm disabled:opacity-60"
             >
               {saving ? t("saving") : t("updatePasswordBtn")}
             </button>

@@ -25,7 +25,7 @@ export async function DualCta() {
       <div className="page-x">
         <Reveal>
           {/* Panoramic Architectural Command Hub with Central Orbital Bridge */}
-          <div className="relative isolate overflow-hidden rounded-[2.25rem] border border-emerald-500/30 bg-gradient-to-br from-[#041410] via-[#07221B] to-[#0A2E25] p-6 text-white shadow-[0_32px_80px_-20px_rgb(4,20,16,0.65)] sm:p-10 lg:p-14">
+          <div className="relative isolate overflow-hidden rounded-[2.25rem] border border-emerald-500/30 bg-gradient-to-br from-[#0e0b09] via-[#16110f] to-[#1e1714] p-6 text-white shadow-[0_32px_80px_-20px_rgba(14, 11, 9, 0.65)] sm:p-10 lg:p-14">
             {/* Background Orbital Rings & Glows */}
             <div
               aria-hidden
@@ -82,7 +82,7 @@ export async function DualCta() {
                 <div className="mt-7 flex flex-wrap items-center gap-3">
                   <Link
                     href="/register?role=STUDENT"
-                    className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 px-6 py-3.5 text-sm font-black text-slate-950 shadow-[0_12px_28px_-6px_rgb(16,185,129,0.55)] transition-all hover:-translate-y-0.5 hover:brightness-105"
+                    className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 px-6 py-3.5 text-sm font-black text-slate-950 shadow-[0_12px_28px_-6px_rgba(216, 87, 14, 0.55)] transition-all hover:-translate-y-0.5 hover:brightness-105"
                   >
                     <span>{t("studentPrimary")}</span>
                     <ArrowRightIcon size={16} />
@@ -98,7 +98,7 @@ export async function DualCta() {
 
               {/* CENTER: Rotating AI Ecosystem Core */}
               <div className="relative mx-auto flex flex-col items-center justify-center py-2">
-                <div className="relative flex size-24 items-center justify-center rounded-full border border-emerald-400/40 bg-[#041410] shadow-[0_0_40px_rgb(16,185,129,0.45)]">
+                <div className="relative flex size-24 items-center justify-center rounded-full border border-emerald-400/40 bg-[#0e0b09] shadow-[0_0_40px_rgba(216, 87, 14, 0.45)]">
                   <div
                     aria-hidden
                     className="ds-orbit-slow absolute -inset-2.5 rounded-full border border-dashed border-emerald-400/50"

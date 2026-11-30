@@ -153,16 +153,16 @@ export function ProfessionSkillPicker({
   }
 
   return (
-    <div className="space-y-3 rounded-2xl border border-[#cde6da] bg-[#f4fbf7] p-4 dark:border-[#1c5940] dark:bg-[#072117]">
+    <div className="space-y-3 rounded-2xl border border-[#e4d8cf] bg-[#fbf7f4] p-4 dark:border-[#d84f0e] dark:bg-[#16110e]">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-extrabold text-[#0b2017] dark:text-[#eefaf3]">
+        <p className="text-xs font-extrabold text-[#161210] dark:text-[#f9f3ef]">
           {t.heading}
         </p>
         <select
           aria-label={t.selectLabel}
           value={selectedProfId}
           onChange={(e) => setSelectedProfId(e.target.value)}
-          className="h-9 max-w-[260px] cursor-pointer rounded-xl border border-[#cde6da] bg-white px-2.5 text-xs font-bold text-[#10291f] outline-none focus:border-[#0e935f] dark:border-[#1f6246] dark:bg-[#082419] dark:text-[#effaf4]"
+          className="h-9 max-w-[260px] cursor-pointer rounded-xl border border-[#e4d8cf] bg-white px-2.5 text-xs font-bold text-[#1d1816] outline-none focus:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#181210] dark:text-[#f9f4f0]"
         >
           <option value="">{t.selectPlaceholder}</option>
           {areas.map((area) => (
@@ -180,7 +180,7 @@ export function ProfessionSkillPicker({
       </div>
 
       {loading ? (
-        <p className="text-xs text-[#5b7a6d] dark:text-[#86b29f]">
+        <p className="text-xs text-[#6f6a66] dark:text-[#a29b96]">
           {t.loading}
         </p>
       ) : skills.length > 0 ? (
@@ -195,32 +195,32 @@ export function ProfessionSkillPicker({
                   onClick={() => onAddSkill(sk.name)}
                   className={`flex cursor-pointer flex-col items-start rounded-xl border p-2.5 text-left transition ${
                     added
-                      ? "border-[#0e935f] bg-[#dff6ea] dark:border-[#34eab0] dark:bg-[#0f4530]"
-                      : "border-[#d4e9de] bg-white hover:border-[#0e935f] dark:border-[#1c5940] dark:bg-[#082419] dark:hover:border-[#34eab0]"
+                      ? "border-[#d8530e] bg-[#f5e9e0] dark:border-[#f28237] dark:bg-[#35231b]"
+                      : "border-[#e8ddd5] bg-white hover:border-[#d8530e] dark:border-[#d84f0e] dark:bg-[#181210] dark:hover:border-[#f28237]"
                   }`}
                 >
                   <div className="flex w-full items-center justify-between gap-2">
-                    <span className="text-xs font-extrabold text-[#0c2219] dark:text-[#f2fbf6]">
+                    <span className="text-xs font-extrabold text-[#181412] dark:text-[#faf6f3]">
                       {sk.position}. {sk.name}
                     </span>
                     <span
                       className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
                         added
-                          ? "bg-[#0c8a58] text-white dark:bg-[#27eba0] dark:text-[#032216]"
-                          : "bg-[#eaf8f1] text-[#09754b] dark:bg-[#0e3928] dark:text-[#3be7a3]"
+                          ? "bg-[#d8520e] text-white dark:bg-[#f17a2b] dark:text-white"
+                          : "bg-[#f7f0eb] text-[#d94f0c] dark:bg-[#2c1e17] dark:text-[#f2853b]"
                       }`}
                     >
                       {added ? `✓ ${t.added}` : "+"}
                     </span>
                   </div>
-                  <span className="mt-1 text-[11px] leading-snug text-[#4e6d60] dark:text-[#96bfb0]">
+                  <span className="mt-1 text-[11px] leading-snug text-[#625d59] dark:text-[#b0aaa5]">
                     {sk.description}
                   </span>
                 </button>
               );
             })}
           </div>
-          <p className="text-[11px] text-[#5c7b6e] dark:text-[#86b09e]">
+          <p className="text-[11px] text-[#706b67] dark:text-[#a09a96]">
             {t.hint}
           </p>
         </>

@@ -22,7 +22,7 @@ export function AiLimitModalButton({ initial }: { initial: number }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="mt-4 h-10 w-full cursor-pointer rounded-xl border border-[#0e935f]/40 bg-transparent text-xs font-extrabold text-[#097349] transition hover:bg-[#e5f7ee] dark:border-[#34eab0]/45 dark:text-[#3be7a3] dark:hover:bg-[#0e3b29]"
+        className="mt-4 h-10 w-full cursor-pointer rounded-xl border border-[#d8530e]/40 bg-transparent text-xs font-extrabold text-[#d94f0d] transition hover:bg-[#f6ede6] dark:border-[#f28237]/45 dark:text-[#f2853b] dark:hover:bg-[#2e1f18]"
       >
         {t("changeLimitBtn")}
       </button>
@@ -36,17 +36,17 @@ export function AiLimitModalButton({ initial }: { initial: number }) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl border border-[#cde6da] bg-white p-6 shadow-2xl dark:border-[#247353] dark:bg-[#071f16]"
+            className="w-full max-w-md rounded-3xl border border-[#e4d8cf] bg-white p-6 shadow-2xl dark:border-[#d8520e] dark:bg-[#15100e]"
           >
             <div className="mb-4 flex items-center justify-between gap-3">
-              <h3 className="text-base font-extrabold text-[#0c2219] dark:text-[#f2fbf6]">
+              <h3 className="text-base font-extrabold text-[#181412] dark:text-[#faf6f3]">
                 {t("changeLimitModalTitle")}
               </h3>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label={t("close")}
-                className="cursor-pointer rounded-lg px-2 py-1 text-sm font-bold text-[#5b7a6d] hover:bg-[#edf7f2] dark:text-[#98c1b0] dark:hover:bg-[#0d3123]"
+                className="cursor-pointer rounded-lg px-2 py-1 text-sm font-bold text-[#6f6a66] hover:bg-[#f6f1ee] dark:text-[#b2aca7] dark:hover:bg-[#211a17]"
               >
                 ✕
               </button>

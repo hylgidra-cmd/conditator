@@ -152,33 +152,33 @@ export function StudentJourneyTrack({
 
       const grad = ctx.createLinearGradient(cx - rx, cy, cx + rx, cy);
       if (frontHalf) {
-        grad.addColorStop(0, "rgba(16, 185, 129, 0.48)");
-        grad.addColorStop(0.28, "rgba(5, 150, 105, 0.9)");
-        grad.addColorStop(0.5, "rgba(52, 211, 153, 0.96)");
-        grad.addColorStop(0.76, "rgba(5, 150, 105, 0.9)");
-        grad.addColorStop(1, "rgba(16, 185, 129, 0.48)");
+        grad.addColorStop(0, "rgba(240, 90, 18, 0.5)");
+        grad.addColorStop(0.28, "rgba(217, 72, 12, 0.9)");
+        grad.addColorStop(0.5, "rgba(255, 138, 61, 0.96)");
+        grad.addColorStop(0.76, "rgba(217, 72, 12, 0.9)");
+        grad.addColorStop(1, "rgba(240, 90, 18, 0.5)");
       } else {
-        grad.addColorStop(0, "rgba(16, 185, 129, 0.25)");
-        grad.addColorStop(0.5, "rgba(5, 150, 105, 0.36)");
-        grad.addColorStop(1, "rgba(16, 185, 129, 0.25)");
+        grad.addColorStop(0, "rgba(240, 90, 18, 0.25)");
+        grad.addColorStop(0.5, "rgba(217, 72, 12, 0.38)");
+        grad.addColorStop(1, "rgba(240, 90, 18, 0.25)");
       }
 
-      // Soft emerald outer halo
+      // Soft solar-orange outer halo
       strokeArc(
         1.0,
         2,
         frontHalf ? 18 : 10,
-        frontHalf ? "rgba(16, 185, 129, 0.24)" : "rgba(16, 185, 129, 0.1)",
-        "rgba(16, 185, 129, 0.65)",
+        frontHalf ? "rgba(255, 107, 26, 0.24)" : "rgba(240, 90, 18, 0.1)",
+        "rgba(255, 107, 26, 0.65)",
         frontHalf ? 14 : 6,
       );
-      // Primary glossy 3D emerald glass ring
+      // Primary glossy 3D solar-orange glass ring
       strokeArc(
         1.0,
         0,
         frontHalf ? 9.5 : 5.2,
         grad,
-        "rgba(5, 150, 105, 0.6)",
+        "rgba(240, 90, 18, 0.62)",
         frontHalf ? 10 : 4,
       );
       // Upper specular white crystal rim
@@ -188,12 +188,12 @@ export function StudentJourneyTrack({
         frontHalf ? 2.2 : 1.1,
         frontHalf ? "rgba(255, 255, 255, 0.9)" : "rgba(255, 255, 255, 0.32)",
       );
-      // Thin secondary outer mint thread
+      // Thin secondary outer warm-peach thread
       strokeArc(
         1.05,
         5,
         frontHalf ? 1.4 : 0.85,
-        frontHalf ? "rgba(167, 243, 208, 0.65)" : "rgba(167, 243, 208, 0.2)",
+        frontHalf ? "rgba(255, 212, 176, 0.68)" : "rgba(255, 212, 176, 0.22)",
       );
 
       // Orbiting bright golden-white light flares traveling along the 3D orbit
@@ -210,8 +210,8 @@ export function StudentJourneyTrack({
         const rg = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, r * 4.4);
         rg.addColorStop(0, "#ffffff");
         rg.addColorStop(0.28, "#fef08a");
-        rg.addColorStop(0.6, "rgba(52, 211, 153, 0.5)");
-        rg.addColorStop(1, "rgba(16, 185, 129, 0)");
+        rg.addColorStop(0.6, "rgba(255, 138, 61, 0.52)");
+        rg.addColorStop(1, "rgba(240, 90, 18, 0)");
         ctx.fillStyle = rg;
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, r * 4.4, 0, Math.PI * 2);

@@ -168,7 +168,7 @@ export function LoginForm({
             required
             value={twoFactorCode}
             onChange={(e) => setTwoFactorCode(e.target.value)}
-            className="h-12 w-full rounded-xl border border-[#e3e5e4] bg-[#efefef] px-4 text-center text-lg font-bold tracking-[0.35em] text-slate-900 outline-none transition-all focus:border-[#058b57] focus:bg-white focus:ring-2 focus:ring-emerald-500/20 lg:h-[54px] dark:border-emerald-200/25 dark:bg-white/[0.04] dark:text-white dark:focus:border-emerald-400 dark:focus:bg-white/[0.06]"
+            className="h-12 w-full rounded-xl border border-[#e3e5e4] bg-[#efefef] px-4 text-center text-lg font-bold tracking-[0.35em] text-slate-900 outline-none transition-all focus:border-[#e24e04] focus:bg-white focus:ring-2 focus:ring-emerald-500/20 lg:h-[54px] dark:border-emerald-200/25 dark:bg-white/[0.04] dark:text-white dark:focus:border-emerald-400 dark:focus:bg-white/[0.06]"
           />
           {fields.code ? (
             <p className="text-danger text-xs font-medium">
@@ -179,7 +179,7 @@ export function LoginForm({
         <button
           type="submit"
           disabled={pending}
-          className="flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#068955] px-6 text-base font-bold text-white shadow-[0_12px_26px_-10px_rgba(6,137,85,0.62)] transition-all hover:bg-[#057448] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 lg:h-[58px] lg:text-[18px] dark:bg-gradient-to-r dark:from-[#0aa66c] dark:to-[#058755] dark:hover:brightness-105"
+          className="flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#e04f05] px-6 text-base font-bold text-white shadow-[0_12px_26px_-10px_rgba(224, 79, 5, 0.62)] transition-all hover:bg-[#e04d05] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 lg:h-[58px] lg:text-[18px] dark:bg-gradient-to-r dark:from-[#dd5309] dark:to-[#e24e04] dark:hover:brightness-105"
         >
           <span>{t("twoFactorVerify")}</span>
         </button>
@@ -228,7 +228,7 @@ export function LoginForm({
           autoComplete="email"
           required
           defaultValue={initialEmail}
-          className="h-12 w-full rounded-xl border border-[#e3e5e4] bg-[#efefef] px-4 text-[15px] text-slate-900 outline-none transition-all focus:border-[#058b57] focus:bg-white focus:ring-2 focus:ring-emerald-500/20 lg:h-[54px] dark:border-emerald-200/25 dark:bg-white/[0.04] dark:text-white dark:focus:border-emerald-400 dark:focus:bg-white/[0.06]"
+          className="h-12 w-full rounded-xl border border-[#e3e5e4] bg-[#efefef] px-4 text-[15px] text-slate-900 outline-none transition-all focus:border-[#e24e04] focus:bg-white focus:ring-2 focus:ring-emerald-500/20 lg:h-[54px] dark:border-emerald-200/25 dark:bg-white/[0.04] dark:text-white dark:focus:border-emerald-400 dark:focus:bg-white/[0.06]"
         />
         {fields.email ? (
           <p className="text-danger text-xs font-medium">
@@ -250,7 +250,7 @@ export function LoginForm({
             type={showPassword ? "text" : "password"}
             autoComplete="current-password"
             required
-            className="h-12 w-full rounded-xl border border-[#e3e5e4] bg-[#efefef] pr-12 pl-4 text-[15px] text-slate-900 outline-none transition-all focus:border-[#058b57] focus:bg-white focus:ring-2 focus:ring-emerald-500/20 lg:h-[54px] dark:border-emerald-200/25 dark:bg-white/[0.04] dark:text-white dark:focus:border-emerald-400 dark:focus:bg-white/[0.06]"
+            className="h-12 w-full rounded-xl border border-[#e3e5e4] bg-[#efefef] pr-12 pl-4 text-[15px] text-slate-900 outline-none transition-all focus:border-[#e24e04] focus:bg-white focus:ring-2 focus:ring-emerald-500/20 lg:h-[54px] dark:border-emerald-200/25 dark:bg-white/[0.04] dark:text-white dark:focus:border-emerald-400 dark:focus:bg-white/[0.06]"
           />
           <button
             type="button"
@@ -299,7 +299,7 @@ export function LoginForm({
       <div className="!mt-3 text-right text-sm lg:text-[15px]">
         <Link
           href="/forgot"
-          className="font-semibold text-[#058b57] hover:underline dark:text-emerald-300"
+          className="font-semibold text-[#e24e04] hover:underline dark:text-emerald-300"
         >
           {t("forgot")}
         </Link>
@@ -307,7 +307,7 @@ export function LoginForm({
       <button
         type="submit"
         disabled={pending}
-        className="flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#068955] px-6 text-base font-bold text-white shadow-[0_12px_26px_-10px_rgba(6,137,85,0.62)] transition-all hover:bg-[#057448] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 lg:h-[58px] lg:text-[18px] dark:bg-gradient-to-r dark:from-[#0aa66c] dark:to-[#058755] dark:hover:brightness-105"
+        className="flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#e04f05] px-6 text-base font-bold text-white shadow-[0_12px_26px_-10px_rgba(224, 79, 5, 0.62)] transition-all hover:bg-[#e04d05] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 lg:h-[58px] lg:text-[18px] dark:bg-gradient-to-r dark:from-[#dd5309] dark:to-[#e24e04] dark:hover:brightness-105"
       >
         {pending ? (
           <span
@@ -321,7 +321,7 @@ export function LoginForm({
         {t("noAccount")}{" "}
         <Link
           href="/register"
-          className="font-semibold text-[#058b57] underline dark:text-emerald-300"
+          className="font-semibold text-[#e24e04] underline dark:text-emerald-300"
         >
           {t("registerLink")}
         </Link>

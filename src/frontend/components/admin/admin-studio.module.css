@@ -5,16 +5,16 @@
   background:
     radial-gradient(
       55% 45% at 96% 8%,
-      rgba(110, 231, 183, 0.28) 0%,
-      rgba(110, 231, 183, 0) 70%
+      rgba(255, 168, 107, 0.28) 0%,
+      rgba(255, 168, 107, 0) 70%
     ),
     radial-gradient(
       45% 55% at 4% 92%,
-      rgba(110, 231, 183, 0.24) 0%,
-      rgba(110, 231, 183, 0) 70%
+      rgba(255, 168, 107, 0.24) 0%,
+      rgba(255, 168, 107, 0) 70%
     ),
-    linear-gradient(180deg, #f5fcf8 0%, #eff8f4 52%, #f4faf7 100%);
-  color: #0c2119;
+    linear-gradient(180deg, #faf8f6 0%, #f6f1ec 52%, #faf6f2 100%);
+  color: #141313;
   isolation: isolate;
 }
 
@@ -22,24 +22,24 @@
   background:
     radial-gradient(
       55% 45% at 94% 10%,
-      rgba(16, 185, 129, 0.16) 0%,
-      rgba(16, 185, 129, 0) 70%
+      rgba(255, 107, 26, 0.18) 0%,
+      rgba(255, 107, 26, 0) 70%
     ),
     radial-gradient(
       45% 55% at 6% 90%,
-      rgba(16, 185, 129, 0.14) 0%,
-      rgba(16, 185, 129, 0) 72%
+      rgba(240, 90, 18, 0.14) 0%,
+      rgba(240, 90, 18, 0) 72%
     ),
-    linear-gradient(180deg, #020c08 0%, #04150e 48%, #020e09 100%);
-  color: #effaf4;
+    linear-gradient(180deg, #0b0a0a 0%, #120d0b 48%, #0d0a09 100%);
+  color: #faf8f6;
 }
 
 /* ================= SIDEBAR ================= */
 .sidebar {
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(13, 120, 82, 0.1);
-  box-shadow: 0 12px 30px -16px rgba(8, 56, 38, 0.09);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(240, 90, 18, 0.11);
+  box-shadow: 0 12px 30px -16px rgba(20, 14, 10, 0.09);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
@@ -47,11 +47,11 @@
 :global([data-theme="dark"]) .sidebar {
   background: linear-gradient(
     180deg,
-    rgba(6, 26, 19, 0.94) 0%,
-    rgba(3, 16, 11, 0.96) 100%
+    rgba(22, 17, 14, 0.94) 0%,
+    rgba(13, 10, 9, 0.96) 100%
   );
-  border: 1px solid rgba(45, 212, 150, 0.2);
-  box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.78);
+  border: 1px solid rgba(255, 122, 41, 0.22);
+  box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.82);
 }
 
 .navItem {
@@ -62,7 +62,7 @@
   padding: 10px 13px;
   font-size: 13px;
   font-weight: 600;
-  color: #365649;
+  color: #57504a;
   transition:
     background-color 160ms ease,
     color 160ms ease,
@@ -70,46 +70,46 @@
 }
 
 .navItem:hover {
-  background: #ecf8f2;
-  color: #0b241a;
+  background: #fff2e8;
+  color: #141313;
 }
 
 :global([data-theme="dark"]) .navItem {
-  color: #a6cfc0;
+  color: #c2b5ab;
 }
 
 :global([data-theme="dark"]) .navItem:hover {
-  background: rgba(14, 56, 39, 0.65);
-  color: #f0fbf6;
+  background: rgba(54, 26, 14, 0.65);
+  color: #faf8f6;
 }
 
 .navItemActive {
-  background: linear-gradient(90deg, #daf5e7 0%, #e7f9ef 100%) !important;
-  color: #086e46 !important;
+  background: linear-gradient(90deg, #ffe8d6 0%, #fff3ea 100%) !important;
+  color: #c2410c !important;
   font-weight: 800;
-  border: 1px solid rgba(14, 147, 95, 0.18);
-  box-shadow: 0 4px 12px -6px rgba(8, 118, 76, 0.22);
+  border: 1px solid rgba(240, 90, 18, 0.22);
+  box-shadow: 0 4px 12px -6px rgba(240, 90, 18, 0.26);
 }
 
 :global([data-theme="dark"]) .navItemActive {
   background: linear-gradient(
     90deg,
-    rgba(16, 76, 52, 0.85) 0%,
-    rgba(11, 52, 36, 0.92) 100%
+    rgba(72, 30, 14, 0.88) 0%,
+    rgba(42, 20, 11, 0.94) 100%
   ) !important;
-  color: #3be7a3 !important;
-  border: 1px solid rgba(52, 234, 176, 0.35);
-  box-shadow: 0 6px 18px -8px rgba(16, 185, 129, 0.35);
+  color: #ff944d !important;
+  border: 1px solid rgba(255, 138, 61, 0.38);
+  box-shadow: 0 6px 18px -8px rgba(255, 107, 26, 0.38);
 }
 
 /* ================= KPI CARDS & PANELS ================= */
 .kpiCard {
   position: relative;
   border-radius: 18px;
-  background: linear-gradient(150deg, #effaf4 0%, #e4f6ed 100%);
-  border: 1px solid rgba(14, 147, 95, 0.16);
+  background: linear-gradient(150deg, #fff8f3 0%, #ffefe2 100%);
+  border: 1px solid rgba(240, 90, 18, 0.18);
   padding: 18px 20px;
-  box-shadow: 0 10px 24px -16px rgba(8, 56, 38, 0.1);
+  box-shadow: 0 10px 24px -16px rgba(124, 45, 18, 0.1);
   transition:
     transform 170ms ease,
     border-color 170ms ease,
@@ -118,67 +118,67 @@
 
 .kpiCard:hover {
   transform: translateY(-2px);
-  border-color: rgba(14, 147, 95, 0.38);
-  box-shadow: 0 16px 32px -14px rgba(8, 86, 56, 0.16);
+  border-color: rgba(240, 90, 18, 0.42);
+  box-shadow: 0 16px 32px -14px rgba(194, 65, 12, 0.18);
 }
 
 :global([data-theme="dark"]) .kpiCard {
   background: linear-gradient(
     150deg,
-    rgba(11, 47, 33, 0.86) 0%,
-    rgba(6, 26, 18, 0.95) 100%
+    rgba(32, 22, 17, 0.88) 0%,
+    rgba(18, 13, 11, 0.96) 100%
   );
-  border: 1px solid rgba(52, 234, 176, 0.24);
+  border: 1px solid rgba(255, 122, 41, 0.26);
   box-shadow:
-    0 16px 34px -16px rgba(0, 0, 0, 0.78),
-    inset 0 1px 0 rgba(110, 231, 183, 0.1);
+    0 16px 34px -16px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(255, 198, 150, 0.1);
 }
 
 :global([data-theme="dark"]) .kpiCard:hover {
-  border-color: rgba(52, 234, 176, 0.5);
+  border-color: rgba(255, 138, 61, 0.52);
 }
 
-/* Amber Pending Card (matches mockup center card) */
+/* Gold Pending Card (matches mockup center card) */
 .kpiCardAmber {
   composes: kpiCard;
-  background: linear-gradient(150deg, #fff8eb 0%, #feefd4 100%);
-  border-color: rgba(217, 119, 6, 0.28);
+  background: linear-gradient(150deg, #fff9eb 0%, #fef0cc 100%);
+  border-color: rgba(217, 119, 6, 0.32);
 }
 
 .kpiCardAmber:hover {
-  border-color: rgba(217, 119, 6, 0.5);
+  border-color: rgba(217, 119, 6, 0.54);
 }
 
 :global([data-theme="dark"]) .kpiCardAmber {
   background: linear-gradient(
     150deg,
-    rgba(66, 46, 10, 0.76) 0%,
-    rgba(36, 25, 6, 0.92) 100%
+    rgba(66, 42, 10, 0.78) 0%,
+    rgba(36, 23, 6, 0.94) 100%
   );
-  border-color: rgba(245, 158, 11, 0.42);
+  border-color: rgba(245, 158, 11, 0.46);
 }
 
 :global([data-theme="dark"]) .kpiCardAmber:hover {
-  border-color: rgba(251, 191, 36, 0.65);
+  border-color: rgba(251, 191, 36, 0.68);
 }
 
 .panel {
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(13, 120, 82, 0.11);
-  box-shadow: 0 12px 28px -16px rgba(8, 56, 38, 0.08);
+  border: 1px solid rgba(240, 90, 18, 0.12);
+  box-shadow: 0 12px 28px -16px rgba(20, 14, 10, 0.08);
 }
 
 :global([data-theme="dark"]) .panel {
   background: linear-gradient(
     165deg,
-    rgba(7, 29, 20, 0.92) 0%,
-    rgba(4, 18, 12, 0.96) 100%
+    rgba(24, 19, 16, 0.94) 0%,
+    rgba(14, 11, 10, 0.97) 100%
   );
-  border: 1px solid rgba(45, 212, 150, 0.22);
+  border: 1px solid rgba(255, 122, 41, 0.22);
   box-shadow:
-    0 18px 42px -16px rgba(0, 0, 0, 0.78),
-    inset 0 1px 0 rgba(110, 231, 183, 0.09);
+    0 18px 42px -16px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(255, 198, 150, 0.09);
 }
 
 /* Animated Progress Bar Fill */
@@ -187,23 +187,23 @@
   width: 100%;
   border-radius: 999px;
   overflow: hidden;
-  background: #dcf2e7;
+  background: #fde6d4;
 }
 
 :global([data-theme="dark"]) .progressTrack {
-  background: rgba(16, 62, 44, 0.75);
+  background: rgba(58, 28, 14, 0.75);
 }
 
 .progressFill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #0b8a58 0%, #10b981 60%, #34eab0 100%);
+  background: linear-gradient(90deg, #d94808 0%, #f05a12 60%, #ff944d 100%);
   transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :global([data-theme="dark"]) .progressFill {
-  background: linear-gradient(90deg, #10b981 0%, #27eba0 65%, #6ee7b7 100%);
-  box-shadow: 0 0 14px rgba(52, 234, 176, 0.45);
+  background: linear-gradient(90deg, #f05a12 0%, #ff7a29 65%, #ffb07a 100%);
+  box-shadow: 0 0 14px rgba(255, 122, 41, 0.5);
 }
 
 .quickActionCard {
@@ -213,8 +213,8 @@
   gap: 12px;
   border-radius: 16px;
   padding: 14px 18px;
-  background: linear-gradient(150deg, #f2fbf6 0%, #e7f7ef 100%);
-  border: 1px solid rgba(14, 147, 95, 0.18);
+  background: linear-gradient(150deg, #fff8f3 0%, #ffefe2 100%);
+  border: 1px solid rgba(240, 90, 18, 0.2);
   transition:
     transform 160ms ease,
     border-color 160ms ease,
@@ -223,21 +223,21 @@
 
 .quickActionCard:hover {
   transform: translateY(-2px);
-  border-color: #0e935f;
-  box-shadow: 0 12px 24px -14px rgba(8, 86, 56, 0.16);
+  border-color: #f05a12;
+  box-shadow: 0 12px 24px -14px rgba(194, 65, 12, 0.18);
 }
 
 :global([data-theme="dark"]) .quickActionCard {
   background: linear-gradient(
     150deg,
-    rgba(10, 42, 30, 0.88) 0%,
-    rgba(6, 25, 18, 0.94) 100%
+    rgba(36, 23, 16, 0.9) 0%,
+    rgba(20, 14, 11, 0.95) 100%
   );
-  border: 1px solid rgba(52, 234, 176, 0.24);
+  border: 1px solid rgba(255, 122, 41, 0.26);
 }
 
 :global([data-theme="dark"]) .quickActionCard:hover {
-  border-color: rgba(52, 234, 176, 0.55);
+  border-color: rgba(255, 158, 92, 0.58);
 }
 
 @media (prefers-reduced-motion: reduce) {

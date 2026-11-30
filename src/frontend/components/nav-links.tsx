@@ -33,7 +33,7 @@ export function NavLinks({
             className={cn(
               "font-ui relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] whitespace-nowrap transition-all duration-200",
               active
-                ? "border border-[#0e935f]/22 bg-[#e4f7ee] font-extrabold text-[#0a7c50] shadow-[0_2px_8px_rgba(14,147,95,0.08)] dark:border-[#34eab0]/38 dark:bg-[#0b3323] dark:text-[#34eab0]"
+                ? "border border-[#f05a12]/28 bg-gradient-to-r from-[#ff6b1a] to-[#e04b08] font-extrabold text-white shadow-[0_6px_16px_-4px_rgba(240,90,18,0.5)] dark:border-[#ff8c42]/45 dark:from-[#ff6b1a] dark:to-[#d94608] dark:text-white"
                 : "text-text/80 hover:text-primary-text font-semibold",
               FOCUS_RING,
             )}

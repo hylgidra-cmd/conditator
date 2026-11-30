@@ -12,19 +12,19 @@ export function HeroUzbMap({ className = "" }: { className?: string }) {
     >
       <defs>
         <linearGradient id="uzbFillRich" x1="15%" y1="10%" x2="85%" y2="90%">
-          <stop offset="0%" stopColor="#34d399" stopOpacity="0.92" />
-          <stop offset="48%" stopColor="#10b981" stopOpacity="0.88" />
-          <stop offset="100%" stopColor="#059669" stopOpacity="0.82" />
+          <stop offset="0%" stopColor="#f17221" stopOpacity="0.92" />
+          <stop offset="48%" stopColor="#d8570e" stopOpacity="0.88" />
+          <stop offset="100%" stopColor="#e24f03" stopOpacity="0.82" />
         </linearGradient>
         <radialGradient id="uzbOuterAura" cx="52%" cy="48%" r="52%">
-          <stop offset="0%" stopColor="#34d399" stopOpacity="0.45" />
-          <stop offset="60%" stopColor="#10b981" stopOpacity="0.16" />
-          <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
+          <stop offset="0%" stopColor="#f17221" stopOpacity="0.45" />
+          <stop offset="60%" stopColor="#d8570e" stopOpacity="0.16" />
+          <stop offset="100%" stopColor="#d8570e" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="uzbBorderNeon" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#fef9c3" stopOpacity="0.95" />
-          <stop offset="50%" stopColor="#a7f3d0" stopOpacity="0.95" />
-          <stop offset="100%" stopColor="#ecfdf5" stopOpacity="0.9" />
+          <stop offset="50%" stopColor="#eec7ac" stopOpacity="0.95" />
+          <stop offset="100%" stopColor="#fcf3ed" stopOpacity="0.9" />
         </linearGradient>
         <filter id="uzbBloom" x="-25%" y="-25%" width="150%" height="150%">
           <feGaussianBlur stdDeviation="5" result="blur" />
@@ -56,7 +56,7 @@ export function HeroUzbMap({ className = "" }: { className?: string }) {
       />
 
       {/* Crisp interior constellation network */}
-      <g stroke="#d1fae5" strokeOpacity="0.62" strokeWidth="1.25">
+      <g stroke="#f8e2d3" strokeOpacity="0.62" strokeWidth="1.25">
         <line x1="112" y1="118" x2="178" y2="86" />
         <line x1="178" y1="86" x2="218" y2="152" />
         <line x1="112" y1="118" x2="218" y2="152" />

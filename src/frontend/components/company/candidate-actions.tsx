@@ -98,7 +98,7 @@ export function CandidateActions({
       ) : null}
       {/* Subscription Locked Banner (Variant 1) */}
       {isLocked && (
-        <div className="rounded-3xl border border-emerald-500/35 bg-gradient-to-br from-[#051812] via-[#08261D] to-[#0D3D31] p-5 text-white shadow-lg">
+        <div className="rounded-3xl border border-emerald-500/35 bg-gradient-to-br from-[#100c0a] via-[#191310] to-[#2f1f17] p-5 text-white shadow-lg">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">

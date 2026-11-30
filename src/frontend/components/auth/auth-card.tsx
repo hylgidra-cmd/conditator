@@ -57,7 +57,7 @@ export async function AuthCard({
                     href="/register?role=STUDENT"
                     className="group flex items-center gap-3.5 rounded-xl py-1.5 pr-4 transition-opacity hover:opacity-90"
                   >
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#e6f6ef] text-[#058b57] dark:bg-emerald-400/15 dark:text-emerald-300">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#f5ede7] text-[#e24e04] dark:bg-emerald-400/15 dark:text-emerald-300">
                       <svg
                         width="21"
                         height="21"
@@ -104,7 +104,7 @@ export async function AuthCard({
                     href="/register?role=COMPANY"
                     className="group flex items-center gap-3.5 rounded-xl py-1.5 transition-opacity hover:opacity-90 sm:pl-6"
                   >
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#e6f6ef] text-[#058b57] dark:bg-emerald-400/15 dark:text-emerald-300">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#f5ede7] text-[#e24e04] dark:bg-emerald-400/15 dark:text-emerald-300">
                       <svg
                         width="20"
                         height="20"

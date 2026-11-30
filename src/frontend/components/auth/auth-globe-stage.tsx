@@ -394,7 +394,7 @@ export function AuthGlobeStage() {
     );
     domeGrad.addColorStop(0, "rgba(255, 255, 255, 0.12)");
     domeGrad.addColorStop(0.65, "rgba(255, 255, 255, 0)");
-    domeGrad.addColorStop(1, "rgba(209, 250, 229, 0.08)");
+    domeGrad.addColorStop(1, "rgba(248, 226, 211, 0.08)");
     ctx.fillStyle = domeGrad;
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -517,7 +517,7 @@ export function AuthGlobeStage() {
       <circle
         r="10.2"
         fill={`url(#beadBody-${layer}-${uid})`}
-        stroke="#a7f3d0"
+        stroke="#eec7ac"
         strokeWidth="1.05"
         strokeOpacity="0.88"
       />
@@ -547,7 +547,7 @@ export function AuthGlobeStage() {
             fill={`url(#sparkGlow-${layer}-${uid})`}
             opacity={s.opacity * 0.7}
           />
-          <circle r={s.radius} fill="#ecfdf5" opacity={s.opacity} />
+          <circle r={s.radius} fill="#fcf3ed" opacity={s.opacity} />
         </g>
       ));
   };
@@ -587,14 +587,14 @@ export function AuthGlobeStage() {
             x2="100%"
             y2="0%"
           >
-            <stop offset="0%" stopColor="#059669" stopOpacity="0.72" />
-            <stop offset="50%" stopColor="#34d399" stopOpacity="0.48" />
-            <stop offset="100%" stopColor="#10b981" stopOpacity="0.78" />
+            <stop offset="0%" stopColor="#e24f03" stopOpacity="0.72" />
+            <stop offset="50%" stopColor="#f17221" stopOpacity="0.48" />
+            <stop offset="100%" stopColor="#d8570e" stopOpacity="0.78" />
           </linearGradient>
           <radialGradient id={`beadGlow-rear-${uid}`}>
-            <stop offset="0%" stopColor="#34d399" stopOpacity="0.72" />
-            <stop offset="55%" stopColor="#10b981" stopOpacity="0.2" />
-            <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
+            <stop offset="0%" stopColor="#f17221" stopOpacity="0.72" />
+            <stop offset="55%" stopColor="#d8570e" stopOpacity="0.2" />
+            <stop offset="100%" stopColor="#d8570e" stopOpacity="0" />
           </radialGradient>
           <radialGradient
             id={`beadBody-rear-${uid}`}
@@ -602,15 +602,15 @@ export function AuthGlobeStage() {
             cy="32%"
             r="68%"
           >
-            <stop offset="0%" stopColor="#d1fae5" />
-            <stop offset="32%" stopColor="#34d399" />
-            <stop offset="75%" stopColor="#059669" />
-            <stop offset="100%" stopColor="#064e3b" />
+            <stop offset="0%" stopColor="#f8e2d3" />
+            <stop offset="32%" stopColor="#f17221" />
+            <stop offset="75%" stopColor="#e24f03" />
+            <stop offset="100%" stopColor="#392217" />
           </radialGradient>
           <radialGradient id={`sparkGlow-rear-${uid}`}>
-            <stop offset="0%" stopColor="#a7f3d0" stopOpacity="0.9" />
-            <stop offset="50%" stopColor="#34d399" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
+            <stop offset="0%" stopColor="#eec7ac" stopOpacity="0.9" />
+            <stop offset="50%" stopColor="#f17221" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#d8570e" stopOpacity="0" />
           </radialGradient>
           <filter
             id={`orbitGlowRear-${uid}`}
@@ -629,7 +629,7 @@ export function AuthGlobeStage() {
 
         <path
           d={REAR_ARC_PATH}
-          stroke="#10b981"
+          stroke="#d8570e"
           strokeWidth="4.8"
           strokeOpacity="0.15"
           strokeLinecap="round"
@@ -644,7 +644,7 @@ export function AuthGlobeStage() {
         {rearTrailPath ? (
           <path
             d={rearTrailPath}
-            stroke="#a7f3d0"
+            stroke="#eec7ac"
             strokeWidth="3.2"
             strokeOpacity="0.65"
             strokeLinecap="round"
@@ -692,15 +692,15 @@ export function AuthGlobeStage() {
             x2="100%"
             y2="0%"
           >
-            <stop offset="0%" stopColor="#059669" stopOpacity="0.94" />
-            <stop offset="35%" stopColor="#10b981" stopOpacity="1" />
-            <stop offset="68%" stopColor="#6ee7b7" stopOpacity="1" />
-            <stop offset="100%" stopColor="#059669" stopOpacity="0.96" />
+            <stop offset="0%" stopColor="#e24f03" stopOpacity="0.94" />
+            <stop offset="35%" stopColor="#d8570e" stopOpacity="1" />
+            <stop offset="68%" stopColor="#f39149" stopOpacity="1" />
+            <stop offset="100%" stopColor="#e24f03" stopOpacity="0.96" />
           </linearGradient>
           <radialGradient id={`beadGlow-front-${uid}`}>
-            <stop offset="0%" stopColor="#34d399" stopOpacity="0.82" />
-            <stop offset="55%" stopColor="#10b981" stopOpacity="0.24" />
-            <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
+            <stop offset="0%" stopColor="#f17221" stopOpacity="0.82" />
+            <stop offset="55%" stopColor="#d8570e" stopOpacity="0.24" />
+            <stop offset="100%" stopColor="#d8570e" stopOpacity="0" />
           </radialGradient>
           <radialGradient
             id={`beadBody-front-${uid}`}
@@ -708,15 +708,15 @@ export function AuthGlobeStage() {
             cy="32%"
             r="68%"
           >
-            <stop offset="0%" stopColor="#d1fae5" />
-            <stop offset="32%" stopColor="#34d399" />
-            <stop offset="75%" stopColor="#059669" />
-            <stop offset="100%" stopColor="#064e3b" />
+            <stop offset="0%" stopColor="#f8e2d3" />
+            <stop offset="32%" stopColor="#f17221" />
+            <stop offset="75%" stopColor="#e24f03" />
+            <stop offset="100%" stopColor="#392217" />
           </radialGradient>
           <radialGradient id={`sparkGlow-front-${uid}`}>
-            <stop offset="0%" stopColor="#a7f3d0" stopOpacity="0.95" />
-            <stop offset="50%" stopColor="#34d399" stopOpacity="0.32" />
-            <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
+            <stop offset="0%" stopColor="#eec7ac" stopOpacity="0.95" />
+            <stop offset="50%" stopColor="#f17221" stopOpacity="0.32" />
+            <stop offset="100%" stopColor="#d8570e" stopOpacity="0" />
           </radialGradient>
           <filter
             id={`orbitGlowFront-${uid}`}
@@ -735,7 +735,7 @@ export function AuthGlobeStage() {
 
         <path
           d={FRONT_ARC_PATH}
-          stroke="#10b981"
+          stroke="#d8570e"
           strokeWidth="5.8"
           strokeOpacity="0.18"
           strokeLinecap="round"
@@ -749,7 +749,7 @@ export function AuthGlobeStage() {
         />
         <path
           d={FRONT_ARC_PATH}
-          stroke="#d1fae5"
+          stroke="#f8e2d3"
           strokeWidth="0.85"
           strokeOpacity="0.72"
           strokeLinecap="round"
@@ -757,7 +757,7 @@ export function AuthGlobeStage() {
         {frontTrailPath ? (
           <path
             d={frontTrailPath}
-            stroke="#ecfdf5"
+            stroke="#fcf3ed"
             strokeWidth="3.8"
             strokeOpacity="0.82"
             strokeLinecap="round"

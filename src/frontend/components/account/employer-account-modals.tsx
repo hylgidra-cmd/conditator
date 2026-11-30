@@ -106,7 +106,7 @@ function EmployerModalShell({
       }}
     >
       <div
-        className={`relative max-h-[90dvh] w-full ${maxWidth} overflow-y-auto rounded-3xl border border-[#cce7da] bg-white p-6 text-[#0d2119] shadow-[0_28px_70px_-16px_rgba(4,40,26,0.34)] sm:p-7 dark:border-[#227352]/60 dark:bg-[#061b13] dark:text-[#effaf4] dark:shadow-[0_30px_80px_-14px_rgba(0,0,0,0.85)]`}
+        className={`relative max-h-[90dvh] w-full ${maxWidth} overflow-y-auto rounded-3xl border border-[#e5d8ce] bg-white p-6 text-[#181412] shadow-[0_28px_70px_-16px_rgba(24, 18, 15, 0.34)] sm:p-7 dark:border-[#d8520e]/60 dark:bg-[#120e0c] dark:text-[#f9f4f0] dark:shadow-[0_30px_80px_-14px_rgba(0,0,0,0.85)]`}
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
@@ -114,7 +114,7 @@ function EmployerModalShell({
               {title}
             </h2>
             {subtitle ? (
-              <p className="mt-1 text-xs text-[#547064] sm:text-sm dark:text-[#8eb5a4]">
+              <p className="mt-1 text-xs text-[#66625e] sm:text-sm dark:text-[#a7a19c]">
                 {subtitle}
               </p>
             ) : null}
@@ -123,7 +123,7 @@ function EmployerModalShell({
             type="button"
             onClick={onClose}
             aria-label={t("close")}
-            className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#d6ebe0] bg-[#f4fbf7] text-[#355447] transition-colors hover:border-[#0e935f] hover:text-[#0b8455] dark:border-[#1e5e44] dark:bg-[#0b291d] dark:text-[#b4decb] dark:hover:border-[#34eab0] dark:hover:text-white"
+            className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#eadfd7] bg-[#fbf7f4] text-[#494440] transition-colors hover:border-[#d8530e] hover:text-[#d8520e] dark:border-[#d8500e] dark:bg-[#1c1613] dark:text-[#dbc6b7] dark:hover:border-[#f28237] dark:hover:text-white"
           >
             <svg
               width="16"
@@ -267,8 +267,8 @@ export function EditCompanyModal({
         {error ? <FormAlert>{error}</FormAlert> : null}
 
         {/* Logo Uploader */}
-        <div className="flex items-center gap-4 rounded-2xl border border-[#d9eee3] bg-[#f6fbf8] p-4 dark:border-[#1c5c42] dark:bg-[#0a261b]">
-          <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#12b374] to-[#077d4f] text-2xl font-extrabold text-white shadow-md">
+        <div className="flex items-center gap-4 rounded-2xl border border-[#ede2da] bg-[#f6fbf8] p-4 dark:border-[#d84f0e] dark:bg-[#1a1412]">
+          <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#d8570e] to-[#dd4f08] text-2xl font-extrabold text-white shadow-md">
             {logoPreview ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={logoPreview} alt="" className="size-full object-cover" />
@@ -284,7 +284,7 @@ export function EditCompanyModal({
             )}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#0d8a59] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:brightness-110">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#d8520e] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:brightness-110">
               <span>{t("uploadLogo")}</span>
               <input
                 type="file"
@@ -300,7 +300,7 @@ export function EditCompanyModal({
                   setLogoPreview(null);
                   setLogoRemoved(true);
                 }}
-                className="cursor-pointer rounded-xl border border-[#d6ebe0] bg-white px-3 py-2 text-xs font-semibold text-[#547064] transition hover:border-red-400 hover:text-red-600 dark:border-[#1e5e44] dark:bg-[#082017] dark:text-[#9ec5b4]"
+                className="cursor-pointer rounded-xl border border-[#eadfd7] bg-white px-3 py-2 text-xs font-semibold text-[#66625e] transition hover:border-red-400 hover:text-red-600 dark:border-[#d8500e] dark:bg-[#15110f] dark:text-[#c3afa0]"
               >
                 {t("removeLogo")}
               </button>
@@ -319,7 +319,7 @@ export function EditCompanyModal({
               maxLength={120}
               onChange={(e) => setName(e.target.value)}
               placeholder={t("placeholderCompanyName")}
-              className="h-11 w-full rounded-xl border border-[#cde6d9] bg-[#f7fcfa] px-3.5 text-sm font-medium outline-none focus:border-[#0e935f] focus:bg-white dark:border-[#1e5e44] dark:bg-[#092319] dark:text-white dark:focus:border-[#34eab0]"
+              className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f7fcfa] px-3.5 text-sm font-medium outline-none focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#181310] dark:text-white dark:focus:border-[#f28237]"
             />
           </div>
 
@@ -333,7 +333,7 @@ export function EditCompanyModal({
               maxLength={100}
               onChange={(e) => setIndustry(e.target.value)}
               placeholder={t("placeholderIndustry")}
-              className="h-11 w-full rounded-xl border border-[#cde6d9] bg-[#f7fcfa] px-3.5 text-sm font-medium outline-none focus:border-[#0e935f] focus:bg-white dark:border-[#1e5e44] dark:bg-[#092319] dark:text-white dark:focus:border-[#34eab0]"
+              className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f7fcfa] px-3.5 text-sm font-medium outline-none focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#181310] dark:text-white dark:focus:border-[#f28237]"
             />
           </div>
 
@@ -347,7 +347,7 @@ export function EditCompanyModal({
               maxLength={100}
               onChange={(e) => setCity(e.target.value)}
               placeholder={t("placeholderCity")}
-              className="h-11 w-full rounded-xl border border-[#cde6d9] bg-[#f7fcfa] px-3.5 text-sm font-medium outline-none focus:border-[#0e935f] focus:bg-white dark:border-[#1e5e44] dark:bg-[#092319] dark:text-white dark:focus:border-[#34eab0]"
+              className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f7fcfa] px-3.5 text-sm font-medium outline-none focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#181310] dark:text-white dark:focus:border-[#f28237]"
             />
           </div>
 
@@ -358,7 +358,7 @@ export function EditCompanyModal({
             <select
               value={size}
               onChange={(e) => setSize(e.target.value)}
-              className="h-11 w-full rounded-xl border border-[#cde6d9] bg-[#f7fcfa] px-3 text-sm font-medium outline-none focus:border-[#0e935f] dark:border-[#1e5e44] dark:bg-[#092319] dark:text-white dark:focus:border-[#34eab0]"
+              className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f7fcfa] px-3 text-sm font-medium outline-none focus:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#181310] dark:text-white dark:focus:border-[#f28237]"
             >
               <option value="">{t("selectTeamSize")}</option>
               {COMPANY_SIZES.map((sz) => (
@@ -379,7 +379,7 @@ export function EditCompanyModal({
               maxLength={180}
               onChange={(e) => setWebsite(e.target.value)}
               placeholder="www.technova.uz"
-              className="h-11 w-full rounded-xl border border-[#cde6d9] bg-[#f7fcfa] px-3.5 text-sm font-medium outline-none focus:border-[#0e935f] focus:bg-white dark:border-[#1e5e44] dark:bg-[#092319] dark:text-white dark:focus:border-[#34eab0]"
+              className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f7fcfa] px-3.5 text-sm font-medium outline-none focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#181310] dark:text-white dark:focus:border-[#f28237]"
             />
           </div>
 
@@ -393,7 +393,7 @@ export function EditCompanyModal({
               maxLength={254}
               onChange={(e) => setContactEmail(e.target.value)}
               placeholder="hr@technova.uz"
-              className="h-11 w-full rounded-xl border border-[#cde6d9] bg-[#f7fcfa] px-3.5 text-sm font-medium outline-none focus:border-[#0e935f] focus:bg-white dark:border-[#1e5e44] dark:bg-[#092319] dark:text-white dark:focus:border-[#34eab0]"
+              className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f7fcfa] px-3.5 text-sm font-medium outline-none focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#181310] dark:text-white dark:focus:border-[#f28237]"
             />
           </div>
         </div>
@@ -408,7 +408,7 @@ export function EditCompanyModal({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder={t("placeholderDescription")}
-            className="w-full rounded-xl border border-[#cde6d9] bg-[#f7fcfa] p-3.5 text-sm font-medium outline-none focus:border-[#0e935f] focus:bg-white dark:border-[#1e5e44] dark:bg-[#092319] dark:text-white dark:focus:border-[#34eab0]"
+            className="w-full rounded-xl border border-[#e4d8cf] bg-[#f7fcfa] p-3.5 text-sm font-medium outline-none focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#181310] dark:text-white dark:focus:border-[#f28237]"
           />
         </div>
 
@@ -416,14 +416,14 @@ export function EditCompanyModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-10 cursor-pointer rounded-xl border border-[#d6ebe0] bg-[#f7fcfa] px-4 text-xs font-bold text-[#355447] dark:border-[#1e5e44] dark:bg-[#0a261b] dark:text-[#bce2d0]"
+            className="h-10 cursor-pointer rounded-xl border border-[#eadfd7] bg-[#f7fcfa] px-4 text-xs font-bold text-[#494440] dark:border-[#d8500e] dark:bg-[#1a1412] dark:text-[#e0ccbe]"
           >
             {t("cancel")}
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="h-10 cursor-pointer rounded-xl bg-gradient-to-b from-[#0e935f] to-[#076e46] px-5 text-xs font-bold text-white shadow-sm disabled:opacity-60"
+            className="h-10 cursor-pointer rounded-xl bg-gradient-to-b from-[#d8530e] to-[#dc4e0a] px-5 text-xs font-bold text-white shadow-sm disabled:opacity-60"
           >
             {saving ? t("saving") : t("save")}
           </button>
@@ -451,10 +451,10 @@ export function CompanySubscriptionModal({
     >
       <div className="space-y-4">
         <CompanySubscriptionPlans onSubmitted={onSubmitted} />
-        <div className="flex justify-end border-t border-[#e1efe8] pt-3 dark:border-[#164733]">
+        <div className="flex justify-end border-t border-[#eee7e2] pt-3 dark:border-[#382820]">
           <Link
             href="/company/billing"
-            className="text-xs font-bold text-[#0c8454] hover:underline dark:text-[#34eab0]"
+            className="text-xs font-bold text-[#d8520e] hover:underline dark:text-[#f28237]"
           >
             {t("viewPaymentHistory")} →
           </Link>
@@ -487,7 +487,7 @@ export function VerificationDetailsModal({
         <div
           className={`rounded-2xl border p-4 ${
             approval === "APPROVED"
-              ? "border-[#bfe8d4] bg-[#e6f7ef] text-[#0a6e45] dark:border-[#1f6a4b] dark:bg-[#0d3525] dark:text-[#4ade9b]"
+              ? "border-[#e6d0c1] bg-[#f6ede7] text-[#d84f0e] dark:border-[#d8510e] dark:bg-[#231c18] dark:text-[#f38941]"
               : approval === "PENDING"
                 ? "border-amber-400/40 bg-amber-500/12 text-amber-800 dark:text-amber-300"
                 : "border-red-400/40 bg-red-500/12 text-red-700 dark:text-red-300"
@@ -507,17 +507,17 @@ export function VerificationDetailsModal({
           ) : null}
         </div>
 
-        <ul className="space-y-2 rounded-2xl border border-[#d9eee3] bg-[#f7fcfa] p-4 text-xs font-semibold dark:border-[#1c5c42] dark:bg-[#092319]">
+        <ul className="space-y-2 rounded-2xl border border-[#ede2da] bg-[#f7fcfa] p-4 text-xs font-semibold dark:border-[#d84f0e] dark:bg-[#181310]">
           <li className="flex items-center gap-2">
-            <span className="text-[#0c8a58] dark:text-[#34eab0]">✓</span>
+            <span className="text-[#d8520e] dark:text-[#f28237]">✓</span>
             <span>{t("verifyBenefit1")}</span>
           </li>
           <li className="flex items-center gap-2">
-            <span className="text-[#0c8a58] dark:text-[#34eab0]">✓</span>
+            <span className="text-[#d8520e] dark:text-[#f28237]">✓</span>
             <span>{t("verifyBenefit2")}</span>
           </li>
           <li className="flex items-center gap-2">
-            <span className="text-[#0c8a58] dark:text-[#34eab0]">✓</span>
+            <span className="text-[#d8520e] dark:text-[#f28237]">✓</span>
             <span>{t("verifyBenefit3")}</span>
           </li>
         </ul>
@@ -525,14 +525,14 @@ export function VerificationDetailsModal({
         <div className="flex items-center justify-between gap-3 pt-1">
           <Link
             href="/support"
-            className="text-xs font-bold text-[#0c8454] hover:underline dark:text-[#34eab0]"
+            className="text-xs font-bold text-[#d8520e] hover:underline dark:text-[#f28237]"
           >
             {t("contactSupport")} →
           </Link>
           <button
             type="button"
             onClick={onClose}
-            className="h-10 cursor-pointer rounded-xl bg-[#0d8a59] px-5 text-xs font-bold text-white"
+            className="h-10 cursor-pointer rounded-xl bg-[#d8520e] px-5 text-xs font-bold text-white"
           >
             {t("close")}
           </button>
@@ -601,18 +601,18 @@ export function TwoStepSecurityModal({
       <form onSubmit={handleSubmit} className="space-y-4">
         {error ? <FormAlert>{error}</FormAlert> : null}
 
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#cce7da] bg-[#effaf4] p-4 dark:border-[#1f684a] dark:bg-[#0b2a1e]">
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#e5d8ce] bg-[#f9f4f0] p-4 dark:border-[#d8510e] dark:bg-[#1c1613]">
           <div>
             <p className="text-sm font-extrabold">{t("twoFactorStatusLabel")}</p>
-            <p className="mt-0.5 text-xs text-[#4f6d61] dark:text-[#93bba9]">
+            <p className="mt-0.5 text-xs text-[#625d5a] dark:text-[#aca6a2]">
               {email}
             </p>
           </div>
           <span
             className={`rounded-full px-3 py-1 text-xs font-bold ${
               enabled
-                ? "bg-[#0d8a59] text-white dark:bg-[#22c987] dark:text-[#042115]"
-                : "border border-[#c5dfd2] bg-white text-[#4f6d61] dark:border-[#215d44] dark:bg-[#081f16] dark:text-[#9dc4b2]"
+                ? "bg-[#d8520e] text-white dark:bg-[#e6600f] dark:text-[#140f0d]"
+                : "border border-[#ddd0c7] bg-white text-[#625d5a] dark:border-[#d8500e] dark:bg-[#15100e] dark:text-[#c2ae9f]"
             }`}
           >
             {enabled ? t("twoFactorOn") : t("twoFactorOff")}
@@ -628,12 +628,12 @@ export function TwoStepSecurityModal({
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
             autoComplete="current-password"
-            className="h-11 w-full rounded-xl border border-[#cde6d9] bg-[#f7fcfa] px-3.5 text-sm outline-none focus:border-[#0e935f] dark:border-[#1e5e44] dark:bg-[#092319] dark:text-white dark:focus:border-[#34eab0]"
+            className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f7fcfa] px-3.5 text-sm outline-none focus:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#181310] dark:text-white dark:focus:border-[#f28237]"
           />
         </div>
 
         {savedNotice ? (
-          <p className="text-xs font-bold text-[#0c8555] dark:text-[#4ade9b]">
+          <p className="text-xs font-bold text-[#d8520e] dark:text-[#f38941]">
             ✓ {t("twoFactorUpdated")}
           </p>
         ) : null}
@@ -642,14 +642,14 @@ export function TwoStepSecurityModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-10 cursor-pointer rounded-xl border border-[#d6ebe0] bg-[#f7fcfa] px-4 text-xs font-bold text-[#355447] dark:border-[#1e5e44] dark:bg-[#0a261b] dark:text-[#bce2d0]"
+            className="h-10 cursor-pointer rounded-xl border border-[#eadfd7] bg-[#f7fcfa] px-4 text-xs font-bold text-[#494440] dark:border-[#d8500e] dark:bg-[#1a1412] dark:text-[#e0ccbe]"
           >
             {t("close")}
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="h-10 cursor-pointer rounded-xl bg-gradient-to-b from-[#0e935f] to-[#076e46] px-5 text-xs font-bold text-white shadow-sm disabled:opacity-60"
+            className="h-10 cursor-pointer rounded-xl bg-gradient-to-b from-[#d8530e] to-[#dc4e0a] px-5 text-xs font-bold text-white shadow-sm disabled:opacity-60"
           >
             {saving
               ? t("saving")

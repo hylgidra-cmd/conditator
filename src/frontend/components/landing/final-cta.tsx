@@ -8,7 +8,7 @@ import styles from "./sections.module.css";
 
 /**
  * Section 6 — Final Call To Action.
- * Rich jade-emerald architectural banner with diagonal studio light shafts,
+ * Rich obsidian & solar-orange architectural banner with diagonal studio light shafts,
  * bold balanced typography, role-aware CTAs, and the 3D crystal 'C' orbital sculpture.
  */
 export async function FinalCta({ userRole }: { userRole?: Role }) {
@@ -35,7 +35,7 @@ export async function FinalCta({ userRole }: { userRole?: Role }) {
     >
       <div className={styles.sectionWrap}>
         <div className={`${styles.finalCtaCard} px-7 py-8 sm:px-14 sm:py-9 lg:px-16 lg:py-6`}>
-          {/* Diagonal Studio Glass Light Planes & Emerald Caustic Blooms (matching template) */}
+          {/* Diagonal Studio Glass Light Planes & Solar Orange Caustic Blooms */}
           <svg
             viewBox="0 0 1440 360"
             preserveAspectRatio="none"
@@ -44,24 +44,24 @@ export async function FinalCta({ userRole }: { userRole?: Role }) {
           >
             <defs>
               <linearGradient id="ctaShaftCenter" x1="20%" y1="0%" x2="80%" y2="100%">
-                <stop offset="0%" stopColor="#34d399" stopOpacity="0.04" />
-                <stop offset="50%" stopColor="#6ee7b7" stopOpacity="0.22" />
-                <stop offset="100%" stopColor="#10b981" stopOpacity="0.06" />
+                <stop offset="0%" stopColor="#ff7a29" stopOpacity="0.05" />
+                <stop offset="50%" stopColor="#ffb07a" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#f05a12" stopOpacity="0.06" />
               </linearGradient>
               <linearGradient id="ctaShaftRight" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#a7f3d0" stopOpacity="0.28" />
-                <stop offset="65%" stopColor="#10b981" stopOpacity="0.12" />
-                <stop offset="100%" stopColor="#022c1e" stopOpacity="0" />
+                <stop offset="0%" stopColor="#ffd4b0" stopOpacity="0.26" />
+                <stop offset="65%" stopColor="#f05a12" stopOpacity="0.14" />
+                <stop offset="100%" stopColor="#140c08" stopOpacity="0" />
               </linearGradient>
               <radialGradient id="ctaBottomGlow" cx="55%" cy="96%" r="36%">
-                <stop offset="0%" stopColor="#a7f3d0" stopOpacity="0.52" />
-                <stop offset="45%" stopColor="#10b981" stopOpacity="0.24" />
-                <stop offset="100%" stopColor="#043f2b" stopOpacity="0" />
+                <stop offset="0%" stopColor="#ff944d" stopOpacity="0.5" />
+                <stop offset="45%" stopColor="#f05a12" stopOpacity="0.24" />
+                <stop offset="100%" stopColor="#1a0e09" stopOpacity="0" />
               </radialGradient>
               <radialGradient id="ctaTopRightGlow" cx="92%" cy="8%" r="30%">
-                <stop offset="0%" stopColor="#6ee7b7" stopOpacity="0.48" />
-                <stop offset="55%" stopColor="#10b981" stopOpacity="0.16" />
-                <stop offset="100%" stopColor="#043f2b" stopOpacity="0" />
+                <stop offset="0%" stopColor="#ffb07a" stopOpacity="0.46" />
+                <stop offset="55%" stopColor="#f05a12" stopOpacity="0.16" />
+                <stop offset="100%" stopColor="#1a0e09" stopOpacity="0" />
               </radialGradient>
             </defs>
 
@@ -94,7 +94,7 @@ export async function FinalCta({ userRole }: { userRole?: Role }) {
                 <Link
                   href={studentHref}
                   className={cn(
-                    "inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-extrabold text-[#052e20] shadow-[0_14px_28px_-8px_rgba(0,0,0,0.38)] transition-all hover:-translate-y-0.5 hover:bg-[#ecfdf5] sm:px-8 sm:py-4 sm:text-base",
+                    "inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#ff7a29] via-[#f05a12] to-[#d94808] px-7 py-3.5 text-sm font-extrabold text-white shadow-[0_14px_30px_-8px_rgba(240,90,18,0.62)] transition-all hover:-translate-y-0.5 hover:brightness-110 sm:px-8 sm:py-4 sm:text-base",
                     FOCUS_RING,
                   )}
                 >
@@ -105,7 +105,7 @@ export async function FinalCta({ userRole }: { userRole?: Role }) {
                 <Link
                   href={employerHref}
                   className={cn(
-                    "inline-flex items-center gap-2.5 rounded-full border-[1.5px] border-white/55 bg-white/10 px-7 py-3.5 text-sm font-extrabold text-white shadow-[inset_0_1px_8px_rgba(255,255,255,0.18)] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-white hover:bg-white/18 sm:px-8 sm:py-4 sm:text-base",
+                    "inline-flex items-center gap-2.5 rounded-full border-[1.5px] border-white/50 bg-white/10 px-7 py-3.5 text-sm font-extrabold text-white shadow-[inset_0_1px_8px_rgba(255,255,255,0.18)] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-[#ffb07a] hover:bg-white/18 sm:px-8 sm:py-4 sm:text-base",
                     FOCUS_RING,
                   )}
                 >

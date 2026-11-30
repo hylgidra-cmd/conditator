@@ -159,7 +159,7 @@ export default async function CompanyStudentCvPage({
       </div>
 
       {isLocked ? (
-        <div className="rounded-3xl border border-emerald-500/35 bg-gradient-to-br from-[#051812] via-[#08261D] to-[#0D3D31] p-5 text-white shadow-lg">
+        <div className="rounded-3xl border border-emerald-500/35 bg-gradient-to-br from-[#100c0a] via-[#191310] to-[#2f1f17] p-5 text-white shadow-lg">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="max-w-xl space-y-1">
               <h2 className="text-sm font-black text-white sm:text-base">

@@ -100,7 +100,7 @@ export function RegisterForm({
           type="email"
           autoComplete="email"
           required
-          className="h-12 w-full rounded-xl border border-[#e3e5e4] bg-[#efefef] px-4 text-[15px] text-slate-900 outline-none transition-all focus:border-[#058b57] focus:bg-white focus:ring-2 focus:ring-emerald-500/20 lg:h-[52px] dark:border-emerald-200/25 dark:bg-white/[0.04] dark:text-white dark:focus:border-emerald-400 dark:focus:bg-white/[0.06]"
+          className="h-12 w-full rounded-xl border border-[#e3e5e4] bg-[#efefef] px-4 text-[15px] text-slate-900 outline-none transition-all focus:border-[#e24e04] focus:bg-white focus:ring-2 focus:ring-emerald-500/20 lg:h-[52px] dark:border-emerald-200/25 dark:bg-white/[0.04] dark:text-white dark:focus:border-emerald-400 dark:focus:bg-white/[0.06]"
         />
         {fields.email ? (
           <p className="text-danger text-xs font-medium">
@@ -124,7 +124,7 @@ export function RegisterForm({
             autoComplete="new-password"
             required
             minLength={8}
-            className="h-12 w-full rounded-xl border border-[#e3e5e4] bg-[#efefef] pr-12 pl-4 text-[15px] text-slate-900 outline-none transition-all focus:border-[#058b57] focus:bg-white focus:ring-2 focus:ring-emerald-500/20 lg:h-[52px] dark:border-emerald-200/25 dark:bg-white/[0.04] dark:text-white dark:focus:border-emerald-400 dark:focus:bg-white/[0.06]"
+            className="h-12 w-full rounded-xl border border-[#e3e5e4] bg-[#efefef] pr-12 pl-4 text-[15px] text-slate-900 outline-none transition-all focus:border-[#e24e04] focus:bg-white focus:ring-2 focus:ring-emerald-500/20 lg:h-[52px] dark:border-emerald-200/25 dark:bg-white/[0.04] dark:text-white dark:focus:border-emerald-400 dark:focus:bg-white/[0.06]"
           />
           <button
             type="button"
@@ -182,14 +182,14 @@ export function RegisterForm({
           {ROLES.map((role) => (
             <label
               key={role}
-              className="border-line bg-[#f4f6f5] text-text has-[:checked]:border-[#058b57] has-[:checked]:bg-[#e6f6ef] has-[:checked]:text-[#045d3a] flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-3 text-sm font-semibold transition-all dark:border-emerald-200/20 dark:bg-white/[0.04] dark:has-[:checked]:border-emerald-400 dark:has-[:checked]:bg-emerald-500/18 dark:has-[:checked]:text-emerald-200"
+              className="border-line bg-[#f4f6f5] text-text has-[:checked]:border-[#e24e04] has-[:checked]:bg-[#f5ede7] has-[:checked]:text-[#41281b] flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-3 text-sm font-semibold transition-all dark:border-emerald-200/20 dark:bg-white/[0.04] dark:has-[:checked]:border-emerald-400 dark:has-[:checked]:bg-emerald-500/18 dark:has-[:checked]:text-emerald-200"
             >
               <input
                 type="radio"
                 name="role"
                 value={role}
                 defaultChecked={role === defaultRole}
-                className="accent-[#058b57]"
+                className="accent-[#e24e04]"
               />
               {role === "STUDENT" ? t("roleStudent") : t("roleCompany")}
             </label>
@@ -208,7 +208,7 @@ export function RegisterForm({
             type="checkbox"
             name="consent"
             required
-            className="mt-0.5 size-4 shrink-0 accent-[#058b57]"
+            className="mt-0.5 size-4 shrink-0 accent-[#e24e04]"
           />
           <span>{t("consent")}</span>
         </label>
@@ -222,7 +222,7 @@ export function RegisterForm({
       <button
         type="submit"
         disabled={pending}
-        className="flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#068955] px-6 text-base font-bold text-white shadow-[0_12px_26px_-10px_rgba(6,137,85,0.62)] transition-all hover:bg-[#057448] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 lg:h-[56px] lg:text-[17px] dark:bg-gradient-to-r dark:from-[#0aa66c] dark:to-[#058755] dark:hover:brightness-105"
+        className="flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#e04f05] px-6 text-base font-bold text-white shadow-[0_12px_26px_-10px_rgba(224, 79, 5, 0.62)] transition-all hover:bg-[#e04d05] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 lg:h-[56px] lg:text-[17px] dark:bg-gradient-to-r dark:from-[#dd5309] dark:to-[#e24e04] dark:hover:brightness-105"
       >
         {pending ? (
           <span
@@ -237,7 +237,7 @@ export function RegisterForm({
         {t("haveAccount")}{" "}
         <Link
           href="/login"
-          className="font-semibold text-[#058b57] underline dark:text-emerald-300"
+          className="font-semibold text-[#e24e04] underline dark:text-emerald-300"
         >
           {t("loginLink")}
         </Link>

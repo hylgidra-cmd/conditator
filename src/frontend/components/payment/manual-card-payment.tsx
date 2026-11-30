@@ -173,7 +173,7 @@ export function ManualCardPaymentBox({
       ) : null}
 
       {/* 16-Digit Bank Card Visual */}
-      <div className="relative overflow-hidden rounded-3xl border border-emerald-400/30 bg-gradient-to-br from-[#041410] via-[#07261E] to-[#0D9488] p-5 text-white shadow-[0_18px_45px_-12px_rgb(4,20,16,0.55)]">
+      <div className="relative overflow-hidden rounded-3xl border border-emerald-400/30 bg-gradient-to-br from-[#0e0b09] via-[#191310] to-[#d8530e] p-5 text-white shadow-[0_18px_45px_-12px_rgba(14, 11, 9, 0.55)]">
         <div
           aria-hidden
           className="pointer-events-none absolute -top-16 -right-16 size-48 rounded-full bg-emerald-400/20 blur-2xl"
@@ -271,7 +271,7 @@ export function ManualCardPaymentBox({
           type="button"
           onClick={handleSubmitReceipt}
           disabled={submitting || !receiptDataUrl}
-          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 px-5 py-3 text-xs font-black text-white shadow-[0_10px_25px_-6px_rgb(5,150,105,0.55)] transition-all hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 px-5 py-3 text-xs font-black text-white shadow-[0_10px_25px_-6px_rgba(226, 79, 3, 0.55)] transition-all hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
         >
           <SendIcon size={15} />
           <span>

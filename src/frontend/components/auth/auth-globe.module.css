@@ -3,11 +3,11 @@
   min-height: calc(100svh - 4.625rem);
   overflow-x: hidden;
   overflow-y: clip;
-  background-color: #f6f8f6;
+  background-color: #faf7f4;
 }
 
 :global([data-theme="dark"]) .authShell {
-  background-color: #020c08;
+  background-color: #0b0a0a;
 }
 
 /* Photorealistic 3D studio silk-ribbon & glossy tabletop backdrop (Light & Dark) */
@@ -63,7 +63,7 @@
 }
 
 .stageWrap:focus-visible {
-  outline: 2px solid rgba(5, 139, 87, 0.65);
+  outline: 2px solid rgba(240, 90, 18, 0.72);
   outline-offset: 8px;
   border-radius: 9999px;
 }
@@ -74,7 +74,7 @@
   }
 }
 
-/* Subtle restrained emerald halo around the sphere */
+/* Subtle restrained solar-orange halo around the sphere */
 .ambientGlow {
   position: absolute;
   inset: 8%;
@@ -83,8 +83,8 @@
   z-index: 1;
   background: radial-gradient(
     circle at 50% 48%,
-    rgba(16, 185, 129, 0.08) 0%,
-    rgba(52, 211, 153, 0.03) 45%,
+    rgba(240, 90, 18, 0.1) 0%,
+    rgba(255, 138, 61, 0.04) 45%,
     transparent 68%
   );
   filter: blur(26px);
@@ -93,8 +93,8 @@
 :global([data-theme="dark"]) .ambientGlow {
   background: radial-gradient(
     circle at 50% 48%,
-    rgba(16, 185, 129, 0.34) 0%,
-    rgba(52, 211, 153, 0.14) 46%,
+    rgba(255, 107, 26, 0.34) 0%,
+    rgba(255, 148, 77, 0.14) 46%,
     transparent 70%
   );
   filter: blur(32px);
@@ -115,8 +115,8 @@
   z-index: 2;
   background: radial-gradient(
     ellipse at 50% 50%,
-    rgba(15, 23, 42, 0.34) 0%,
-    rgba(6, 78, 59, 0.2) 52%,
+    rgba(20, 14, 10, 0.34) 0%,
+    rgba(124, 45, 18, 0.2) 52%,
     transparent 82%
   );
   filter: blur(3.5px);
@@ -133,8 +133,8 @@
   z-index: 1;
   background: radial-gradient(
     ellipse at 50% 25%,
-    rgba(15, 23, 42, 0.16) 0%,
-    rgba(6, 78, 59, 0.11) 42%,
+    rgba(20, 14, 10, 0.16) 0%,
+    rgba(124, 45, 18, 0.11) 42%,
     transparent 78%
   );
   filter: blur(11px);
@@ -143,8 +143,8 @@
 :global([data-theme="dark"]) .pedestalContact {
   background: radial-gradient(
     ellipse at 50% 50%,
-    rgba(0, 0, 0, 0.72) 0%,
-    rgba(2, 24, 16, 0.45) 58%,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(24, 12, 6, 0.48) 58%,
     transparent 85%
   );
   filter: blur(4px);
@@ -156,8 +156,8 @@
   background: radial-gradient(
     ellipse at 50% 22%,
     rgba(254, 232, 160, 0.44) 0%,
-    rgba(52, 211, 153, 0.3) 44%,
-    rgba(16, 185, 129, 0.12) 68%,
+    rgba(255, 122, 41, 0.32) 44%,
+    rgba(240, 90, 18, 0.14) 68%,
     transparent 82%
   );
   filter: blur(13px);
@@ -221,7 +221,7 @@
 }
 
 :global([data-theme="dark"]) .globeImg {
-  filter: drop-shadow(0 0 22px rgba(16, 185, 129, 0.16));
+  filter: drop-shadow(0 0 24px rgba(255, 107, 26, 0.22));
 }
 
 .leavesCanvas {
@@ -250,53 +250,53 @@
   }
 }
 
-/* Auth card matching BOTH Light & Dark reference templates */
+/* Auth card matching BOTH Light & Dark Obsidian/Solar Orange templates */
 .authCardSurface {
   position: relative;
   overflow: hidden;
   border-radius: 1.75rem;
-  border: 1px solid rgba(15, 23, 42, 0.065);
+  border: 1px solid rgba(20, 19, 19, 0.08);
   background:
     radial-gradient(
       430px 330px at 96% 4%,
-      rgba(16, 185, 129, 0.16) 0%,
-      rgba(16, 185, 129, 0.045) 48%,
+      rgba(240, 90, 18, 0.14) 0%,
+      rgba(240, 90, 18, 0.04) 48%,
       transparent 76%
     ),
     linear-gradient(
       165deg,
       rgba(255, 255, 255, 0.97) 0%,
-      rgba(252, 253, 253, 0.95) 100%
+      rgba(255, 250, 246, 0.95) 100%
     );
   box-shadow:
-    0 24px 60px -18px rgba(15, 23, 42, 0.11),
-    0 4px 16px -6px rgba(6, 78, 59, 0.06),
+    0 24px 60px -18px rgba(20, 14, 10, 0.12),
+    0 4px 16px -6px rgba(124, 45, 18, 0.06),
     0 1px 0 rgba(255, 255, 255, 0.96) inset;
   backdrop-filter: blur(20px);
 }
 
 :global([data-theme="dark"]) .authCardSurface {
-  border: 1px solid rgba(52, 211, 153, 0.42);
+  border: 1px solid rgba(255, 122, 41, 0.38);
   background:
     radial-gradient(
       440px 320px at 88% 8%,
-      rgba(16, 185, 129, 0.28) 0%,
+      rgba(255, 107, 26, 0.26) 0%,
       transparent 70%
     ),
     radial-gradient(
       340px 260px at 14% 92%,
-      rgba(16, 185, 129, 0.16) 0%,
+      rgba(240, 90, 18, 0.16) 0%,
       transparent 70%
     ),
     linear-gradient(
       155deg,
-      rgba(7, 44, 33, 0.84) 0%,
-      rgba(3, 19, 14, 0.92) 100%
+      rgba(28, 19, 15, 0.88) 0%,
+      rgba(13, 10, 9, 0.94) 100%
     );
   box-shadow:
-    0 34px 78px -20px rgba(0, 0, 0, 0.82),
-    0 0 34px -8px rgba(16, 185, 129, 0.3),
-    0 1px 0 rgba(167, 243, 208, 0.28) inset;
+    0 34px 78px -20px rgba(0, 0, 0, 0.86),
+    0 0 34px -8px rgba(255, 107, 26, 0.3),
+    0 1px 0 rgba(255, 212, 176, 0.24) inset;
 }
 
 .cardTopGleam {
@@ -314,8 +314,8 @@
   pointer-events: none;
   background: radial-gradient(
     ellipse at 50% 50%,
-    rgba(236, 253, 245, 1) 0%,
-    rgba(52, 211, 153, 0.72) 45%,
+    rgba(255, 244, 235, 1) 0%,
+    rgba(255, 122, 41, 0.78) 45%,
     transparent 80%
   );
   filter: blur(2px);

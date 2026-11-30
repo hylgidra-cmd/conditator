@@ -109,7 +109,7 @@ const HEX: Record<(typeof SWATCHES)[number]["key"], [string, string]> = {
   muted: ["#516079", "#94A3B8"],
   line: ["#DFE6F4", "#1E2942"],
   violet: ["#06B6D4", "#22D3EE"],
-  success: ["#059669", "#34D399"],
+  success: ["#e24f03", "#f17221"],
   warning: ["#D97706", "#FBBF24"],
   danger: ["#DC2626", "#F87171"],
 };

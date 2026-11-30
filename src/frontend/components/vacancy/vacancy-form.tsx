@@ -305,10 +305,10 @@ export function VacancyForm({
         {/* ================= PAGE TITLE HEADER ================= */}
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-[28px] leading-[1.14] font-extrabold tracking-tight text-[#0b2017] sm:text-[34px] dark:text-[#f4fbf8]">
+            <h1 className="text-[28px] leading-[1.14] font-extrabold tracking-tight text-[#161210] sm:text-[34px] dark:text-[#fbf7f4]">
               {vacancyId ? tStudio("pageEditTitle") : tStudio("pageTitle")}
             </h1>
-            <p className="mt-1.5 text-sm font-medium text-[#4a6a5d] dark:text-[#98c1b0]">
+            <p className="mt-1.5 text-sm font-medium text-[#5e5956] dark:text-[#b2aca7]">
               {tStudio("pageSubtitle")}
             </p>
           </div>
@@ -329,19 +329,19 @@ export function VacancyForm({
           <div aria-hidden className={styles.bannerArtwork} />
           <div className="relative z-10 flex min-h-[118px] items-center justify-between gap-4 px-6 py-5 sm:min-h-[132px] sm:px-8">
             <div className="max-w-md">
-              <h2 className="text-lg font-extrabold tracking-tight text-[#0b2017] sm:text-xl dark:text-[#f4fbf8]">
+              <h2 className="text-lg font-extrabold tracking-tight text-[#161210] sm:text-xl dark:text-[#fbf7f4]">
                 {vacancyId
                   ? tStudio("bannerEditTitle")
                   : tStudio("bannerTitle")}
               </h2>
-              <p className="mt-1 text-xs font-medium text-[#3b5d4f] sm:text-sm dark:text-[#a6d0be]">
+              <p className="mt-1 text-xs font-medium text-[#504b48] sm:text-sm dark:text-[#cdb8a9]">
                 {tStudio("bannerSubtitle")}
               </p>
             </div>
 
             <div
               aria-hidden
-              className="hidden size-11 shrink-0 items-center justify-center rounded-2xl border border-white/60 bg-white/75 text-xl font-bold text-[#0b7e50] shadow-sm backdrop-blur-md sm:flex dark:border-[#34eab0]/35 dark:bg-[#082c1e]/80 dark:text-[#34eab0]"
+              className="hidden size-11 shrink-0 items-center justify-center rounded-2xl border border-white/60 bg-white/75 text-xl font-bold text-[#d8510e] shadow-sm backdrop-blur-md sm:flex dark:border-[#f28237]/35 dark:bg-[#1d1612]/80 dark:text-[#f28237]"
             >
               +
             </div>
@@ -369,10 +369,10 @@ export function VacancyForm({
                   <span
                     className={`flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold transition ${
                       isActive
-                        ? "bg-[#0c8a58] text-white shadow-[0_4px_12px_rgba(12,138,88,0.35)] dark:bg-[#27eba0] dark:text-[#032216]"
+                        ? "bg-[#d8520e] text-white shadow-[0_4px_12px_rgba(216, 82, 14, 0.35)] dark:bg-[#f17a2b] dark:text-white"
                         : isDone
-                          ? "bg-[#d6f4e5] text-[#09754b] dark:bg-[#104933] dark:text-[#34eab0]"
-                          : "border border-[#c7dfd4] bg-white text-[#5d7c6f] group-hover:border-[#0e935f] dark:border-[#1e5c42] dark:bg-[#072016] dark:text-[#86b09e]"
+                          ? "bg-[#f2e3d8] text-[#d94f0c] dark:bg-[#38261c] dark:text-[#f28237]"
+                          : "border border-[#ded1c8] bg-white text-[#716c68] group-hover:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#15100e] dark:text-[#a09a96]"
                     }`}
                   >
                     {isDone ? "✓" : item.num}
@@ -380,8 +380,8 @@ export function VacancyForm({
                   <span
                     className={`text-xs sm:text-sm ${
                       isActive
-                        ? "font-extrabold text-[#0b2017] dark:text-[#f4fbf8]"
-                        : "font-semibold text-[#5a796c] dark:text-[#8bb5a3]"
+                        ? "font-extrabold text-[#161210] dark:text-[#fbf7f4]"
+                        : "font-semibold text-[#6e6965] dark:text-[#a59f9b]"
                     }`}
                   >
                     {item.label}
@@ -392,8 +392,8 @@ export function VacancyForm({
                   <div
                     className={`h-[1.5px] flex-1 rounded-full transition-colors ${
                       step > item.num
-                        ? "bg-[#0e935f] dark:bg-[#27eba0]"
-                        : "bg-[#d5e7de] dark:bg-[#174a35]"
+                        ? "bg-[#d8530e] dark:bg-[#f17a2b]"
+                        : "bg-[#e6ddd6] dark:bg-[#3b2a21]"
                     }`}
                   />
                 ) : null}
@@ -416,7 +416,7 @@ export function VacancyForm({
                 <div>
                   <label
                     htmlFor="vac-title"
-                    className="mb-1.5 block text-xs font-extrabold text-[#112a20] sm:text-[13px] dark:text-[#eaf8f1]"
+                    className="mb-1.5 block text-xs font-extrabold text-[#1e1917] sm:text-[13px] dark:text-[#f7f0eb]"
                   >
                     {tStudio("titleLabel")}{" "}
                     <span className="text-rose-500">*</span>
@@ -428,7 +428,7 @@ export function VacancyForm({
                     value={values.title}
                     onChange={setField("title")}
                     placeholder={tStudio("titlePlaceholder")}
-                    className="h-11 w-full rounded-xl border border-[#cde6da] bg-[#f8fcfa] px-3.5 text-sm font-medium outline-none transition focus:border-[#0e935f] focus:bg-white dark:border-[#1d5e43] dark:bg-[#072016] dark:text-white dark:placeholder:text-[#78a391] dark:focus:border-[#34eab0] dark:focus:bg-[#09291d]"
+                    className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] px-3.5 text-sm font-medium outline-none transition focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#15100e] dark:text-white dark:placeholder:text-[#938d88] dark:focus:border-[#f28237] dark:focus:bg-[#1b1512]"
                   />
                   {fields.title ? (
                     <p className="mt-1 text-xs font-semibold text-rose-500">
@@ -442,7 +442,7 @@ export function VacancyForm({
                   <div>
                     <label
                       htmlFor="vac-workType"
-                      className="mb-1.5 block text-xs font-extrabold text-[#112a20] sm:text-[13px] dark:text-[#eaf8f1]"
+                      className="mb-1.5 block text-xs font-extrabold text-[#1e1917] sm:text-[13px] dark:text-[#f7f0eb]"
                     >
                       {tStudio("workTypeLabel")}{" "}
                       <span className="text-rose-500">*</span>
@@ -458,7 +458,7 @@ export function VacancyForm({
                         strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        className="pointer-events-none absolute left-3.5 text-[#5b7a6d] dark:text-[#86b29f]"
+                        className="pointer-events-none absolute left-3.5 text-[#6f6a66] dark:text-[#a29b96]"
                       >
                         <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
                         <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
@@ -467,7 +467,7 @@ export function VacancyForm({
                         id="vac-workType"
                         value={values.workType}
                         onChange={setField("workType")}
-                        className="h-11 w-full cursor-pointer rounded-xl border border-[#cde6da] bg-[#f8fcfa] pr-3 pl-10 text-sm font-medium outline-none transition focus:border-[#0e935f] focus:bg-white dark:border-[#1d5e43] dark:bg-[#072016] dark:text-white dark:focus:border-[#34eab0] dark:focus:bg-[#09291d]"
+                        className="h-11 w-full cursor-pointer rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] pr-3 pl-10 text-sm font-medium outline-none transition focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#15100e] dark:text-white dark:focus:border-[#f28237] dark:focus:bg-[#1b1512]"
                       >
                         <option value="">{tStudio("workTypeSelect")}</option>
                         {VACANCY_WORK_TYPES.map((type) => (
@@ -483,7 +483,7 @@ export function VacancyForm({
                     <div className="mb-1.5 flex items-center justify-between gap-2">
                       <label
                         htmlFor="vac-location"
-                        className="block text-xs font-extrabold text-[#112a20] sm:text-[13px] dark:text-[#eaf8f1]"
+                        className="block text-xs font-extrabold text-[#1e1917] sm:text-[13px] dark:text-[#f7f0eb]"
                       >
                         {tStudio("locationLabel")}{" "}
                         <span className="text-rose-500">*</span>
@@ -491,7 +491,7 @@ export function VacancyForm({
                       <button
                         type="button"
                         onClick={() => setMapOpen(true)}
-                        className="cursor-pointer text-[11px] font-bold text-[#0c8a58] hover:underline dark:text-[#34eab0]"
+                        className="cursor-pointer text-[11px] font-bold text-[#d8520e] hover:underline dark:text-[#f28237]"
                       >
                         {t("map.pickOnMap")}
                       </button>
@@ -507,7 +507,7 @@ export function VacancyForm({
                         strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        className="pointer-events-none absolute left-3.5 text-[#5b7a6d] dark:text-[#86b29f]"
+                        className="pointer-events-none absolute left-3.5 text-[#6f6a66] dark:text-[#a29b96]"
                       >
                         <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                         <circle cx="12" cy="10" r="3" />
@@ -520,7 +520,7 @@ export function VacancyForm({
                         value={values.location}
                         onChange={setField("location")}
                         placeholder={tStudio("locationPlaceholder")}
-                        className="h-11 w-full rounded-xl border border-[#cde6da] bg-[#f8fcfa] pr-3 pl-10 text-sm font-medium outline-none transition focus:border-[#0e935f] focus:bg-white dark:border-[#1d5e43] dark:bg-[#072016] dark:text-white dark:placeholder:text-[#78a391] dark:focus:border-[#34eab0] dark:focus:bg-[#09291d]"
+                        className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] pr-3 pl-10 text-sm font-medium outline-none transition focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#15100e] dark:text-white dark:placeholder:text-[#938d88] dark:focus:border-[#f28237] dark:focus:bg-[#1b1512]"
                       />
                       <datalist id="vac-cities-datalist">
                         {POPULAR_CITIES.map((city) => (
@@ -549,7 +549,7 @@ export function VacancyForm({
 
                 {/* Maosh (so'm) */}
                 <div>
-                  <label className="mb-1.5 block text-xs font-extrabold text-[#112a20] sm:text-[13px] dark:text-[#eaf8f1]">
+                  <label className="mb-1.5 block text-xs font-extrabold text-[#1e1917] sm:text-[13px] dark:text-[#f7f0eb]">
                     {tStudio("salaryLabel")}
                   </label>
                   <div className="grid grid-cols-[1fr_auto_1fr_auto] items-center gap-2">
@@ -564,7 +564,7 @@ export function VacancyForm({
                         strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        className="pointer-events-none absolute left-3 text-[#0c8a58] dark:text-[#34eab0]"
+                        className="pointer-events-none absolute left-3 text-[#d8520e] dark:text-[#f28237]"
                       >
                         <rect width="20" height="12" x="2" y="6" rx="2" />
                         <circle cx="12" cy="12" r="2" />
@@ -577,11 +577,11 @@ export function VacancyForm({
                         value={values.salaryFrom}
                         onChange={setField("salaryFrom")}
                         placeholder={tStudio("salaryFromPlaceholder")}
-                        className="h-11 w-full rounded-xl border border-[#cde6da] bg-[#f8fcfa] pr-3 pl-9 text-sm font-medium outline-none transition focus:border-[#0e935f] focus:bg-white dark:border-[#1d5e43] dark:bg-[#072016] dark:text-white dark:placeholder:text-[#78a391] dark:focus:border-[#34eab0] dark:focus:bg-[#09291d]"
+                        className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] pr-3 pl-9 text-sm font-medium outline-none transition focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#15100e] dark:text-white dark:placeholder:text-[#938d88] dark:focus:border-[#f28237] dark:focus:bg-[#1b1512]"
                       />
                     </div>
 
-                    <span className="text-sm font-bold text-[#6e8b7f]">–</span>
+                    <span className="text-sm font-bold text-[#807c79]">–</span>
 
                     <div className="relative flex items-center">
                       <svg
@@ -594,7 +594,7 @@ export function VacancyForm({
                         strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        className="pointer-events-none absolute left-3 text-[#0c8a58] dark:text-[#34eab0]"
+                        className="pointer-events-none absolute left-3 text-[#d8520e] dark:text-[#f28237]"
                       >
                         <rect width="20" height="12" x="2" y="6" rx="2" />
                         <circle cx="12" cy="12" r="2" />
@@ -607,7 +607,7 @@ export function VacancyForm({
                         value={values.salaryTo}
                         onChange={setField("salaryTo")}
                         placeholder={tStudio("salaryToPlaceholder")}
-                        className="h-11 w-full rounded-xl border border-[#cde6da] bg-[#f8fcfa] pr-3 pl-9 text-sm font-medium outline-none transition focus:border-[#0e935f] focus:bg-white dark:border-[#1d5e43] dark:bg-[#072016] dark:text-white dark:placeholder:text-[#78a391] dark:focus:border-[#34eab0] dark:focus:bg-[#09291d]"
+                        className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] pr-3 pl-9 text-sm font-medium outline-none transition focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#15100e] dark:text-white dark:placeholder:text-[#938d88] dark:focus:border-[#f28237] dark:focus:bg-[#1b1512]"
                       />
                     </div>
 
@@ -615,7 +615,7 @@ export function VacancyForm({
                       aria-label={tStudio("currencyLabel")}
                       value={values.currency}
                       onChange={setField("currency")}
-                      className="h-11 cursor-pointer rounded-xl border border-[#cde6da] bg-[#f8fcfa] px-3 text-xs font-extrabold outline-none focus:border-[#0e935f] dark:border-[#1d5e43] dark:bg-[#072016] dark:text-white"
+                      className="h-11 cursor-pointer rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] px-3 text-xs font-extrabold outline-none focus:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#15100e] dark:text-white"
                     >
                       {VACANCY_CURRENCIES.map((cur) => (
                         <option key={cur} value={cur}>
@@ -631,7 +631,7 @@ export function VacancyForm({
                   <div className="mb-1.5 flex items-center justify-between gap-2">
                     <label
                       htmlFor="vac-rawText"
-                      className="block text-xs font-extrabold text-[#112a20] sm:text-[13px] dark:text-[#eaf8f1]"
+                      className="block text-xs font-extrabold text-[#1e1917] sm:text-[13px] dark:text-[#f7f0eb]"
                     >
                       {tStudio("tasksLabel")}{" "}
                       <span className="text-rose-500">*</span>
@@ -640,7 +640,7 @@ export function VacancyForm({
                       className={`text-[11px] font-semibold ${
                         charCount > VACANCY_TEXT_MAX
                           ? "text-rose-500"
-                          : "text-[#6a887b] dark:text-[#82ad9a]"
+                          : "text-[#7d7875] dark:text-[#9d9792]"
                       }`}
                     >
                       {t("counter", {
@@ -655,7 +655,7 @@ export function VacancyForm({
                     value={values.rawText}
                     onChange={setField("rawText")}
                     placeholder={tStudio("tasksPlaceholder")}
-                    className="w-full rounded-xl border border-[#cde6da] bg-[#f8fcfa] p-3.5 text-sm leading-relaxed outline-none transition focus:border-[#0e935f] focus:bg-white dark:border-[#1d5e43] dark:bg-[#072016] dark:text-white dark:placeholder:text-[#78a391] dark:focus:border-[#34eab0] dark:focus:bg-[#09291d]"
+                    className="w-full rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] p-3.5 text-sm leading-relaxed outline-none transition focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#15100e] dark:text-white dark:placeholder:text-[#938d88] dark:focus:border-[#f28237] dark:focus:bg-[#1b1512]"
                   />
                   {fields.rawText ? (
                     <p className="mt-1 text-xs font-semibold text-rose-500">
@@ -666,7 +666,7 @@ export function VacancyForm({
 
                 {/* Ko'nikmalar (Interactive Skill Chips) */}
                 <div>
-                  <label className="mb-2 block text-xs font-extrabold text-[#112a20] sm:text-[13px] dark:text-[#eaf8f1]">
+                  <label className="mb-2 block text-xs font-extrabold text-[#1e1917] sm:text-[13px] dark:text-[#f7f0eb]">
                     {tStudio("skillsLabel")}
                   </label>
                   <div className="flex flex-wrap items-center gap-2">
@@ -700,12 +700,12 @@ export function VacancyForm({
                             }
                           }}
                           placeholder={tStudio("addSkillPlaceholder")}
-                          className="h-8 w-36 rounded-lg border border-[#0e935f] bg-white px-2.5 text-xs font-medium outline-none dark:border-[#34eab0] dark:bg-[#082419] dark:text-white"
+                          className="h-8 w-36 rounded-lg border border-[#d8530e] bg-white px-2.5 text-xs font-medium outline-none dark:border-[#f28237] dark:bg-[#181210] dark:text-white"
                         />
                         <button
                           type="button"
                           onClick={handleAddSkill}
-                          className="h-8 cursor-pointer rounded-lg bg-[#0c8a58] px-2.5 text-xs font-bold text-white dark:bg-[#27eba0] dark:text-[#032216]"
+                          className="h-8 cursor-pointer rounded-lg bg-[#d8520e] px-2.5 text-xs font-bold text-white dark:bg-[#f17a2b] dark:text-white"
                         >
                           {tStudio("addSkillConfirm")}
                         </button>
@@ -714,7 +714,7 @@ export function VacancyForm({
                       <button
                         type="button"
                         onClick={() => setAddingSkill(true)}
-                        className="inline-flex h-8 cursor-pointer items-center rounded-lg border border-dashed border-[#a6d3be] bg-[#f6fcf9] px-3 text-xs font-bold text-[#355a4b] transition hover:border-[#0e935f] hover:text-[#0a7a4e] dark:border-[#22694c] dark:bg-[#072117] dark:text-[#9bc5b3] dark:hover:border-[#34eab0] dark:hover:text-[#34eab0]"
+                        className="inline-flex h-8 cursor-pointer items-center rounded-lg border border-dashed border-[#d0b9a9] bg-[#fcf9f6] px-3 text-xs font-bold text-[#4c4743] transition hover:border-[#d8530e] hover:text-[#d8500d] dark:border-[#d8510e] dark:bg-[#16110e] dark:text-[#c2ad9e] dark:hover:border-[#f28237] dark:hover:text-[#f28237]"
                       >
                         {tStudio("addSkillBtn")}
                       </button>
@@ -730,7 +730,7 @@ export function VacancyForm({
                   <div>
                     <label
                       htmlFor="vac-languages"
-                      className="mb-1.5 block text-xs font-extrabold text-[#112a20] sm:text-[13px] dark:text-[#eaf8f1]"
+                      className="mb-1.5 block text-xs font-extrabold text-[#1e1917] sm:text-[13px] dark:text-[#f7f0eb]"
                     >
                       {tStudio("languagesLabel")}
                     </label>
@@ -740,7 +740,7 @@ export function VacancyForm({
                       value={values.languages}
                       onChange={setField("languages")}
                       placeholder={tStudio("languagesPlaceholder")}
-                      className="h-11 w-full rounded-xl border border-[#cde6da] bg-[#f8fcfa] px-3.5 text-sm font-medium outline-none transition focus:border-[#0e935f] focus:bg-white dark:border-[#1d5e43] dark:bg-[#072016] dark:text-white dark:placeholder:text-[#78a391] dark:focus:border-[#34eab0] dark:focus:bg-[#09291d]"
+                      className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] px-3.5 text-sm font-medium outline-none transition focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#15100e] dark:text-white dark:placeholder:text-[#938d88] dark:focus:border-[#f28237] dark:focus:bg-[#1b1512]"
                     />
                     {fields.languages ? (
                       <p className="text-danger mt-1 text-xs font-semibold">
@@ -752,7 +752,7 @@ export function VacancyForm({
                   <div>
                     <label
                       htmlFor="vac-minExp"
-                      className="mb-1.5 block text-xs font-extrabold text-[#112a20] sm:text-[13px] dark:text-[#eaf8f1]"
+                      className="mb-1.5 block text-xs font-extrabold text-[#1e1917] sm:text-[13px] dark:text-[#f7f0eb]"
                     >
                       {tStudio("experienceLabel")}
                     </label>
@@ -765,7 +765,7 @@ export function VacancyForm({
                       value={values.minExperienceYears}
                       onChange={setField("minExperienceYears")}
                       placeholder={tStudio("experiencePlaceholder")}
-                      className="h-11 w-full rounded-xl border border-[#cde6da] bg-[#f8fcfa] px-3.5 text-sm font-medium outline-none transition focus:border-[#0e935f] focus:bg-white dark:border-[#1d5e43] dark:bg-[#072016] dark:text-white dark:placeholder:text-[#78a391] dark:focus:border-[#34eab0] dark:focus:bg-[#09291d]"
+                      className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] px-3.5 text-sm font-medium outline-none transition focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#15100e] dark:text-white dark:placeholder:text-[#938d88] dark:focus:border-[#f28237] dark:focus:bg-[#1b1512]"
                     />
                     {fields.minExperienceYears ? (
                       <p className="text-danger mt-1 text-xs font-semibold">
@@ -792,12 +792,12 @@ export function VacancyForm({
 
                 {/* TZ 3: Tanlangan kasb bo'yicha 6 ta ko'nikma shablonini qo'llash */}
                 {values.professionId ? (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#cde6da] bg-[#f4fbf7] px-4 py-3 dark:border-[#1c5940] dark:bg-[#072117]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e4d8cf] bg-[#fbf7f4] px-4 py-3 dark:border-[#d84f0e] dark:bg-[#16110e]">
                     <div>
-                      <p className="text-xs font-extrabold text-[#0b2017] dark:text-[#eefaf3]">
+                      <p className="text-xs font-extrabold text-[#161210] dark:text-[#f9f3ef]">
                         {"Kasb ko'nikmalari shabloni (6 ta)"}
                       </p>
-                      <p className="text-[11px] text-[#4a6a5d] dark:text-[#98c1b0]">
+                      <p className="text-[11px] text-[#5e5956] dark:text-[#b2aca7]">
                         {templateNotice ||
                           "Tanlangan kasb uchun eng kerakli 6 ko'nikmani avtomatik talablarga qo'shing."}
                       </p>
@@ -816,11 +816,11 @@ export function VacancyForm({
                 ) : null}
 
                 {vacancyId ? (
-                  <div className="flex flex-wrap items-end justify-between gap-4 border-t border-[#e4f1eb] pt-4 dark:border-[#154531]">
+                  <div className="flex flex-wrap items-end justify-between gap-4 border-t border-[#f0eae5] pt-4 dark:border-[#37271f]">
                     <div className="min-w-[220px] flex-1">
                       <label
                         htmlFor="vac-status"
-                        className="mb-1.5 block text-xs font-extrabold text-[#112a20] dark:text-[#eaf8f1]"
+                        className="mb-1.5 block text-xs font-extrabold text-[#1e1917] dark:text-[#f7f0eb]"
                       >
                         {tStudio("statusLabel")}
                       </label>
@@ -828,7 +828,7 @@ export function VacancyForm({
                         id="vac-status"
                         value={values.status}
                         onChange={setField("status")}
-                        className="h-10 w-full rounded-xl border border-[#cde6da] bg-[#f8fcfa] px-3 text-xs font-bold outline-none dark:border-[#1d5e43] dark:bg-[#072016] dark:text-white"
+                        className="h-10 w-full rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] px-3 text-xs font-bold outline-none dark:border-[#d8500e] dark:bg-[#15100e] dark:text-white"
                       >
                         <option value="ACTIVE">{tStudio("statusActive")}</option>
                         <option value="CLOSED">{tStudio("statusClosed")}</option>
@@ -850,17 +850,17 @@ export function VacancyForm({
 
             {step === 3 ? (
               <div className="space-y-4">
-                <p className="text-xs font-medium text-[#4a6a5d] dark:text-[#98c1b0]">
+                <p className="text-xs font-medium text-[#5e5956] dark:text-[#b2aca7]">
                   {tStudio("reviewIntro")}
                 </p>
 
-                <div className="space-y-3 rounded-2xl border border-[#dceee5] bg-[#f7fcfa] p-4 dark:border-[#19533b] dark:bg-[#072117]">
+                <div className="space-y-3 rounded-2xl border border-[#ede4dd] bg-[#f7fcfa] p-4 dark:border-[#d84e0e] dark:bg-[#16110e]">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h3 className="text-base font-extrabold text-[#0b2017] dark:text-[#f4fbf8]">
+                      <h3 className="text-base font-extrabold text-[#161210] dark:text-[#fbf7f4]">
                         {values.title || tStudio("previewEmptyTitle")}
                       </h3>
-                      <p className="mt-1 text-xs font-semibold text-[#48685b] dark:text-[#9ec5b4]">
+                      <p className="mt-1 text-xs font-semibold text-[#5c5754] dark:text-[#c3afa0]">
                         {[
                           values.location || tStudio("previewEmptyLocation"),
                           values.workType
@@ -875,14 +875,14 @@ export function VacancyForm({
                     <button
                       type="button"
                       onClick={() => setStep(1)}
-                      className="cursor-pointer text-xs font-bold text-[#0c8a58] hover:underline dark:text-[#34eab0]"
+                      className="cursor-pointer text-xs font-bold text-[#d8520e] hover:underline dark:text-[#f28237]"
                     >
                       {tStudio("reviewEditBtn")}
                     </button>
                   </div>
 
                   {values.rawText ? (
-                    <p className="whitespace-pre-line text-xs leading-relaxed text-[#2a4a3d] dark:text-[#c7ebd9]">
+                    <p className="whitespace-pre-line text-xs leading-relaxed text-[#3e3936] dark:text-[#e9d6c9]">
                       {values.rawText}
                     </p>
                   ) : null}
@@ -899,7 +899,7 @@ export function VacancyForm({
 
                   {(values.languages.trim() ||
                     values.minExperienceYears.trim()) && (
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#dceee5] pt-3 text-xs text-[#4a6a5d] dark:border-[#19533b] dark:text-[#98c1b0]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#ede4dd] pt-3 text-xs text-[#5e5956] dark:border-[#d84e0e] dark:text-[#b2aca7]">
                       <div className="flex flex-wrap gap-3">
                         {values.languages.trim() ? (
                           <span>
@@ -916,7 +916,7 @@ export function VacancyForm({
                       <button
                         type="button"
                         onClick={() => setStep(2)}
-                        className="cursor-pointer text-xs font-bold text-[#0c8a58] hover:underline dark:text-[#34eab0]"
+                        className="cursor-pointer text-xs font-bold text-[#d8520e] hover:underline dark:text-[#f28237]"
                       >
                         {tStudio("reviewEditBtn")}
                       </button>
@@ -932,14 +932,14 @@ export function VacancyForm({
                 {errorText(error === "VALIDATION" ? undefined : error)}
               </FormAlert>
               {draftNotice ? (
-                <p className="rounded-xl border border-[#0e935f]/25 bg-[#e6f8ef] px-3 py-2 text-xs font-bold text-[#09754b] dark:border-[#34eab0]/35 dark:bg-[#0d3b29] dark:text-[#3be7a3]">
+                <p className="rounded-xl border border-[#d8530e]/25 bg-[#f7eee7] px-3 py-2 text-xs font-bold text-[#d94f0c] dark:border-[#f28237]/35 dark:bg-[#2e1e17] dark:text-[#f2853b]">
                   ✓ {tStudio("draftSavedNotice")}
                 </p>
               ) : null}
             </div>
 
             {/* Bottom Action Bar (Save Draft + Next / Publish) */}
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#e4f1eb] pt-5 dark:border-[#154531]">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#f0eae5] pt-5 dark:border-[#37271f]">
               <div className="flex items-center gap-2">
                 {step > 1 ? (
                   <button
@@ -1020,7 +1020,7 @@ export function VacancyForm({
           <aside className="space-y-4 lg:sticky lg:top-22">
             {/* Card 1: Vakansiya ko'rinishi */}
             <div className={`${styles.panel} p-5`}>
-              <div className="flex items-center gap-2 border-b border-[#e4f1eb] pb-3 dark:border-[#154531]">
+              <div className="flex items-center gap-2 border-b border-[#f0eae5] pb-3 dark:border-[#37271f]">
                 <svg
                   aria-hidden
                   width="17"
@@ -1031,22 +1031,22 @@ export function VacancyForm({
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="text-[#0c8a58] dark:text-[#34eab0]"
+                  className="text-[#d8520e] dark:text-[#f28237]"
                 >
                   <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
                   <circle cx="12" cy="12" r="3" />
                 </svg>
-                <h2 className="text-[15px] font-extrabold text-[#0d241b] dark:text-[#effaf4]">
+                <h2 className="text-[15px] font-extrabold text-[#191513] dark:text-[#f9f4f0]">
                   {tStudio("previewTitle")}
                 </h2>
               </div>
 
               <div className="mt-4 space-y-2.5">
-                <h3 className="text-base font-extrabold text-[#0b2017] dark:text-[#f4fbf8]">
+                <h3 className="text-base font-extrabold text-[#161210] dark:text-[#fbf7f4]">
                   {values.title.trim() || tStudio("previewEmptyTitle")}
                 </h3>
 
-                <div className="space-y-1.5 text-xs font-medium text-[#4a6a5d] dark:text-[#98c1b0]">
+                <div className="space-y-1.5 text-xs font-medium text-[#5e5956] dark:text-[#b2aca7]">
                   <div className="flex items-center gap-2">
                     <svg
                       aria-hidden
@@ -1058,7 +1058,7 @@ export function VacancyForm({
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className="shrink-0 text-[#0c8a58] dark:text-[#34eab0]"
+                      className="shrink-0 text-[#d8520e] dark:text-[#f28237]"
                     >
                       <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                       <circle cx="12" cy="10" r="3" />
@@ -1080,7 +1080,7 @@ export function VacancyForm({
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className="shrink-0 text-[#0c8a58] dark:text-[#34eab0]"
+                      className="shrink-0 text-[#d8520e] dark:text-[#f28237]"
                     >
                       <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
                       <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
@@ -1094,7 +1094,7 @@ export function VacancyForm({
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2 font-bold text-[#0c241b] dark:text-[#e6f7ee]">
+                  <div className="flex items-center gap-2 font-bold text-[#191412] dark:text-[#f6ede7]">
                     <svg
                       aria-hidden
                       width="14"
@@ -1105,7 +1105,7 @@ export function VacancyForm({
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className="shrink-0 text-[#0c8a58] dark:text-[#34eab0]"
+                      className="shrink-0 text-[#d8520e] dark:text-[#f28237]"
                     >
                       <rect width="20" height="12" x="2" y="6" rx="2" />
                       <circle cx="12" cy="12" r="2" />
@@ -1114,7 +1114,7 @@ export function VacancyForm({
                   </div>
                 </div>
 
-                <p className="line-clamp-3 pt-1 text-xs leading-relaxed text-[#527265] dark:text-[#98c1b0]">
+                <p className="line-clamp-3 pt-1 text-xs leading-relaxed text-[#66615e] dark:text-[#b2aca7]">
                   {values.rawText.trim() || tStudio("previewEmptyDesc")}
                 </p>
 
@@ -1132,7 +1132,7 @@ export function VacancyForm({
 
             {/* Card 2: E'lon tekshiruvi (Live Checklist) */}
             <div className={`${styles.panel} p-5`}>
-              <div className="flex items-center gap-2 border-b border-[#e4f1eb] pb-3 dark:border-[#154531]">
+              <div className="flex items-center gap-2 border-b border-[#f0eae5] pb-3 dark:border-[#37271f]">
                 <svg
                   aria-hidden
                   width="17"
@@ -1143,13 +1143,13 @@ export function VacancyForm({
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="text-[#0c8a58] dark:text-[#34eab0]"
+                  className="text-[#d8520e] dark:text-[#f28237]"
                 >
                   <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
                   <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
                   <path d="m9 14 2 2 4-4" />
                 </svg>
-                <h2 className="text-[15px] font-extrabold text-[#0d241b] dark:text-[#effaf4]">
+                <h2 className="text-[15px] font-extrabold text-[#191513] dark:text-[#f9f4f0]">
                   {tStudio("checklistTitle")}
                 </h2>
               </div>
@@ -1189,17 +1189,17 @@ export function VacancyForm({
                     <span
                       className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold transition ${
                         item.ok
-                          ? "bg-[#0e935f] text-white dark:bg-[#27eba0] dark:text-[#032216]"
-                          : "border border-[#c7dfd4] bg-[#f4fbf7] text-transparent dark:border-[#1e5c42] dark:bg-[#072016]"
+                          ? "bg-[#d8530e] text-white dark:bg-[#f17a2b] dark:text-white"
+                          : "border border-[#ded1c8] bg-[#fbf7f4] text-transparent dark:border-[#d8500e] dark:bg-[#15100e]"
                       }`}
                     >
                       ✓
                     </span>
                     <div className="min-w-0">
-                      <p className="text-xs font-extrabold text-[#0f291f] dark:text-[#ebf9f2]">
+                      <p className="text-xs font-extrabold text-[#1d1815] dark:text-[#f8f1ec]">
                         {item.title}
                       </p>
-                      <p className="text-[11px] font-medium text-[#5e7d70] dark:text-[#86b29f]">
+                      <p className="text-[11px] font-medium text-[#726d69] dark:text-[#a29b96]">
                         {item.desc}
                       </p>
                     </div>

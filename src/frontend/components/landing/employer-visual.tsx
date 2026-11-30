@@ -160,14 +160,14 @@ export function EmployerVisual({
       >
         <defs>
           <radialGradient id="empTowerBackGlow" cx="50%" cy="46%" r="50%">
-            <stop offset="0%" stopColor="#a7f3d0" stopOpacity="0.56" />
-            <stop offset="44%" stopColor="#10b981" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#042c1e" stopOpacity="0" />
+            <stop offset="0%" stopColor="#ffd4b0" stopOpacity="0.56" />
+            <stop offset="44%" stopColor="#f05a12" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="#140d0a" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="empFloorSurface" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#34d399" stopOpacity="0.28" />
-            <stop offset="28%" stopColor="#10b981" stopOpacity="0.14" />
-            <stop offset="100%" stopColor="#042c1e" stopOpacity="0" />
+            <stop offset="0%" stopColor="#ff7a29" stopOpacity="0.28" />
+            <stop offset="28%" stopColor="#f05a12" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#140d0a" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="empFloorEdgeFade" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#000000" />
@@ -179,26 +179,26 @@ export function EmployerVisual({
             <rect x="0" y="330" width="1000" height="80" fill="url(#empFloorEdgeFade)" />
           </mask>
           <linearGradient id="empSilkRibbonFill" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#10b981" stopOpacity="0" />
-            <stop offset="32%" stopColor="#34d399" stopOpacity="0.28" />
-            <stop offset="72%" stopColor="#a7f3d0" stopOpacity="0.46" />
-            <stop offset="100%" stopColor="#34d399" stopOpacity="0.06" />
+            <stop offset="0%" stopColor="#f05a12" stopOpacity="0" />
+            <stop offset="32%" stopColor="#ff7a29" stopOpacity="0.28" />
+            <stop offset="72%" stopColor="#ffd4b0" stopOpacity="0.46" />
+            <stop offset="100%" stopColor="#ff7a29" stopOpacity="0.06" />
           </linearGradient>
           <linearGradient id="empSilkRibbonEdge" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#34d399" stopOpacity="0" />
-            <stop offset="35%" stopColor="#a7f3d0" stopOpacity="0.72" />
+            <stop offset="0%" stopColor="#ff7a29" stopOpacity="0" />
+            <stop offset="35%" stopColor="#ffd4b0" stopOpacity="0.72" />
             <stop offset="70%" stopColor="#ffffff" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#6ee7b7" stopOpacity="0.2" />
+            <stop offset="100%" stopColor="#ffb07a" stopOpacity="0.2" />
           </linearGradient>
           <linearGradient id="empArcSoft" x1="0%" y1="100%" x2="80%" y2="0%">
-            <stop offset="0%" stopColor="#6ee7b7" stopOpacity="0" />
-            <stop offset="45%" stopColor="#a7f3d0" stopOpacity="0.46" />
-            <stop offset="100%" stopColor="#34d399" stopOpacity="0" />
+            <stop offset="0%" stopColor="#ffb07a" stopOpacity="0" />
+            <stop offset="45%" stopColor="#ffd4b0" stopOpacity="0.46" />
+            <stop offset="100%" stopColor="#ff7a29" stopOpacity="0" />
           </linearGradient>
           <radialGradient id="empReflGold" cx="50%" cy="15%" r="55%">
             <stop offset="0%" stopColor="#fef08a" stopOpacity="0.58" />
-            <stop offset="50%" stopColor="#34d399" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
+            <stop offset="50%" stopColor="#ff7a29" stopOpacity="0.24" />
+            <stop offset="100%" stopColor="#f05a12" stopOpacity="0" />
           </radialGradient>
           <filter id="empSoftBloom" x="-15%" y="-25%" width="130%" height="150%">
             <feGaussianBlur stdDeviation="5" result="blur" />
@@ -289,29 +289,29 @@ export function EmployerVisual({
               {/* Crisp 3D dog-ear corner */}
               <span
                 aria-hidden
-                className="pointer-events-none absolute top-0 right-0 size-7 rounded-bl-xl bg-gradient-to-br from-[#a7f3d0]/90 via-[#ecfdf5] to-white shadow-[inset_-1px_1px_4px_rgba(6,78,59,0.16)] dark:from-[#a7f3d0]/75 dark:via-[#6ee7b7]/45 dark:to-white/80"
+                className="pointer-events-none absolute top-0 right-0 size-7 rounded-bl-xl bg-gradient-to-br from-[#ffd4b0]/90 via-[#fff4eb] to-white shadow-[inset_-1px_1px_4px_rgba(124,45,18,0.16)] dark:from-[#ffb07a]/75 dark:via-[#ff7a29]/45 dark:to-white/80"
               />
-              {/* Bold emerald briefcase emblem */}
-              <div className="mt-1 inline-flex size-12 items-center justify-center rounded-xl bg-[#10b981]/14 text-[#047857] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9)] dark:bg-[#a7f3d0]/20 dark:text-[#d1fae5] dark:shadow-[inset_0_1px_2px_rgba(255,255,255,0.45)]">
+              {/* Bold solar-orange briefcase emblem */}
+              <div className="mt-1 inline-flex size-12 items-center justify-center rounded-xl bg-[#f05a12]/14 text-[#d94808] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9)] dark:bg-[#ffb07a]/20 dark:text-[#ffe4cf] dark:shadow-[inset_0_1px_2px_rgba(255,255,255,0.45)]">
                 <BriefcaseIcon size={28} />
               </div>
               {/* Embossed clean document lines */}
               <div className="mt-5 space-y-3">
-                <div className="h-2.5 w-full rounded-full bg-[#022c22]/22 shadow-[0_1px_0_rgba(255,255,255,0.8)] dark:bg-white/42 dark:shadow-none" />
-                <div className="h-2.5 w-[82%] rounded-full bg-[#022c22]/18 shadow-[0_1px_0_rgba(255,255,255,0.8)] dark:bg-white/32 dark:shadow-none" />
-                <div className="h-2.5 w-[68%] rounded-full bg-[#047857]/32 shadow-[0_1px_0_rgba(255,255,255,0.8)] dark:bg-[#a7f3d0]/48 dark:shadow-none" />
+                <div className="h-2.5 w-full rounded-full bg-[#1a0d08]/22 shadow-[0_1px_0_rgba(255,255,255,0.8)] dark:bg-white/42 dark:shadow-none" />
+                <div className="h-2.5 w-[82%] rounded-full bg-[#1a0d08]/18 shadow-[0_1px_0_rgba(255,255,255,0.8)] dark:bg-white/32 dark:shadow-none" />
+                <div className="h-2.5 w-[68%] rounded-full bg-[#e04d0a]/35 shadow-[0_1px_0_rgba(255,255,255,0.8)] dark:bg-[#ffb07a]/50 dark:shadow-none" />
               </div>
               {/* Luminous white-gold bottom edge rim bloom */}
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-x-3 bottom-0 h-1.5 rounded-full bg-gradient-to-r from-white/80 via-white to-amber-100 shadow-[0_0_20px_rgba(255,255,255,1),0_0_32px_rgba(167,243,208,0.9)]"
+                className="pointer-events-none absolute inset-x-3 bottom-0 h-1.5 rounded-full bg-gradient-to-r from-white/80 via-white to-amber-100 shadow-[0_0_20px_rgba(255,255,255,1),0_0_32px_rgba(255,176,122,0.9)]"
               />
             </div>
 
             {/* True specular mirror reflection of Document bottom edge on glossy floor */}
             <div
               aria-hidden
-              className="pointer-events-none mx-auto mt-3 h-9 w-36 rounded-b-2xl bg-gradient-to-b from-white/45 via-emerald-200/20 to-transparent blur-[6px]"
+              className="pointer-events-none mx-auto mt-3 h-9 w-36 rounded-b-2xl bg-gradient-to-b from-white/45 via-[#ff944d]/25 to-transparent blur-[6px]"
               style={{ transform: "skewX(-12deg) scaleY(0.85)" }}
             />
           </div>
@@ -371,14 +371,14 @@ export function EmployerVisual({
                   <stop offset="0%" stopColor="#fef08a" stopOpacity="0.9" />
                   <stop offset="25%" stopColor="#ffffff" stopOpacity="1" />
                   <stop offset="55%" stopColor="#fef08a" stopOpacity="1" />
-                  <stop offset="85%" stopColor="#a7f3d0" stopOpacity="1" />
+                  <stop offset="85%" stopColor="#ffd4b0" stopOpacity="1" />
                   <stop offset="100%" stopColor="#ffffff" stopOpacity="0.9" />
                 </linearGradient>
                 <radialGradient id="empSunburst">
                   <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
                   <stop offset="28%" stopColor="#fef08a" stopOpacity="0.98" />
-                  <stop offset="56%" stopColor="#34d399" stopOpacity="0.58" />
-                  <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
+                  <stop offset="56%" stopColor="#ff7a29" stopOpacity="0.58" />
+                  <stop offset="100%" stopColor="#f05a12" stopOpacity="0" />
                 </radialGradient>
                 <filter id="empWaveGlow" x="-25%" y="-55%" width="150%" height="210%">
                   <feGaussianBlur stdDeviation="5.5" result="blur" />
@@ -389,10 +389,10 @@ export function EmployerVisual({
                 </filter>
               </defs>
 
-              {/* Soft wide outer emerald neon aura */}
+              {/* Soft wide outer solar-orange neon aura */}
               <path
                 d="M 0 64 C 46 86, 88 18, 152 24 C 200 28, 224 58, 260 48"
-                stroke="#34d399"
+                stroke="#ff7a29"
                 strokeOpacity="0.62"
                 strokeWidth="14"
                 vectorEffect="non-scaling-stroke"
@@ -424,7 +424,7 @@ export function EmployerVisual({
               <circle cx="38" cy="58" r="1.8" fill="#fef08a" opacity="0.85" />
               <circle cx="96" cy="40" r="1.5" fill="#ffffff" opacity="0.8" />
               <circle cx="132" cy="14" r="1.6" fill="#fef08a" opacity="0.75" />
-              <circle cx="188" cy="42" r="1.8" fill="#d1fae5" opacity="0.85" />
+              <circle cx="188" cy="42" r="1.8" fill="#ffe4cf" opacity="0.85" />
               <circle cx="222" cy="36" r="1.4" fill="#ffffff" opacity="0.8" />
 
               {/* 3 Warm golden-white sunburst flares traveling along the S-wave */}
@@ -457,7 +457,7 @@ export function EmployerVisual({
             {/* Warm golden floor reflection under S-wave */}
             <div
               aria-hidden
-              className="pointer-events-none -mt-1 h-7 w-32 rounded-full bg-gradient-to-b from-amber-200/45 via-emerald-300/20 to-transparent blur-[8px]"
+              className="pointer-events-none -mt-1 h-7 w-32 rounded-full bg-gradient-to-b from-amber-200/45 via-[#ff7a29]/24 to-transparent blur-[8px]"
             />
           </div>
 
@@ -470,7 +470,7 @@ export function EmployerVisual({
               {/* Glowing crystal dog-ear corner */}
               <span
                 aria-hidden
-                className="pointer-events-none absolute top-0 right-0 size-7 rounded-bl-xl bg-gradient-to-br from-white/80 via-emerald-200/60 to-transparent"
+                className="pointer-events-none absolute top-0 right-0 size-7 rounded-bl-xl bg-gradient-to-br from-white/80 via-[#ffb07a]/60 to-transparent"
               />
               {/* Crisp glowing white Folder icon */}
               <svg
@@ -483,20 +483,20 @@ export function EmployerVisual({
                   d="M6 12C6 8.686 8.686 6 12 6H24L29 12H52C55.314 12 58 14.686 58 18V40C58 43.314 55.314 46 52 46H12C8.686 46 6 43.314 6 40V12Z"
                   stroke="#ffffff"
                   strokeWidth="3.4"
-                  fill="rgba(52,211,153,0.22)"
+                  fill="rgba(255,122,41,0.24)"
                 />
               </svg>
               {/* Bright white-gold bottom-right glass edge bloom */}
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-x-3 bottom-0 h-1.5 rounded-full bg-gradient-to-r from-emerald-100/80 via-white to-amber-100 shadow-[0_0_22px_rgba(255,255,255,1),0_0_34px_rgba(110,231,183,0.95)]"
+                className="pointer-events-none absolute inset-x-3 bottom-0 h-1.5 rounded-full bg-gradient-to-r from-[#ffe4cf]/80 via-white to-amber-100 shadow-[0_0_22px_rgba(255,255,255,1),0_0_34px_rgba(255,148,77,0.95)]"
               />
             </div>
 
             {/* True specular mirror reflection of Folder bottom crystal edge on glossy floor */}
             <div
               aria-hidden
-              className="pointer-events-none mx-auto mt-3 h-9 w-36 rounded-b-2xl bg-gradient-to-b from-emerald-100/50 via-emerald-300/20 to-transparent blur-[6px]"
+              className="pointer-events-none mx-auto mt-3 h-9 w-36 rounded-b-2xl bg-gradient-to-b from-[#ffe4cf]/50 via-[#ff7a29]/24 to-transparent blur-[6px]"
               style={{ transform: "skewX(10deg) scaleY(0.85)" }}
             />
           </div>

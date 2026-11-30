@@ -84,16 +84,14 @@ export default async function CompanyBillingPage() {
       : [];
   const metaMap = new Map(metaRows.map((row) => [row.id, row]));
 
-  const buyAbunaTitle = "Kompaniya Obunasi — Tarifni tanlang";
-  const buyAbunaDesc =
-    "Faol Obuna bilan barcha nomzodlarning to'liq ismi, telefon raqami, Telegram, emaili, PDF rezyumesi, chat va AI saralash imkoniyatlari to'liq ochiladi.";
-  const variantExplainTitle = "Obunasiz va Obuna bilan farqi";
-  const variantExplainDesc =
-    "Obunasiz siz barcha nomzodlarning mutaxassisligi, ko'nikmalari, hududi va AI bahosini (%) ko'rasiz. Obuna faollashgach, barcha aloqa ma'lumotlari va PDF yuklash darhol ochiladi.";
-  const activeFallbackText = "Kompaniya Obunasi faol";
-  const freeModeTitle = "Platforma barcha imkoniyatlari vaqtincha BEPUL";
-  const freeModeDesc =
-    "Hozirgi bosqichda kompaniyalar uchun nomzodlar kontaktlari, PDF rezyumelar, chat va AI saralash to'liq bepul ochiq. To'lov qilish shart emas.";
+  const tCompany = await getTranslations("Company");
+  const buyAbunaTitle = tCompany("billingChoosePlan");
+  const buyAbunaDesc = tCompany("billingActiveDesc");
+  const variantExplainTitle = tCompany("subscribeCtaTitle");
+  const variantExplainDesc = tCompany("billingInactiveDesc");
+  const activeFallbackText = tCompany("subscriptionActiveSimple");
+  const freeModeTitle = tCompany("billingFreeModeTitle");
+  const freeModeDesc = tCompany("billingFreeModeDesc");
 
   return (
     <div className="page-x font-ui max-w-4xl space-y-6 py-8 sm:py-12">

@@ -21,11 +21,12 @@ export default async function CompanyStudentCvPage({
 }: {
   params: Promise<{ cvId: string }>;
 }) {
-  const { company } = await requireCompanyPage();
+  const { company, locale } = await requireCompanyPage();
   const t = await getTranslations("Candidate");
   const tStudents = await getTranslations("CompanyStudents");
   const tStatus = await getTranslations("Company.status");
   const tErrors = await getTranslations("Errors");
+  const tCompany = await getTranslations("Company");
   const { cvId } = await params;
 
   const backLink = (
@@ -97,16 +98,47 @@ export default async function CompanyStudentCvPage({
   await db.cvView.create({ data: { cvId: cv.id, companyId: company.id } });
   const labels = await getCvDocumentLabels(cv.language);
 
+  const cLang =
+    locale === "kk" || locale === "ru" || locale === "en" ? locale : "uz";
+  const cvLockCopy = {
+    kk: {
+      mukammal: (s: number) => `🌟 Múkammal CV (${s}%)`,
+      aiScore: (s: number) => `📄 AI bahası: ${s}%`,
+      lockedTitle: "🔒 Talabannıń F.I.Sh, kontaktleri hám PDF rezyumesi qulıplanǵan",
+      lockedDesc:
+        "Kompaniya abunasın belsendiriń — bul hám basqa barlıq talabanlardıń telefon nomeri, Telegram, emaili, PDF hújjeti hám chat dárhal ashıladı.",
+    },
+    uz: {
+      mukammal: (s: number) => `🌟 Mukammal CV (${s}%)`,
+      aiScore: (s: number) => `📄 AI bahosi: ${s}%`,
+      lockedTitle: "🔒 Nomzodning F.I.Sh, kontaktlari va PDF rezyumesi qulflangan",
+      lockedDesc:
+        "Kompaniya obunasini faollashtiring — ushbu va boshqa barcha nomzodlarning telefon raqami, Telegram, emaili, PDF hujjati hamda chat darhol ochiladi.",
+    },
+    ru: {
+      mukammal: (s: number) => `🌟 Отличное CV (${s}%)`,
+      aiScore: (s: number) => `📄 AI-оценка: ${s}%`,
+      lockedTitle: "🔒 ФИО, контакты и PDF-резюме кандидата скрыты",
+      lockedDesc:
+        "Активируйте подписку компании — телефон, Telegram, email, PDF-файл и чат этого и всех остальных кандидатов откроются сразу.",
+    },
+    en: {
+      mukammal: (s: number) => `🌟 Top CV (${s}%)`,
+      aiScore: (s: number) => `📄 AI Score: ${s}%`,
+      lockedTitle: "🔒 Candidate name, contacts and PDF resume are locked",
+      lockedDesc:
+        "Activate a company subscription to immediately unlock phone, Telegram, email, PDF download, and direct chat for all candidates.",
+    },
+  }[cLang];
+
   const mukammalBadge = quality
     ? quality.isMukammal
-      ? `🌟 Mukammal CV (${quality.score}%)`
-      : `📄 AI bahosi: ${quality.score}%`
+      ? cvLockCopy.mukammal(quality.score)
+      : cvLockCopy.aiScore(quality.score)
     : null;
-  const lockedPdfLabel = "🔓 Obuna sotib olish (14 900 so'm)";
-  const lockedBannerTitle =
-    "🔒 Nomzodning F.I.Sh, kontaktlari va PDF rezyumesi qulflangan";
-  const lockedBannerDesc =
-    "Kompaniya obunasini faollashtiring — ushbu va boshqa barcha nomzodlarning telefon raqami, Telegram, emaili, PDF hujjati hamda chat darhol ochiladi.";
+  const lockedPdfLabel = tCompany("buySubBtn");
+  const lockedBannerTitle = cvLockCopy.lockedTitle;
+  const lockedBannerDesc = cvLockCopy.lockedDesc;
 
   return (
     <div className="page-x font-ui max-w-4xl space-y-6 py-8 sm:py-12">

@@ -38,22 +38,51 @@ export default async function StudentCvPreviewPage({
     }).catch(() => null),
   ]);
 
+  const previewCopy = {
+    kk: {
+      lockedBadge: "🔒 PDF hám skrinshot tólemnen soń ashıladı",
+      payTitle: "CVdi belsendiriw hám taza PDF / DOCX júklep alıw (5 000 sum)",
+      payDesc: "Tólem tastıyıqlanǵannan soń skrinshot sheklewi avtomat óshiriledi hám taza PDF / Word (.docx) hújjetleri ashıladı.",
+      skillFit: (m: number, tot: number) => `Kásip talaplarına sáykesligi: ${m} / ${tot}`,
+      develop: "Rawajlandırıw kerek (tek sizge kórinedi)",
+    },
+    uz: {
+      lockedBadge: "🔒 PDF va skrinshot to'lovdan so'ng ochiladi",
+      payTitle: "CV ni faollashtirish va toza PDF / DOCX yuklab olish (5 000 so'm)",
+      payDesc: "To'lov tasdiqlangach, skrinshot va ekran yozib olish cheklovi avtomatik o'chadi hamda toza PDF va Word (.docx) hujjatlar ochiladi.",
+      skillFit: (m: number, tot: number) => `Kasb talablariga mosligi: ${m} / ${tot}`,
+      develop: "Rivojlantirish kerak (faqat sizga ko'rinadi)",
+    },
+    ru: {
+      lockedBadge: "🔒 PDF и скриншоты откроются после оплаты",
+      payTitle: "Активировать CV и скачать чистый PDF / DOCX (5 000 сум)",
+      payDesc: "После подтверждения оплаты защита от скриншотов снимется и откроется скачивание PDF и Word (.docx).",
+      skillFit: (m: number, tot: number) => `Соответствие требованиям профессии: ${m} / ${tot}`,
+      develop: "Стоит развить (видно только вам)",
+    },
+    en: {
+      lockedBadge: "🔒 PDF and screenshots unlock after payment",
+      payTitle: "Activate CV and download clean PDF / DOCX (5,000 UZS)",
+      payDesc: "Once payment is approved, screenshot protection is lifted and clean PDF & Word (.docx) downloads unlock.",
+      skillFit: (m: number, tot: number) => `Profession skill match: ${m} / ${tot}`,
+      develop: "Skills to develop (visible only to you)",
+    },
+  }[lang];
+
   const backHref = `/student/cv?cvId=${encodeURIComponent(cv.id)}`;
   const pdfHref = `/api/cv/me/pdf?cvId=${encodeURIComponent(cv.id)}`;
   const docxHref = `/api/cv/me/docx?cvId=${encodeURIComponent(cv.id)}`;
   const docxLabel = "Word (.docx)";
-  const lockedBadgeLabel = "🔒 PDF va skrinshot to'lovdan so'ng ochiladi";
-  const payTitle =
-    "CV ni faollashtirish va toza PDF / DOCX yuklab olish (5 000 so'm)";
-  const payDesc =
-    "To'lov tasdiqlangach, skrinshot va ekran yozib olish cheklovi avtomatik o'chadi hamda toza PDF va Word (.docx) hujjatlar ochiladi.";
+  const lockedBadgeLabel = previewCopy.lockedBadge;
+  const payTitle = previewCopy.payTitle;
+  const payDesc = previewCopy.payDesc;
   const skillFitHeading = skillFit
-    ? `Kasb talablariga mosligi: ${skillFit.matchedCount} / ${skillFit.totalCount}`
+    ? previewCopy.skillFit(skillFit.matchedCount, skillFit.totalCount)
     : null;
   const skillFitRatio = skillFit
     ? `${skillFit.matchedCount} / ${skillFit.totalCount}`
     : "";
-  const developHeading = "Rivojlantirish kerak (faqat sizga ko'rinadi)";
+  const developHeading = previewCopy.develop;
 
   return (
     <div className="mx-auto max-w-4xl space-y-5 px-4 py-8">

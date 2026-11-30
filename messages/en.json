@@ -566,7 +566,23 @@
       "amount": "Amount",
       "status": "Status",
       "date": "Date"
-    }
+    },
+    "studentsLink": "Candidate Database (CVs)",
+    "statsLink": "Statistics",
+    "freeAccessBanner": "All features are temporarily FREE (open access)",
+    "freeAccessShort": "All features temporarily FREE",
+    "subscriptionActiveSimple": "Company subscription is active",
+    "subscribeCtaTitle": "Subscribe to unlock candidate contacts and PDF resumes",
+    "subscribeCtaDesc": "Without a subscription you can view specialties, skills, and AI scores (%). With a plan (from 14,900 UZS), phone, Telegram, email, PDF download, and chat unlock fully.",
+    "allPlansLink": "All plans →",
+    "buySubBtn": "🔓 Get Subscription (14,900 UZS)",
+    "extendSubBtn": "✨ Extend Subscription",
+    "billingMetaTitle": "Company Subscription",
+    "billingChoosePlan": "Company Subscription — Choose a Plan",
+    "billingFreeModeTitle": "All platform features are temporarily FREE",
+    "billingFreeModeDesc": "During the current launch phase, candidate contacts, PDF resumes, chat, and AI matching are completely free for companies.",
+    "billingActiveDesc": "With an active subscription, full candidate contacts, PDF resumes, and direct chat are unlocked.",
+    "billingInactiveDesc": "Without a plan you can view specialties, skills, and AI scores. Pick a plan to unlock contacts and PDF resumes."
   },
   "Vacancies": {
     "title": "Vacancies",
@@ -853,9 +869,9 @@
     }
   },
   "Theme": {
-    "label": "Rejim",
-    "toDark": "Tungi rejimga oʻtish",
-    "toLight": "Kunduzgi rejimga oʻtish"
+    "label": "Theme",
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode"
   },
   "DesignSystem": {
     "metaTitle": "Design system · CANDIDATOR",
@@ -902,7 +918,7 @@
       "h3": "UI/UX design",
       "lead": "The AI assistant prepares your CV and finds vacancies that fit you.",
       "body": "Connect with employers in Tashkent, Samarkand, Bukhara, Andijan, Namangan and Fergana.",
-      "caption": "Salary: from 5 000 000 soʻm · Phone: +998 97 594 11 19"
+      "caption": "Salary: from 5,000,000 UZS · Phone: +998 97 594 11 19"
     },
     "shape": {
       "title": "Shape, shadow and spacing",
@@ -947,7 +963,7 @@
       "emailLabel": "Email",
       "emailError": "Enter a valid email address.",
       "salaryLabel": "Expected salary",
-      "salaryPlaceholder": "5 000 000 soʻm",
+      "salaryPlaceholder": "5,000,000 UZS",
       "aboutLabel": "About you",
       "aboutPlaceholder": "Describe your experience and skills",
       "remote": "Remote work",
@@ -1110,7 +1126,7 @@
       "slide2Desc": "Pick the field that fits your expertise and explore active hiring companies.",
       "ind1": "Education & Mentoring",
       "ind1Sub": "Teachers, mentors, tutors, trainers",
-      "ind1Q": "o'qituvchi",
+      "ind1Q": "teacher",
       "ind2": "Finance, Banking & Accounting",
       "ind2Sub": "Accountants, analysts, banking specialists",
       "ind2Q": "finance",
@@ -1509,7 +1525,7 @@
       "progressCta": "Complete profile"
     },
     "match": "{value}% match",
-    "salary": "{from} – {to} soʻm",
+    "salary": "{from} – {to} UZS",
     "experience": "{years} yrs experience",
     "cities": {
       "tashkent": "Tashkent",
@@ -1642,7 +1658,7 @@
         "summary": "Sample: “UI/UX designer with 3 years of experience. I work from user research to prototype on mobile apps and web services, with hands-on Figma, design systems and user testing.” Adapt the text to your own experience.",
         "skills": "Core UI/UX designer skills: Figma, user research, wireframes and prototypes, design systems, accessibility basics, understanding HTML/CSS. Add a small project example for each in your resume.",
         "interview": "Plan: study the company's product, practise explaining your two best projects in 3 minutes, prepare an answer to “why this solution?”, and write down two questions to ask at the end.",
-        "describe": "Structure: 1) short intro (team and product); 2) responsibilities (4–5 points); 3) requirements, with must-haves and nice-to-haves separate; 4) conditions and salary range in soʻm; 5) how to apply. Showing a salary range increases applications.",
+        "describe": "Structure: 1) short intro (team and product); 2) responsibilities (4–5 points); 3) requirements, with must-haves and nice-to-haves separate; 4) conditions and salary range in UZS; 5) how to apply. Showing a salary range increases applications.",
         "screen": "First filter by must-have requirements, then review candidates with a match above 75%. Score each candidate 1–5 on the same three criteria: experience, portfolio, communication.",
         "questions": "1) What hard problem did you solve on your last project? 2) How do you choose a state management approach? 3) How do you measure and improve page speed? 4) How do you check accessibility? 5) What do you look for in code review?",
         "salary": "This is a demo answer: real market data is not connected yet. To set a range, compare experience level, job type and ranges in similar vacancies. TODO: real data.",
@@ -2344,7 +2360,14 @@
     "reviewIntro": "Review all details before publishing your vacancy.",
     "reviewEditBtn": "Edit",
     "currencySom": "UZS",
-    "salaryNegotiable": "Negotiable"
+    "salaryNegotiable": "Negotiable",
+    "skillTemplateAdded": "Template skills added",
+    "skillTemplateAlreadyAll": "All 6 skills are already in the list.",
+    "skillTemplateError": "Failed to load template skills.",
+    "skillTemplateHeading": "Profession skill template (6 skills)",
+    "skillTemplateHint": "Add the 6 essential skills for the selected profession in one click.",
+    "skillTemplateApplyBtn": "Apply template",
+    "skillTemplateApplyingBtn": "Applying..."
   },
   "CvStudio": {
     "heroTitle": "Build Your CV",

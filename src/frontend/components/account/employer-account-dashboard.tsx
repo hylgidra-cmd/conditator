@@ -103,6 +103,7 @@ export function EmployerAccountDashboard({
   recentMessages,
 }: EmployerAccountDashboardProps) {
   const t = useTranslations("EmployerAccount");
+  const tCompany = useTranslations("Company");
   const router = useRouter();
 
   const [company, setCompany] = useState<EmployerCompanyState>(initialCompany);
@@ -1634,7 +1635,7 @@ export function EmployerAccountDashboard({
                       </svg>
                       <span>
                         {FREE_ACCESS_MODE
-                          ? "Barcha imkoniyatlar vaqtincha BEPUL"
+                          ? tCompany("freeAccessShort")
                           : subscription.active && subscription.expiresLabel
                             ? t("subscriptionCard.expires", {
                                 date: subscription.expiresLabel,

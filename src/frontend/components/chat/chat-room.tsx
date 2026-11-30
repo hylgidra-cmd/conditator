@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useLocale } from "next-intl";
 import { getJson, postJson } from "@/backend/client/api";
 import { formatDateTime } from "@/backend/format-date";
 import { COMPANY_SUBSCRIPTION_PLANS } from "@/backend/payment/plans";
@@ -78,6 +79,225 @@ type Props = {
   studentCvs?: StudentCvOption[];
 };
 
+const CHAT_COPY = {
+  kk: {
+    emptyTitle: "Házirshe sáwbetler joq",
+    emptyStudent: "Vakansiyalarǵa arza tapsırǵanıńızda jumıs beriwshiler menen usı jerde sáwbetlesiw múmkin.",
+    emptyCompany: "Talabanlar arzaları boyınsha sáwbetler usı bólimde saqlanadı.",
+    emptyAdmin: "Paydalanıwshılar hám kompaniyalar múrájatları usı jerde kórinedi.",
+    threadsTitle: "Sáwbetler",
+    searchPlaceholder: "Izlew...",
+    supportTitle: "Qollap-quwatlaw xızmeti",
+    companyBadge: "Kompaniya",
+    studentBadge: "Student",
+    adminSupportBadge: "Admin járdemi",
+    candidateFallback: "Talaban",
+    userFallback: "Paydalanıwşı",
+    supportHint: "Chek súwreti hám sorawlarıńızdı usı jerde jiberiń",
+    vacancyPrefix: "Vakansiya:",
+    sendReceiptBtn: "💳 Tólem chekin jiberiw",
+    sendReceiptBtnFull: "💳 Tólem chekin (súwret) jiberiw",
+    reportBtn: "Shaǵım",
+    reportTitleTooltip: "Norásmiy háreket boyınsha shaǵım jiberiw",
+    emptySupportPrompt: "Sorawıńızdı jazıń, súwret biriktiriń yamasa tólem cheki súwretin jiberiń.",
+    emptyDirectPrompt: "Sorawıńız yamasa xabarıńızdı tómende jazıp jiberiń.",
+    oneMsgBlockedBanner: "Siz arza hám birinshi xabarıńızdı jiberdińiz. Spamnan qorǵaw qaǵıydasına kóre, kompaniya juwap beriwin kútiń.",
+    attachImageTitle: "Súwret biriktiriw",
+    waitCompanyPlaceholder: "Kompaniya juwap beriwin kútiń...",
+    supportInputPlaceholder: "Xabar jazıń yamasa súwret jiberiń...",
+    directInputPlaceholder: "Xabar jazıń...",
+    sendBtn: "Jiberiw",
+    receiptModalTitle: "💳 Tólem chekin jiberiw",
+    receiptStudentDesc: "Xızmet túrin tańlań, chek súwretin júkleń — admin tastıyıqlawı menen dárhal belsendi boladı.",
+    receiptCompanyDesc: "Kompaniya abuna tarifin tańlań, chek súwretin júkleń — admin tastıyıqlawı menen barlıq CV kontaktleri ashıladı.",
+    cvActivation: "📄 CV belsendiriw",
+    weeklyPass: "🚀 7 kúnlik arza",
+    price5k: "5 000 sum",
+    whichCvLabel: "Qaysı CV ushın tólem qılıp atırsız?",
+    myCvFallback: "Meniń rezyumem",
+    paidTag: "(Tólengen)",
+    unpaidTag: "(Tólenbegen)",
+    daysUnit: "kún",
+    currencyUnit: "sum",
+    reportModalTitle: "Shaǵım etiw",
+    reportModalDesc: "Orınsız xabarlar yamasa aldawshılıq boyınsha administratorǵa shaǵım jiberiń.",
+    reportSent: "Shaǵımıńız qabıl etildi. Administratorlar kórip shıǵadı.",
+    reasonLabel: "Sebep:",
+    chooseReason: "Sebepti tańlań",
+    reasonSpam: "Spam yamasa reklama",
+    reasonInappropriate: "Orınsız sózler",
+    reasonFraud: "Aldawshılıq gúmanı",
+    reasonOther: "Basqa sebep",
+    detailsLabel: "Tolıq túsinik:",
+    detailsPlaceholder: "Jaǵday haqqında qısqasha maǵlıwmat...",
+    cancel: "Biykar etiw",
+    sending: "Jiberilmekte...",
+    submitReport: "Shaǵım jiberiw",
+  },
+  uz: {
+    emptyTitle: "Hozircha suhbatlar mavjud emas",
+    emptyStudent: "Vakansiyalarga ariza topshirganingizda ish beruvchilar bilan ushbu yerda muloqot qilishingiz mumkin.",
+    emptyCompany: "Nomzodlar arizalari bo'yicha muloqotlar ushbu bo'limda saqlanadi.",
+    emptyAdmin: "Foydalanuvchilar va kompaniyalar murojaatlari ushbu yerda ko'rinadi.",
+    threadsTitle: "Suhbatlar",
+    searchPlaceholder: "Qidirish...",
+    supportTitle: "Qo'llab-quvvatlash xizmati",
+    companyBadge: "Kompaniya",
+    studentBadge: "Talaba",
+    adminSupportBadge: "Admin yordam",
+    candidateFallback: "Nomzod",
+    userFallback: "Foydalanuvchi",
+    supportHint: "Chek rasmi va savollarni shu yerda yuboring",
+    vacancyPrefix: "Vakansiya:",
+    sendReceiptBtn: "💳 To'lov cheki yuborish",
+    sendReceiptBtnFull: "💳 To'lov chekini (rasm) yuborish",
+    reportBtn: "Shikoyat",
+    reportTitleTooltip: "Noo'rin xatti-harakat bo'yicha shikoyat yuborish",
+    emptySupportPrompt: "Savolingizni yozing, rasm biriktiring yoki to'lov cheki rasmini yuboring.",
+    emptyDirectPrompt: "Savolingiz yoki murojaatingizni quyida yozib yuboring.",
+    oneMsgBlockedBanner: "Siz ariza va birinchi xabaringizni yubordingiz. Spamdan himoya qoidasiga ko'ra, kompaniya javob berishini kuting.",
+    attachImageTitle: "Rasm biriktirish",
+    waitCompanyPlaceholder: "Kompaniya javob berishini kuting...",
+    supportInputPlaceholder: "Xabar yozing yoki rasm yuboring...",
+    directInputPlaceholder: "Xabar yozing...",
+    sendBtn: "Yuborish",
+    receiptModalTitle: "💳 To'lov chekini yuborish",
+    receiptStudentDesc: "Xizmat turini tanlang, chek rasmini yuklang — admin tasdiqlashi bilan darhol faollashadi.",
+    receiptCompanyDesc: "Kompaniya obuna tarifini tanlang, chek rasmini yuklang — admin tasdiqlashi bilan barcha CV kontaktlari va PDF lar ochiladi.",
+    cvActivation: "📄 CV faollashtirish",
+    weeklyPass: "🚀 7 kunlik ariza",
+    price5k: "5 000 so'm",
+    whichCvLabel: "Qaysi CV uchun to'lov qilyapsiz?",
+    myCvFallback: "Mening rezyumem",
+    paidTag: "(To'langan)",
+    unpaidTag: "(To'lanmagan)",
+    daysUnit: "kun",
+    currencyUnit: "so'm",
+    reportModalTitle: "Shikoyat qilish",
+    reportModalDesc: "Noo'rin xabarlar yoki firibgarlik holati bo'yicha administratorga shikoyat yuboring.",
+    reportSent: "Shikoyatingiz qabul qilindi. Administratorlar ko'rib chiqadi.",
+    reasonLabel: "Sabab:",
+    chooseReason: "Sababni tanlang",
+    reasonSpam: "Spam yoki reklama",
+    reasonInappropriate: "Noo'rin so'zlar",
+    reasonFraud: "Firibgarlik shubhasi",
+    reasonOther: "Boshqa sabab",
+    detailsLabel: "Batafsil izoh:",
+    detailsPlaceholder: "Vaziyat haqida qisqacha ma'lumot...",
+    cancel: "Bekor qilish",
+    sending: "Yuborilmoqda...",
+    submitReport: "Shikoyat yuborish",
+  },
+  ru: {
+    emptyTitle: "Пока нет диалогов",
+    emptyStudent: "После отклика на вакансию здесь появится переписка с работодателями.",
+    emptyCompany: "Здесь сохраняются диалоги по откликам кандидатов.",
+    emptyAdmin: "Здесь отображаются обращения пользователей и компаний.",
+    threadsTitle: "Диалоги",
+    searchPlaceholder: "Поиск...",
+    supportTitle: "Служба поддержки",
+    companyBadge: "Компания",
+    studentBadge: "Студент",
+    adminSupportBadge: "Поддержка",
+    candidateFallback: "Кандидат",
+    userFallback: "Пользователь",
+    supportHint: "Отправляйте сюда чеки оплаты и ваши вопросы",
+    vacancyPrefix: "Вакансия:",
+    sendReceiptBtn: "💳 Отправить чек",
+    sendReceiptBtnFull: "💳 Отправить чек оплаты (фото)",
+    reportBtn: "Жалоба",
+    reportTitleTooltip: "Отправить жалобу на нарушение",
+    emptySupportPrompt: "Напишите ваш вопрос, прикрепите изображение или чек оплаты.",
+    emptyDirectPrompt: "Напишите ваше сообщение ниже.",
+    oneMsgBlockedBanner: "Вы отправили отклик и первое сообщение. Для защиты от спама дождитесь ответа компании.",
+    attachImageTitle: "Прикрепить фото",
+    waitCompanyPlaceholder: "Дождитесь ответа компании...",
+    supportInputPlaceholder: "Напишите сообщение или отправьте фото...",
+    directInputPlaceholder: "Напишите сообщение...",
+    sendBtn: "Отправить",
+    receiptModalTitle: "💳 Отправка чека оплаты",
+    receiptStudentDesc: "Выберите услугу и загрузите фото чека — доступ откроется сразу после проверки администратором.",
+    receiptCompanyDesc: "Выберите тариф подписки и загрузите чек — после подтверждения откроются контакты и PDF всех кандидатов.",
+    cvActivation: "📄 Активация CV",
+    weeklyPass: "🚀 7-дневный доступ",
+    price5k: "5 000 сум",
+    whichCvLabel: "За какое резюме вы оплачиваете?",
+    myCvFallback: "Моё резюме",
+    paidTag: "(Оплачено)",
+    unpaidTag: "(Не оплачено)",
+    daysUnit: "дн.",
+    currencyUnit: "сум",
+    reportModalTitle: "Пожаловаться",
+    reportModalDesc: "Сообщите администратору о спаме, оскорблениях или подозрении на мошенничество.",
+    reportSent: "Жалоба принята. Администраторы рассмотрят обращение.",
+    reasonLabel: "Причина:",
+    chooseReason: "Выберите причину",
+    reasonSpam: "Спам или реклама",
+    reasonInappropriate: "Неуместные сообщения",
+    reasonFraud: "Подозрение на мошенничество",
+    reasonOther: "Другая причина",
+    detailsLabel: "Подробности:",
+    detailsPlaceholder: "Кратко опишите ситуацию...",
+    cancel: "Отмена",
+    sending: "Отправка...",
+    submitReport: "Отправить жалобу",
+  },
+  en: {
+    emptyTitle: "No conversations yet",
+    emptyStudent: "When you apply for vacancies, your messages with employers will appear here.",
+    emptyCompany: "Conversations with applicants will appear here.",
+    emptyAdmin: "User and company support requests appear here.",
+    threadsTitle: "Messages",
+    searchPlaceholder: "Search...",
+    supportTitle: "Support Center",
+    companyBadge: "Company",
+    studentBadge: "Student",
+    adminSupportBadge: "Support",
+    candidateFallback: "Candidate",
+    userFallback: "User",
+    supportHint: "Send payment receipts and questions here",
+    vacancyPrefix: "Vacancy:",
+    sendReceiptBtn: "💳 Send receipt",
+    sendReceiptBtnFull: "💳 Upload payment receipt",
+    reportBtn: "Report",
+    reportTitleTooltip: "Report inappropriate behavior",
+    emptySupportPrompt: "Write your question, attach an image, or upload a payment receipt.",
+    emptyDirectPrompt: "Write your message below.",
+    oneMsgBlockedBanner: "You sent your application and first message. To prevent spam, please wait for the company to reply.",
+    attachImageTitle: "Attach image",
+    waitCompanyPlaceholder: "Waiting for company reply...",
+    supportInputPlaceholder: "Write a message or attach an image...",
+    directInputPlaceholder: "Write a message...",
+    sendBtn: "Send",
+    receiptModalTitle: "💳 Upload Payment Receipt",
+    receiptStudentDesc: "Select a service and upload the receipt screenshot — it activates as soon as an admin approves.",
+    receiptCompanyDesc: "Select a company plan and upload the receipt — all CV contacts and PDFs unlock upon approval.",
+    cvActivation: "📄 Activate CV",
+    weeklyPass: "🚀 7-day apply pass",
+    price5k: "5,000 UZS",
+    whichCvLabel: "Which CV are you activating?",
+    myCvFallback: "My Resume",
+    paidTag: "(Paid)",
+    unpaidTag: "(Unpaid)",
+    daysUnit: "days",
+    currencyUnit: "UZS",
+    reportModalTitle: "Submit a Report",
+    reportModalDesc: "Report spam, inappropriate language, or suspected fraud to our administrators.",
+    reportSent: "Your report has been submitted. Our team will review it.",
+    reasonLabel: "Reason:",
+    chooseReason: "Select a reason",
+    reasonSpam: "Spam or advertising",
+    reasonInappropriate: "Inappropriate language",
+    reasonFraud: "Suspected fraud",
+    reasonOther: "Other",
+    detailsLabel: "Details:",
+    detailsPlaceholder: "Briefly describe what happened...",
+    cancel: "Cancel",
+    sending: "Sending...",
+    submitReport: "Submit report",
+  },
+} as const;
+
 export function ChatRoom({
   initialConversations,
   initialSupportThreads = [],
@@ -87,6 +307,12 @@ export function ChatRoom({
   supportOnly = false,
   studentCvs = [],
 }: Props) {
+  const rawLocale = useLocale();
+  const cLang =
+    rawLocale === "kk" || rawLocale === "ru" || rawLocale === "en"
+      ? rawLocale
+      : "uz";
+  const ct = CHAT_COPY[cLang];
   const [conversations, setConversations] = useState(initialConversations);
   const [supportThreads, setSupportThreads] = useState(initialSupportThreads);
   const [searchQuery, setSearchQuery] = useState("");
@@ -461,15 +687,13 @@ export function ChatRoom({
         <div className="bg-primary-soft text-primary-text mx-auto flex h-14 w-14 items-center justify-center rounded-2xl">
           <MessageIcon size={24} />
         </div>
-        <h3 className="text-text mt-4 text-xl font-bold">
-          Hozircha suhbatlar mavjud emas
-        </h3>
+        <h3 className="text-text mt-4 text-xl font-bold">{ct.emptyTitle}</h3>
         <p className="text-subtle mx-auto mt-1.5 max-w-md text-sm">
           {currentUserRole === "STUDENT"
-            ? "Vakansiyalarga ariza topshirganingizda ish beruvchilar bilan ushbu yerda muloqot qilishingiz mumkin."
+            ? ct.emptyStudent
             : currentUserRole === "COMPANY"
-              ? "Nomzodlar arizalari bo'yicha muloqotlar ushbu bo'limda saqlanadi."
-              : "Foydalanuvchilar va kompaniyalar murojaatlari ushbu yerda ko'rinadi."}
+              ? ct.emptyCompany
+              : ct.emptyAdmin}
         </p>
       </div>
     );
@@ -493,7 +717,7 @@ export function ChatRoom({
           <div className="flex items-center justify-between px-1">
             <h3 className="text-text flex items-center gap-2 text-base font-extrabold">
               <MessageIcon size={18} className="text-primary-text" />
-              Suhbatlar
+              {ct.threadsTitle}
             </h3>
             <span className="bg-primary-soft text-primary-text rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums">
               {supportThreads.length + conversations.length}
@@ -509,7 +733,7 @@ export function ChatRoom({
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Qidirish..."
+              placeholder={ct.searchPlaceholder}
               className="border-line bg-canvas text-text placeholder:text-subtle focus:border-primary w-full rounded-xl border py-2 pr-3 pl-8 text-xs outline-none transition-colors"
             />
           </div>
@@ -524,13 +748,13 @@ export function ChatRoom({
                   ? st.user.role === "COMPANY"
                     ? st.user.companyName || st.user.email
                     : st.user.email
-                  : "Qo'llab-quvvatlash xizmati";
+                  : ct.supportTitle;
               const badge =
                 currentUserRole === "ADMIN"
                   ? st.user.role === "COMPANY"
-                    ? "Kompaniya"
-                    : "Talaba"
-                  : "Admin yordam";
+                    ? ct.companyBadge
+                    : ct.studentBadge
+                  : ct.adminSupportBadge;
               return (
                 <button
                   key={key}
@@ -585,8 +809,8 @@ export function ChatRoom({
                   <div className="flex items-center justify-between gap-2">
                     <h4 className="text-text truncate text-sm font-bold">
                       {currentUserRole === "STUDENT"
-                        ? (c.company.name ?? "Kompaniya")
-                        : (c.studentName ?? "Nomzod")}
+                        ? (c.company.name ?? ct.companyBadge)
+                        : (c.studentName ?? ct.candidateFallback)}
                     </h4>
                     <span className="text-subtle shrink-0 text-[10px]">
                       {formatDateTime(new Date(c.updatedAt))}
@@ -631,21 +855,21 @@ export function ChatRoom({
               <h3 className="text-text truncate text-sm font-extrabold sm:text-base">
                 {isSupportActive
                   ? currentUserRole === "ADMIN"
-                    ? `${activeSupport?.user.companyName || activeSupport?.user.email || "Foydalanuvchi"}`
-                    : "Qo'llab-quvvatlash xizmati"
+                    ? `${activeSupport?.user.companyName || activeSupport?.user.email || ct.userFallback}`
+                    : ct.supportTitle
                   : currentUserRole === "STUDENT"
-                    ? (activeConv?.company.name ?? "Kompaniya")
-                    : (activeConv?.studentName ?? "Nomzod")}
+                    ? (activeConv?.company.name ?? ct.companyBadge)
+                    : (activeConv?.studentName ?? ct.candidateFallback)}
               </h3>
               {isSupportActive ? (
                 <p className="text-subtle truncate text-[11px] font-medium sm:text-xs">
                   {currentUserRole === "ADMIN"
-                    ? `${activeSupport?.user.role === "COMPANY" ? "Kompaniya" : "Talaba"} · ${activeSupport?.user.email ?? ""}`
-                    : "Chek rasmi va savollarni shu yerda yuboring"}
+                    ? `${activeSupport?.user.role === "COMPANY" ? ct.companyBadge : ct.studentBadge} · ${activeSupport?.user.email ?? ""}`
+                    : ct.supportHint}
                 </p>
               ) : activeConv?.vacancy ? (
                 <p className="text-subtle truncate text-xs font-medium">
-                  Vakansiya: {activeConv.vacancy.title}
+                  {ct.vacancyPrefix} {activeConv.vacancy.title}
                 </p>
               ) : null}
             </div>
@@ -655,18 +879,18 @@ export function ChatRoom({
             <button
               type="button"
               onClick={() => setShowReceiptModal(true)}
-              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-xs transition-all hover:brightness-105 active:scale-95 sm:px-3.5 sm:py-2 sm:text-xs"
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#ff7a29] to-[#f05a12] px-3 py-1.5 text-[11px] font-extrabold text-white shadow-xs transition-all hover:brightness-105 active:scale-95 sm:px-3.5 sm:py-2 sm:text-xs"
             >
-              <span>{"💳 To'lov cheki yuborish"}</span>
+              <span>{ct.sendReceiptBtn}</span>
             </button>
           ) : !isSupportActive ? (
             <button
               type="button"
               onClick={() => setShowReportModal(true)}
               className="text-subtle hover:bg-danger-soft hover:text-danger shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors"
-              title="Noo'rin xatti-harakat bo'yicha shikoyat yuborish"
+              title={ct.reportTitleTooltip}
             >
-              Shikoyat
+              {ct.reportBtn}
             </button>
           ) : null}
         </div>
@@ -677,16 +901,16 @@ export function ChatRoom({
             <div className="text-subtle flex h-full flex-col items-center justify-center gap-3 px-4 text-center text-sm">
               <p>
                 {isSupportActive && currentUserRole !== "ADMIN"
-                  ? "Savolingizni yozing, rasm biriktiring yoki to'lov cheki rasmini yuboring."
-                  : "Savolingiz yoki murojaatingizni quyida yozib yuboring."}
+                  ? ct.emptySupportPrompt
+                  : ct.emptyDirectPrompt}
               </p>
               {isSupportActive && currentUserRole !== "ADMIN" ? (
                 <button
                   type="button"
                   onClick={() => setShowReceiptModal(true)}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-gradient-to-r from-[#ff7a29] to-[#f05a12] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm"
                 >
-                  <span>{"💳 To'lov chekini (rasm) yuborish"}</span>
+                  <span>{ct.sendReceiptBtnFull}</span>
                 </button>
               ) : null}
             </div>
@@ -787,8 +1011,7 @@ export function ChatRoom({
         {/* 1-message rule banner for student */}
         {isOneMessageRuleBlocked && (
           <div className="border-line bg-warning-soft text-warning border-t p-3 text-center text-xs font-semibold">
-            Siz ariza va birinchi xabaringizni yubordingiz. Spamdan himoya
-            qoidasiga ko&apos;ra, kompaniya javob berishini kuting.
+            {ct.oneMsgBlockedBanner}
           </div>
         )}
 
@@ -832,7 +1055,7 @@ export function ChatRoom({
             {isSupportActive ? (
               <label
                 className="border-line bg-canvas text-text hover:border-primary hover:text-primary-text inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-2xl border text-base transition-colors"
-                title="Rasm biriktirish"
+                title={ct.attachImageTitle}
               >
                 <span>{attachingImage ? "…" : "📷"}</span>
                 <input
@@ -852,10 +1075,10 @@ export function ChatRoom({
               onChange={(e) => setText(e.target.value)}
               placeholder={
                 isOneMessageRuleBlocked
-                  ? "Kompaniya javob berishini kuting..."
+                  ? ct.waitCompanyPlaceholder
                   : isSupportActive
-                    ? "Xabar yozing yoki rasm yuboring..."
-                    : "Xabar yozing..."
+                    ? ct.supportInputPlaceholder
+                    : ct.directInputPlaceholder
               }
               className="border-line bg-canvas text-text placeholder:text-subtle focus:border-primary min-w-0 flex-1 rounded-2xl border px-3.5 py-2.5 text-sm outline-none transition-colors disabled:opacity-60 sm:px-4"
             />
@@ -868,10 +1091,10 @@ export function ChatRoom({
                 (!text.trim() && !(isSupportActive && attachedImage))
               }
               className="bg-primary text-on-primary shadow-primary hover:bg-primary-hover inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-2xl px-3.5 text-sm font-bold transition-all active:scale-[0.98] disabled:opacity-50 sm:px-5"
-              aria-label="Yuborish"
+              aria-label={ct.sendBtn}
             >
               <SendIcon size={15} />
-              <span className="hidden sm:inline">Yuborish</span>
+              <span className="hidden sm:inline">{ct.sendBtn}</span>
             </button>
           </div>
         </form>
@@ -889,12 +1112,12 @@ export function ChatRoom({
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="text-base font-black sm:text-lg">
-                  {"💳 To'lov chekini yuborish"}
+                  {ct.receiptModalTitle}
                 </h3>
                 <p className="text-subtle mt-1 text-xs leading-relaxed">
                   {currentUserRole === "STUDENT"
-                    ? "Xizmat turini tanlang, chek rasmini yuklang — admin tasdiqlashi bilan darhol faollashadi."
-                    : "Kompaniya obuna tarifini tanlang, chek rasmini yuklang — admin tasdiqlashi bilan barcha CV kontaktlari va PDF lar ochiladi."}
+                    ? ct.receiptStudentDesc
+                    : ct.receiptCompanyDesc}
                 </p>
               </div>
               <button
@@ -918,9 +1141,9 @@ export function ChatRoom({
                         : "border-line bg-canvas text-text"
                     }`}
                   >
-                    <p>{"📄 CV faollashtirish"}</p>
+                    <p>{ct.cvActivation}</p>
                     <p className="text-subtle mt-0.5 text-[11px] font-semibold">
-                      {"5 000 so'm"}
+                      {ct.price5k}
                     </p>
                   </button>
                   <button
@@ -932,9 +1155,9 @@ export function ChatRoom({
                         : "border-line bg-canvas text-text"
                     }`}
                   >
-                    <p>{"🚀 7 kunlik ariza"}</p>
+                    <p>{ct.weeklyPass}</p>
                     <p className="text-subtle mt-0.5 text-[11px] font-semibold">
-                      {"5 000 so'm"}
+                      {ct.price5k}
                     </p>
                   </button>
                 </div>
@@ -942,7 +1165,7 @@ export function ChatRoom({
                 {studentPayPurpose === "CV_CREATION" && studentCvs.length > 0 ? (
                   <div className="space-y-1">
                     <label className="text-subtle text-xs font-bold">
-                      {"Qaysi CV uchun to'lov qilyapsiz?"}
+                      {ct.whichCvLabel}
                     </label>
                     <select
                       value={selectedPayCvId}
@@ -951,7 +1174,7 @@ export function ChatRoom({
                     >
                       {studentCvs.map((cv) => (
                         <option key={cv.id} value={cv.id}>
-                          {`${cv.title || "Mening rezyumem"} ${cv.isPaid ? "(To'langan)" : "(To'lanmagan)"}`}
+                          {`${cv.title || ct.myCvFallback} ${cv.isPaid ? ct.paidTag : ct.unpaidTag}`}
                         </option>
                       ))}
                     </select>
@@ -991,10 +1214,10 @@ export function ChatRoom({
                       >
                         <p className="text-xs font-black">{plan.name}</p>
                         <p className="text-subtle text-[11px] font-semibold">
-                          {`${plan.days} kun`}
+                          {`${plan.days} ${ct.daysUnit}`}
                         </p>
                         <p className="mt-1 text-xs font-black tabular-nums">
-                          {`${plan.priceUzs.toLocaleString("en-US")} so'm`}
+                          {`${plan.priceUzs.toLocaleString("en-US")} ${ct.currencyUnit}`}
                         </p>
                       </button>
                     );
@@ -1028,11 +1251,8 @@ export function ChatRoom({
           <div className="ds-modal-panel border-line bg-card text-text shadow-float w-full max-w-md space-y-4 rounded-3xl border p-6">
             <div className="flex items-start justify-between">
               <div>
-                <h3 className="text-lg font-bold">Shikoyat qilish</h3>
-                <p className="text-subtle mt-1 text-xs">
-                  Noo&apos;rin xabarlar yoki firibgarlik holati bo&apos;yicha
-                  administratorga shikoyat yuboring.
-                </p>
+                <h3 className="text-lg font-bold">{ct.reportModalTitle}</h3>
+                <p className="text-subtle mt-1 text-xs">{ct.reportModalDesc}</p>
               </div>
               <button
                 type="button"
@@ -1045,8 +1265,7 @@ export function ChatRoom({
 
             {reportSent ? (
               <div className="bg-success-soft text-success rounded-xl p-4 text-center text-sm font-bold">
-                Shikoyatingiz qabul qilindi. Administratorlar ko&apos;rib
-                chiqadi.
+                {ct.reportSent}
               </div>
             ) : (
               <form onSubmit={handleReportSubmit} className="space-y-3">
@@ -1057,7 +1276,7 @@ export function ChatRoom({
                 )}
                 <div>
                   <label className="text-subtle text-xs font-semibold tracking-wider uppercase">
-                    Sabab:
+                    {ct.reasonLabel}
                   </label>
                   <select
                     value={reportReason}
@@ -1065,25 +1284,23 @@ export function ChatRoom({
                     required
                     className="border-line bg-canvas text-text focus:border-primary mt-1 w-full rounded-xl border p-2.5 text-sm font-medium outline-none"
                   >
-                    <option value="">Sababni tanlang</option>
-                    <option value="SPAM">Spam yoki reklama</option>
-                    <option value="INAPPROPRIATE">
-                      Noo&apos;rin so&apos;zlar
-                    </option>
-                    <option value="FRAUD">Firibgarlik shubhasi</option>
-                    <option value="OTHER">Boshqa sabab</option>
+                    <option value="">{ct.chooseReason}</option>
+                    <option value="SPAM">{ct.reasonSpam}</option>
+                    <option value="INAPPROPRIATE">{ct.reasonInappropriate}</option>
+                    <option value="FRAUD">{ct.reasonFraud}</option>
+                    <option value="OTHER">{ct.reasonOther}</option>
                   </select>
                 </div>
 
                 <div>
                   <label className="text-subtle text-xs font-semibold tracking-wider uppercase">
-                    Batafsil izoh:
+                    {ct.detailsLabel}
                   </label>
                   <textarea
                     rows={3}
                     value={reportDetails}
                     onChange={(e) => setReportDetails(e.target.value)}
-                    placeholder="Vaziyat haqida qisqacha ma'lumot..."
+                    placeholder={ct.detailsPlaceholder}
                     className="border-line bg-canvas text-text focus:border-primary mt-1 w-full rounded-xl border p-2.5 text-sm outline-none"
                   />
                 </div>
@@ -1094,14 +1311,14 @@ export function ChatRoom({
                     onClick={() => setShowReportModal(false)}
                     className="text-subtle hover:bg-card-cool hover:text-text rounded-xl px-4 py-2 text-xs font-medium transition-colors"
                   >
-                    Bekor qilish
+                    {ct.cancel}
                   </button>
                   <button
                     type="submit"
                     disabled={reporting || !reportReason}
                     className="bg-danger text-on-primary hover:bg-danger/90 rounded-xl px-5 py-2 text-xs font-bold shadow disabled:opacity-50"
                   >
-                    {reporting ? "Yuborilmoqda..." : "Shikoyat yuborish"}
+                    {reporting ? ct.sending : ct.submitReport}
                   </button>
                 </div>
               </form>

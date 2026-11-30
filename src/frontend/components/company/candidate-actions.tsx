@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import { useState } from "react";
 import { postJson } from "@/backend/client/api";
 import { CompanySubscriptionPlans } from "@/frontend/components/company/company-subscription-plans";
@@ -17,14 +18,92 @@ type Props = {
   conversationId?: string | null;
 };
 
-const STAGES: { value: CandidateStageType; label: string }[] = [
-  { value: "NEW", label: "Yangi" },
-  { value: "REVIEWING", label: "Ko'rib chiqilmoqda" },
-  { value: "LIKED", label: "Yoqdi" },
-  { value: "INTERVIEW", label: "Suhbat" },
-  { value: "ACCEPTED", label: "Qabul qilindi" },
-  { value: "REJECTED", label: "Rad etildi" },
-];
+const CA_COPY = {
+  kk: {
+    stages: [
+      { value: "NEW" as CandidateStageType, label: "Jańa" },
+      { value: "REVIEWING" as CandidateStageType, label: "Kórip shıǵılmaqta" },
+      { value: "LIKED" as CandidateStageType, label: "Unadı" },
+      { value: "INTERVIEW" as CandidateStageType, label: "Sáwbet" },
+      { value: "ACCEPTED" as CandidateStageType, label: "Qabıl etildi" },
+      { value: "REJECTED" as CandidateStageType, label: "Biykar etildi" },
+    ],
+    lockedTitle: "Talaban kontaktleri hám PDF rezyumesi qulıplanǵan",
+    lockedDesc: "Kompaniya abunasın belsendiriń — barlıq talabanlardıń tolıq atı-jóni, telefon, Telegram, email, PDF hújjeti hám chat dárhal ashıladı.",
+    buyBtn: "🔓 Abuna satıp alıw (14 900 sum)",
+    stageLabel: "Basqısh:",
+    likeTitle: "Talabanǵa like basıw onıń reytingine +1 bonus qosadı",
+    likeLabel: "Unadı",
+    chatLocked: "Chat (Abuna menen)",
+    chatOpen: "Jazısıw",
+    chatStart: "Chat baslaw",
+    modalTitle: "Kompaniya abunası — Tarifti tańlań",
+    modalDesc: "Tarifti tańlap chek súwretin jiberiń. Admin tastıyıqlawı menen barlıq talabanlardıń kontaktleri, PDF hújjetleri hám chat dárhal ashıladı.",
+  },
+  uz: {
+    stages: [
+      { value: "NEW" as CandidateStageType, label: "Yangi" },
+      { value: "REVIEWING" as CandidateStageType, label: "Ko'rib chiqilmoqda" },
+      { value: "LIKED" as CandidateStageType, label: "Yoqdi" },
+      { value: "INTERVIEW" as CandidateStageType, label: "Suhbat" },
+      { value: "ACCEPTED" as CandidateStageType, label: "Qabul qilindi" },
+      { value: "REJECTED" as CandidateStageType, label: "Rad etildi" },
+    ],
+    lockedTitle: "Nomzod kontaktlari va PDF rezyumesi qulflangan",
+    lockedDesc: "Kompaniya Obunasini faollashtiring — barcha nomzodlarning to'liq ismi, telefon raqami, Telegram, emaili, PDF hujjati va chat darhol ochiladi.",
+    buyBtn: "🔓 Obuna sotib olish (14 900 so'm)",
+    stageLabel: "Bosqich:",
+    likeTitle: "Nomzodga like bosish uning reytingiga +1 bonus qo'shadi",
+    likeLabel: "Yoqdi",
+    chatLocked: "Chat (Obuna bilan)",
+    chatOpen: "Yozishish",
+    chatStart: "Chat boshlash",
+    modalTitle: "Kompaniya Obunasi — Tarifni tanlang",
+    modalDesc: "Tarifni tanlab chek rasmini yuboring. Admin tasdiqlagach barcha nomzodlarning kontaktlari, PDF hujjatlari va chat darhol ochiladi.",
+  },
+  ru: {
+    stages: [
+      { value: "NEW" as CandidateStageType, label: "Новый" },
+      { value: "REVIEWING" as CandidateStageType, label: "На рассмотрении" },
+      { value: "LIKED" as CandidateStageType, label: "Понравился" },
+      { value: "INTERVIEW" as CandidateStageType, label: "Интервью" },
+      { value: "ACCEPTED" as CandidateStageType, label: "Принят" },
+      { value: "REJECTED" as CandidateStageType, label: "Отклонён" },
+    ],
+    lockedTitle: "Контакты кандидата и PDF-резюме скрыты",
+    lockedDesc: "Активируйте подписку компании — ФИО, телефон, Telegram, email, PDF и чат всех кандидатов откроются сразу.",
+    buyBtn: "🔓 Оформить подписку (14 900 сум)",
+    stageLabel: "Этап:",
+    likeTitle: "Лайк добавляет +1 к рейтингу кандидата",
+    likeLabel: "Нравится",
+    chatLocked: "Чат (по подписке)",
+    chatOpen: "Написать",
+    chatStart: "Начать чат",
+    modalTitle: "Подписка компании — Выберите тариф",
+    modalDesc: "Выберите тариф и загрузите чек. После подтверждения администратором контакты, PDF и чат откроются сразу.",
+  },
+  en: {
+    stages: [
+      { value: "NEW" as CandidateStageType, label: "New" },
+      { value: "REVIEWING" as CandidateStageType, label: "Reviewing" },
+      { value: "LIKED" as CandidateStageType, label: "Liked" },
+      { value: "INTERVIEW" as CandidateStageType, label: "Interview" },
+      { value: "ACCEPTED" as CandidateStageType, label: "Accepted" },
+      { value: "REJECTED" as CandidateStageType, label: "Rejected" },
+    ],
+    lockedTitle: "Candidate contacts and PDF resume are locked",
+    lockedDesc: "Activate a company subscription to unlock full names, phone numbers, Telegram, email, PDF resumes, and chat.",
+    buyBtn: "🔓 Get Subscription (14,900 UZS)",
+    stageLabel: "Stage:",
+    likeTitle: "Liking a candidate adds +1 bonus to their rating",
+    likeLabel: "Like",
+    chatLocked: "Chat (Subscription)",
+    chatOpen: "Message",
+    chatStart: "Start chat",
+    modalTitle: "Company Subscription — Choose a Plan",
+    modalDesc: "Pick a plan and upload the receipt. Contacts, PDFs, and direct chat unlock once approved.",
+  },
+} as const;
 
 export function CandidateActions({
   vacancyId,
@@ -35,6 +114,13 @@ export function CandidateActions({
   isLocked,
   conversationId,
 }: Props) {
+  const rawLocale = useLocale();
+  const cLang =
+    rawLocale === "kk" || rawLocale === "ru" || rawLocale === "en"
+      ? rawLocale
+      : "uz";
+  const ca = CA_COPY[cLang];
+  const STAGES = ca.stages;
   const [stage, setStage] = useState<CandidateStageType>(initialStage);
   const [likes, setLikes] = useState(initialLikes);
   const [liked, setLiked] = useState(initialLiked);
@@ -98,27 +184,23 @@ export function CandidateActions({
       ) : null}
       {/* Subscription Locked Banner (Variant 1) */}
       {isLocked && (
-        <div className="rounded-3xl border border-emerald-500/35 bg-gradient-to-br from-[#100c0a] via-[#191310] to-[#2f1f17] p-5 text-white shadow-lg">
+        <div className="border-primary/35 rounded-3xl border bg-gradient-to-br from-[#100c0a] via-[#191310] to-[#2f1f17] p-5 text-white shadow-lg">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className="text-xl">{"🔒"}</span>
-                <h4 className="font-black text-white">
-                  {"Nomzod kontaktlari va PDF rezyumesi qulflangan"}
-                </h4>
+                <h4 className="font-black text-white">{ca.lockedTitle}</h4>
               </div>
-              <p className="text-xs leading-relaxed text-emerald-100/80 sm:text-sm">
-                {
-                  "Kompaniya Obunasini faollashtiring — barcha nomzodlarning to'liq ismi, telefon raqami, Telegram, emaili, PDF hujjati va chat darhol ochiladi."
-                }
+              <p className="text-xs leading-relaxed text-white/80 sm:text-sm">
+                {ca.lockedDesc}
               </p>
             </div>
             <button
               type="button"
               onClick={() => setShowUnlockModal(true)}
-              className="cursor-pointer rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-300 px-5 py-2.5 text-xs font-black text-slate-950 shadow-lg transition-all hover:brightness-105 sm:text-sm"
+              className="cursor-pointer rounded-2xl bg-gradient-to-r from-[#ff7a29] to-[#f05a12] px-5 py-2.5 text-xs font-black text-white shadow-lg transition-all hover:brightness-110 sm:text-sm"
             >
-              {"🔓 Obuna sotib olish (14 900 so'm)"}
+              {ca.buyBtn}
             </button>
           </div>
         </div>
@@ -130,7 +212,7 @@ export function CandidateActions({
           {/* HeadHunter Stage Selector */}
           <div className="flex items-center gap-2">
             <span className="text-muted text-xs font-semibold tracking-wider uppercase">
-              {"Bosqich:"}
+              {ca.stageLabel}
             </span>
             <select
               value={stage}
@@ -158,11 +240,11 @@ export function CandidateActions({
                 ? "border-red-500/30 bg-danger-soft text-danger"
                 : "border-line bg-card text-text hover:bg-card-cool"
             }`}
-            title="Nomzodga like bosish uning reytingiga +1 bonus qo'shadi"
+            title={ca.likeTitle}
           >
             <span>{liked ? "❤️" : "🤍"}</span>
             <span>{likes}</span>
-            <span className="hidden sm:inline">{"Yoqdi"}</span>
+            <span className="hidden sm:inline">{ca.likeLabel}</span>
           </button>
         </div>
 
@@ -175,7 +257,7 @@ export function CandidateActions({
               className="border-primary/40 bg-primary-soft text-primary-text hover:bg-primary/20 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-4 py-1.5 text-sm font-semibold transition-colors"
             >
               <span>{"🔒"}</span>
-              <span>{"Chat (Obuna bilan)"}</span>
+              <span>{ca.chatLocked}</span>
             </button>
           ) : conversationId ? (
             <Link
@@ -183,7 +265,7 @@ export function CandidateActions({
               className="border-primary/40 bg-primary-soft text-primary-text hover:bg-primary/20 inline-flex items-center gap-1.5 rounded-lg border px-4 py-1.5 text-sm font-semibold transition-colors"
             >
               <span>{"💬"}</span>
-              <span>{"Yozishish"}</span>
+              <span>{ca.chatOpen}</span>
             </Link>
           ) : (
             <Link
@@ -191,7 +273,7 @@ export function CandidateActions({
               className="border-primary/40 bg-primary-soft text-primary-text hover:bg-primary/20 inline-flex items-center gap-1.5 rounded-lg border px-4 py-1.5 text-sm font-semibold transition-colors"
             >
               <span>{"💬"}</span>
-              <span>{"Chat boshlash"}</span>
+              <span>{ca.chatStart}</span>
             </Link>
           )}
         </div>
@@ -209,12 +291,10 @@ export function CandidateActions({
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="text-text text-lg font-black">
-                  {"Kompaniya Obunasi — Tarifni tanlang"}
+                  {ca.modalTitle}
                 </h3>
                 <p className="text-subtle mt-1 text-xs leading-relaxed">
-                  {
-                    "Tarifni tanlab chek rasmini yuboring. Admin tasdiqlagach barcha nomzodlarning kontaktlari, PDF hujjatlari va chat darhol ochiladi."
-                  }
+                  {ca.modalDesc}
                 </p>
               </div>
               <button

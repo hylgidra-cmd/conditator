@@ -234,7 +234,7 @@ export const PERSONALITY_QUESTIONS = {
     ],
     [
       "Vazifalarni oldindan jadvalga kiritaman.",
-      "Wazıypalardı aldınnan kestеге kirgizemen.",
+      "Wazıypalardı aldınnan kestege kirgizemen.",
       "Я заранее вношу задачи в расписание.",
       "I schedule tasks in advance.",
     ],
@@ -338,7 +338,7 @@ export const PERSONALITY_QUESTIONS = {
     ],
     [
       "Kichik muvaffaqiyatsizlik ham meni bezovta qiladi.",
-      "Kishkene sátсизlik te meni mazalaydı.",
+      "Kishkene sátsizlik te meni mazalaydı.",
       "Даже небольшая неудача меня тревожит.",
       "Even a small setback troubles me.",
     ],

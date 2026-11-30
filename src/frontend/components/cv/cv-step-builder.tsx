@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import type {
   CvDocumentLabels,
@@ -355,6 +355,77 @@ export function CvStepBuilder({
   onChange,
   onSave,
 }: Props) {
+  const rawLocale = useLocale();
+  const cvLang =
+    rawLocale === "kk" || rawLocale === "ru" || rawLocale === "en"
+      ? rawLocale
+      : "uz";
+  const cvUi = {
+    kk: {
+      uploadPhoto: "📷 Súwret júklew",
+      photoUploaded: "✓ Súwret júklendi",
+      optional: "(Iqtıyarlı)",
+      photoAttached: "📷 Profilińiz súwreti shablonǵa biriktirildi",
+      photoAddPrompt: "📷 Bul shablon ushın súwret qosıń",
+      photoHint: "Telegram / Instagram sıyaqlı súwretti jıljıtıp hám úlkeytip sáykeslendiriń.",
+      replacePhoto: "Súwretti almastırıw",
+      uploadPhotoPlain: "Súwret júklew",
+      obyektivkaTitle: "Maǵlıwmatnama (Obyektivka) qosımsha maǵlıwmatları",
+      obyektivkaHint: "Tek Obyektivka shablonı tańlanǵanda toltırıladı.",
+      downloadDocx: "📄 Word (.docx) júklep alıw",
+      lockedDocx: "🔒 Word (.docx) tólemnen soń ashıladı",
+      saveFirstDocx: "Aldın CVdi saqlań hám belsendiriń",
+      needPayVis: "Kompaniyalarǵa kóriniwi ushın aldın tólem (5 000 sum) qılıń.",
+    },
+    uz: {
+      uploadPhoto: "📷 Rasm yuklash",
+      photoUploaded: "✓ Rasm yuklangan",
+      optional: "(Ixtiyoriy)",
+      photoAttached: "📷 Profilingiz rasmi shablonga biriktirildi",
+      photoAddPrompt: "📷 Ushbu shablon uchun rasm qo'shing",
+      photoHint: "Telegram / Instagram kabi rasmni surib va kattalashtirib moslashingiz mumkin.",
+      replacePhoto: "Rasmni almashtirish",
+      uploadPhotoPlain: "Rasm yuklash",
+      obyektivkaTitle: "Ma'lumotnoma (Obyektivka) qo'shimcha ma'lumotlari",
+      obyektivkaHint: "Faqat Obyektivka shabloni tanlanganda to'ldiriladi.",
+      downloadDocx: "📄 Word (.docx) yuklash",
+      lockedDocx: "🔒 Word (.docx) to'lovdan so'ng ochiladi",
+      saveFirstDocx: "Avval CV ni saqlang va faollashtiring",
+      needPayVis: "Kompaniyalarga ko'rinishi uchun avval to'lov (5 000 so'm) qiling.",
+    },
+    ru: {
+      uploadPhoto: "📷 Загрузить фото",
+      photoUploaded: "✓ Фото загружено",
+      optional: "(Необязательно)",
+      photoAttached: "📷 Ваше фото прикреплено к шаблону",
+      photoAddPrompt: "📷 Добавьте фото для этого шаблона",
+      photoHint: "Вы можете перемещать и масштабировать фото, как в Telegram / Instagram.",
+      replacePhoto: "Заменить фото",
+      uploadPhotoPlain: "Загрузить фото",
+      obyektivkaTitle: "Дополнительные поля Объективки",
+      obyektivkaHint: "Заполняется только при выборе шаблона «Объективка».",
+      downloadDocx: "📄 Скачать Word (.docx)",
+      lockedDocx: "🔒 Word (.docx) откроется после оплаты",
+      saveFirstDocx: "Сначала сохраните и активируйте CV",
+      needPayVis: "Чтобы резюме стало видно компаниям, выполните оплату (5 000 сум).",
+    },
+    en: {
+      uploadPhoto: "📷 Upload photo",
+      photoUploaded: "✓ Photo uploaded",
+      optional: "(Optional)",
+      photoAttached: "📷 Your profile photo is attached to this template",
+      photoAddPrompt: "📷 Add a photo for this template",
+      photoHint: "Drag and zoom your photo to fit, just like in Telegram / Instagram.",
+      replacePhoto: "Replace photo",
+      uploadPhotoPlain: "Upload photo",
+      obyektivkaTitle: "Additional Obyektivka Details",
+      obyektivkaHint: "Only needed when the Obyektivka template is selected.",
+      downloadDocx: "📄 Download Word (.docx)",
+      lockedDocx: "🔒 Word (.docx) unlocks after payment",
+      saveFirstDocx: "Save and activate your CV first",
+      needPayVis: "Complete payment (5,000 UZS) so companies can view your CV.",
+    },
+  }[cvLang];
   const t = useTranslations("StudentCv.onboarding");
   const tCv = useTranslations("StudentCv");
   const tStudio = useTranslations("CvStudio");
@@ -931,7 +1002,7 @@ export function CvStepBuilder({
                       )}
                     </div>
                     <label className="border-brand/40 bg-brand/5 text-brand hover:bg-brand/10 shrink-0 cursor-pointer rounded-xl border px-3 py-2 text-xs font-bold transition-colors">
-                      {"📷 Rasm yuklash"}
+                      {cvUi.uploadPhoto}
                       <input
                         type="file"
                         accept="image/png,image/jpeg,image/webp"
@@ -940,7 +1011,7 @@ export function CvStepBuilder({
                       />
                     </label>
                     <span className="text-muted min-w-0 flex-1 truncate text-xs">
-                      {data.photo ? "✓ Rasm yuklangan" : t("photoUrlPlaceholder")}
+                      {data.photo ? cvUi.photoUploaded : t("photoUrlPlaceholder")}
                     </span>
                     {data.photo && (
                       <button
@@ -966,7 +1037,7 @@ export function CvStepBuilder({
                       {t("socialLinksTitle")}
                     </label>
                     <span className="text-muted text-[11px]">
-                      {"(Ixtiyoriy)"}
+                      {cvUi.optional}
                     </span>
                   </div>
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -1962,18 +2033,14 @@ export function CvStepBuilder({
                   <div className="border-brand/30 bg-brand/5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-3.5">
                     <div className="space-y-0.5">
                       <p className="text-foreground text-xs font-bold">
-                        {data.photo
-                          ? "📷 Profilingiz rasmi shablonga biriktirildi"
-                          : "📷 Ushbu shablon uchun rasm qo'shing"}
+                        {data.photo ? cvUi.photoAttached : cvUi.photoAddPrompt}
                       </p>
                       <p className="text-muted text-[11px]">
-                        {
-                          "Telegram / Instagram kabi rasmni surib va kattalashtirib moslashingiz mumkin."
-                        }
+                        {cvUi.photoHint}
                       </p>
                     </div>
                     <label className="bg-brand text-brand-foreground shrink-0 cursor-pointer rounded-xl px-3.5 py-2 text-xs font-bold shadow-xs hover:opacity-90">
-                      {data.photo ? "Rasmni almashtirish" : "Rasm yuklash"}
+                      {data.photo ? cvUi.replacePhoto : cvUi.uploadPhotoPlain}
                       <input
                         type="file"
                         accept="image/*"
@@ -1990,12 +2057,10 @@ export function CvStepBuilder({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <h4 className="text-foreground text-sm font-bold">
-                          {"Maǵlıwmatnama (Obyektivka) qo'shimcha ma'lumotlari"}
+                          {cvUi.obyektivkaTitle}
                         </h4>
                         <p className="text-muted text-[11px]">
-                          {
-                            "Faqat Obyektivka shabloni tanlanganda to'ldiriladi."
-                          }
+                          {cvUi.obyektivkaHint}
                         </p>
                       </div>
                       {savedAt && isPaid ? (
@@ -2008,13 +2073,11 @@ export function CvStepBuilder({
                           download="obyektivka.docx"
                           className="rounded-xl border border-blue-300 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100"
                         >
-                          {"📄 Word (.docx) yuklash"}
+                          {cvUi.downloadDocx}
                         </a>
                       ) : (
                         <span className="rounded-xl border border-amber-400/40 bg-amber-500/10 px-3 py-1.5 text-[11px] font-bold text-amber-800 dark:text-amber-300">
-                          {savedAt
-                            ? "🔒 Word (.docx) to'lovdan so'ng ochiladi"
-                            : "Avval CV ni saqlang va faollashtiring"}
+                          {savedAt ? cvUi.lockedDocx : cvUi.saveFirstDocx}
                         </span>
                       )}
                     </div>
@@ -2335,9 +2398,7 @@ export function CvStepBuilder({
                     </span>
                     {!savedAt || !isPaid ? (
                       <p className="text-muted mt-0.5 text-[11px]">
-                        {!savedAt
-                          ? tCv("visibility.needSave")
-                          : "Kompaniyalarga ko'rinishi uchun avval to'lov (5 000 so'm) qiling."}
+                        {!savedAt ? tCv("visibility.needSave") : cvUi.needPayVis}
                       </p>
                     ) : null}
                   </div>

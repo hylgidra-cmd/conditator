@@ -31,12 +31,12 @@ const COPY = {
     hint: "Istalgan ko'nikmani bosing — CV ga qo'shiladi. O'zingiz ham qo'shimcha yozishingiz mumkin.",
   },
   kk: {
-    heading: "Бул кәсип ушын ең керекли 6 көнликпе",
-    selectLabel: "Кәсип папкасын таңлаң",
-    selectPlaceholder: "Кәсип таңлаң (125 шаблон)...",
-    loading: "Шаблон жүкленбекте...",
-    added: "Қосылған",
-    hint: "Қәлеген көнликпени басың — CV ға қосылады.",
+    heading: "Bul kásip ushın eń kerekli 6 kónlikpe",
+    selectLabel: "Kásip papkasın tańlań",
+    selectPlaceholder: "Kásip tańlań (125 shablon)...",
+    loading: "Shablon júklenbekte...",
+    added: "Qosılǵan",
+    hint: "Qálegen kónlikpeni basıń — CV ǵa qosıladı. Ózińiz de qosımsha jaza alasız.",
   },
   ru: {
     heading: "6 самых нужных навыков для этой профессии",

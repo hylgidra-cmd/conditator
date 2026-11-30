@@ -25,33 +25,125 @@ import {
   type PersonalityGroupCode,
 } from "@/backend/personality/catalog";
 
-const STAGE_LABELS: Record<CandidateStageType, string> = {
-  NEW: "Yangi",
-  REVIEWING: "Ko'rib chiqilmoqda",
-  LIKED: "Yoqdi",
-  INTERVIEW: "Suhbat",
-  ACCEPTED: "Qabul qilindi",
-  REJECTED: "Rad etildi",
+const STAGE_LABELS_BY_LOCALE: Record<
+  "kk" | "uz" | "ru" | "en",
+  Record<CandidateStageType, string>
+> = {
+  kk: {
+    NEW: "Jańa",
+    REVIEWING: "Kórip shıǵılmaqta",
+    LIKED: "Unadı",
+    INTERVIEW: "Sáwbet",
+    ACCEPTED: "Qabıl etildi",
+    REJECTED: "Biykar etildi",
+  },
+  uz: {
+    NEW: "Yangi",
+    REVIEWING: "Ko'rib chiqilmoqda",
+    LIKED: "Yoqdi",
+    INTERVIEW: "Suhbat",
+    ACCEPTED: "Qabul qilindi",
+    REJECTED: "Rad etildi",
+  },
+  ru: {
+    NEW: "Новый",
+    REVIEWING: "На рассмотрении",
+    LIKED: "Понравился",
+    INTERVIEW: "Интервью",
+    ACCEPTED: "Принят",
+    REJECTED: "Отклонён",
+  },
+  en: {
+    NEW: "New",
+    REVIEWING: "Reviewing",
+    LIKED: "Liked",
+    INTERVIEW: "Interview",
+    ACCEPTED: "Accepted",
+    REJECTED: "Rejected",
+  },
 };
-const filterLabels = {
-  jobs: "Barcha kasblar",
-  groups: "Barcha guruhlar",
-  types: "Barcha tiplar",
-  onlyPersonalityMatch: "Faqat xarakteri mos",
-  languages: "Barcha tillar",
-  experience: "Barcha tajriba",
-  filter: "Filtrlash",
-  languageBands: [
-    ["NATIVE_ONLY", "Ona tili"],
-    ["ONE", "1 xorijiy til"],
-    ["TWO_PLUS", "2+ xorijiy til"],
-  ] as const,
-  experienceBands: [
-    ["NONE", "Tajribasiz"],
-    ["UNDER_1", "1 yilgacha"],
-    ["ONE_TO_THREE", "1–3 yil"],
-    ["OVER_3", "3 yildan ko'p"],
-  ] as const,
+
+const FILTER_LABELS_BY_LOCALE = {
+  kk: {
+    jobs: "Barlıq kásipler",
+    groups: "Barlıq toparlar",
+    types: "Barlıq tipler",
+    onlyPersonalityMatch: "Tek xarakteri sáykes",
+    languages: "Barlıq tiller",
+    experience: "Barlıq tájiriybe",
+    filter: "Filtrlew",
+    languageBands: [
+      ["NATIVE_ONLY", "Ana tili"],
+      ["ONE", "1 sırt el tili"],
+      ["TWO_PLUS", "2+ sırt el tili"],
+    ] as const,
+    experienceBands: [
+      ["NONE", "Tájiriybesiz"],
+      ["UNDER_1", "1 jılǵa shekem"],
+      ["ONE_TO_THREE", "1–3 jıl"],
+      ["OVER_3", "3 jıldan kóp"],
+    ] as const,
+  },
+  uz: {
+    jobs: "Barcha kasblar",
+    groups: "Barcha guruhlar",
+    types: "Barcha tiplar",
+    onlyPersonalityMatch: "Faqat xarakteri mos",
+    languages: "Barcha tillar",
+    experience: "Barcha tajriba",
+    filter: "Filtrlash",
+    languageBands: [
+      ["NATIVE_ONLY", "Ona tili"],
+      ["ONE", "1 xorijiy til"],
+      ["TWO_PLUS", "2+ xorijiy til"],
+    ] as const,
+    experienceBands: [
+      ["NONE", "Tajribasiz"],
+      ["UNDER_1", "1 yilgacha"],
+      ["ONE_TO_THREE", "1–3 yil"],
+      ["OVER_3", "3 yildan ko'p"],
+    ] as const,
+  },
+  ru: {
+    jobs: "Все профессии",
+    groups: "Все группы",
+    types: "Все типы",
+    onlyPersonalityMatch: "Только совпадение характера",
+    languages: "Все языки",
+    experience: "Любой опыт",
+    filter: "Применить",
+    languageBands: [
+      ["NATIVE_ONLY", "Родной язык"],
+      ["ONE", "1 иностранный"],
+      ["TWO_PLUS", "2+ иностранных"],
+    ] as const,
+    experienceBands: [
+      ["NONE", "Без опыта"],
+      ["UNDER_1", "До 1 года"],
+      ["ONE_TO_THREE", "1–3 года"],
+      ["OVER_3", "Более 3 лет"],
+    ] as const,
+  },
+  en: {
+    jobs: "All professions",
+    groups: "All groups",
+    types: "All types",
+    onlyPersonalityMatch: "Personality match only",
+    languages: "All languages",
+    experience: "Any experience",
+    filter: "Filter",
+    languageBands: [
+      ["NATIVE_ONLY", "Native only"],
+      ["ONE", "1 foreign language"],
+      ["TWO_PLUS", "2+ foreign languages"],
+    ] as const,
+    experienceBands: [
+      ["NONE", "No experience"],
+      ["UNDER_1", "Under 1 year"],
+      ["ONE_TO_THREE", "1–3 years"],
+      ["OVER_3", "3+ years"],
+    ] as const,
+  },
 };
 
 export default async function MatchesPage({
@@ -72,6 +164,8 @@ export default async function MatchesPage({
 }) {
   const { company, locale } = await requireCompanyPage();
   const langKey = getLocaleKey(locale);
+  const STAGE_LABELS = STAGE_LABELS_BY_LOCALE[langKey];
+  const filterLabels = FILTER_LABELS_BY_LOCALE[langKey];
   const t = await getTranslations("Matches");
   const tStatus = await getTranslations("Company.status");
   const { id } = await params;

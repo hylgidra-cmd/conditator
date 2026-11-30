@@ -33,15 +33,13 @@ export default async function CompanyPage() {
     access.subscriptionActive ||
     (await isCompanySubscribedOrUnlocked(company.id));
 
-  const studentsLinkLabel = "Nomzodlar bazasi (CV lar)";
-  const statsLinkLabel = "Statistika";
-  const subscribeCtaTitle =
-    "Nomzodlarning kontaktlari va PDF rezyumelarini ko'rish uchun Obuna oling";
-  const subscribeCtaDesc =
-    "Obunasiz barcha nomzodlarning mutaxassisligi, ko'nikmalari va AI bahosini (%) ko'rasiz. Obuna sotib olishingiz bilan (14 900 so'm) telefon, Telegram, email, PDF yuklash va chat to'liq ochiladi.";
-  const allPlansLinkLabel = "Barcha tariflar →";
-  const buySubBtnLabel = "🔓 Obuna sotib olish (14 900 so'm)";
-  const extendSubBtnLabel = "✨ Obunani uzaytirish";
+  const studentsLinkLabel = t("studentsLink");
+  const statsLinkLabel = t("statsLink");
+  const subscribeCtaTitle = t("subscribeCtaTitle");
+  const subscribeCtaDesc = t("subscribeCtaDesc");
+  const allPlansLinkLabel = t("allPlansLink");
+  const buySubBtnLabel = t("buySubBtn");
+  const extendSubBtnLabel = t("extendSubBtn");
 
   return (
     <div className="page-x font-ui max-w-4xl space-y-6 py-8 sm:py-12">
@@ -134,14 +132,14 @@ export default async function CompanyPage() {
           >
             <span>
               {FREE_ACCESS_MODE
-                ? "Barcha imkoniyatlar vaqtincha BEPUL (ochiq kirish)"
+                ? t("freeAccessBanner")
                 : hasActiveAbuna
                   ? company.subscriptionUntil &&
                     company.subscriptionUntil > new Date()
                     ? t("status.subscriptionActive", {
                         date: formatDate(company.subscriptionUntil),
                       })
-                    : "Kompaniya Obunasi faol"
+                    : t("subscriptionActiveSimple")
                   : t("status.subscriptionInactive")}
             </span>
             {!FREE_ACCESS_MODE ? (

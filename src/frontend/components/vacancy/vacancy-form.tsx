@@ -116,7 +116,7 @@ export function VacancyForm({
         `/api/professions/${encodeURIComponent(values.professionId)}/skill-template?locale=${encodeURIComponent(locale)}`,
       );
       if (!res.ok) {
-        setTemplateNotice("Shablon ko'nikmalarini yuklab bo'lmadi.");
+        setTemplateNotice(tStudio("skillTemplateError"));
         return;
       }
       const data = (await res.json()) as {
@@ -137,12 +137,12 @@ export function VacancyForm({
         setValues((curr) => ({ ...curr, skills: merged.join(", ") }));
         setTemplateNotice(
           addedCount > 0
-            ? `${addedCount} ta ko'nikma qo'shildi`
-            : "Barcha 6 ta ko'nikma allaqachon qo'shilgan",
+            ? `${tStudio("skillTemplateAdded")} (+${addedCount})`
+            : tStudio("skillTemplateAlreadyAll"),
         );
       }
     } catch {
-      setTemplateNotice("Shablon ko'nikmalarini yuklab bo'lmadi.");
+      setTemplateNotice(tStudio("skillTemplateError"));
     } finally {
       setApplyingTemplate(false);
     }
@@ -795,11 +795,10 @@ export function VacancyForm({
                   <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e4d8cf] bg-[#fbf7f4] px-4 py-3 dark:border-[#d84f0e] dark:bg-[#16110e]">
                     <div>
                       <p className="text-xs font-extrabold text-[#161210] dark:text-[#f9f3ef]">
-                        {"Kasb ko'nikmalari shabloni (6 ta)"}
+                        {tStudio("skillTemplateHeading")}
                       </p>
                       <p className="text-[11px] text-[#5e5956] dark:text-[#b2aca7]">
-                        {templateNotice ||
-                          "Tanlangan kasb uchun eng kerakli 6 ko'nikmani avtomatik talablarga qo'shing."}
+                        {templateNotice || tStudio("skillTemplateHint")}
                       </p>
                     </div>
                     <button
@@ -809,8 +808,8 @@ export function VacancyForm({
                       className={`${styles.ctaBtn} h-9 cursor-pointer px-4 text-xs disabled:opacity-60`}
                     >
                       {applyingTemplate
-                        ? "Yuklanmoqda..."
-                        : "Shablonni qo'llash"}
+                        ? tStudio("skillTemplateApplyingBtn")
+                        : tStudio("skillTemplateApplyBtn")}
                     </button>
                   </div>
                 ) : null}

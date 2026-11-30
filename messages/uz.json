@@ -566,7 +566,23 @@
       "amount": "Summa",
       "status": "Holat",
       "date": "Sana"
-    }
+    },
+    "studentsLink": "Nomzodlar bazasi (CV lar)",
+    "statsLink": "Statistika",
+    "freeAccessBanner": "Barcha imkoniyatlar vaqtincha BEPUL (ochiq kirish)",
+    "freeAccessShort": "Barcha imkoniyatlar vaqtincha BEPUL",
+    "subscriptionActiveSimple": "Kompaniya Obunasi faol",
+    "subscribeCtaTitle": "Nomzodlarning kontaktlari va PDF rezyumelarini koʻrish uchun Obuna oling",
+    "subscribeCtaDesc": "Obunasiz barcha nomzodlarning mutaxassisligi, koʻnikmalari va AI bahosini (%) koʻrasiz. Obuna sotib olishingiz bilan (14 900 soʻm) telefon, Telegram, email, PDF yuklash va chat toʻliq ochiladi.",
+    "allPlansLink": "Barcha tariflar →",
+    "buySubBtn": "🔓 Obuna sotib olish (14 900 soʻm)",
+    "extendSubBtn": "✨ Obunani uzaytirish",
+    "billingMetaTitle": "Kompaniya Obunasi",
+    "billingChoosePlan": "Kompaniya Obunasi — Tarifni tanlang",
+    "billingFreeModeTitle": "Platforma barcha imkoniyatlari vaqtincha BEPUL",
+    "billingFreeModeDesc": "Hozirgi bosqichda kompaniyalar uchun nomzodlar kontaktlari, PDF rezyumelar, chat va AI saralash hech qanday toʻlovsiz ochiq.",
+    "billingActiveDesc": "Faol Obuna bilan barcha nomzodlarning toʻliq kontaktlari, PDF rezyumelari va chat toʻliq ochiq.",
+    "billingInactiveDesc": "Obunasiz siz barcha nomzodlarning mutaxassisligi, koʻnikmalari va AI bahosini koʻrasiz. Kontaktlar va PDF uchun obuna tanlang."
   },
   "Vacancies": {
     "title": "Talablar",
@@ -2344,7 +2360,14 @@
     "reviewIntro": "Eʼlonni joylashdan oldin barcha maʼlumotlarni koʻzdan kechiring.",
     "reviewEditBtn": "Tahrirlash",
     "currencySom": "soʻm",
-    "salaryNegotiable": "Kelishilgan holda"
+    "salaryNegotiable": "Kelishilgan holda",
+    "skillTemplateAdded": "Shablon koʻnikmalari qoʻshildi",
+    "skillTemplateAlreadyAll": "Barcha 6 ta koʻnikma allaqachon roʻyxatda bor.",
+    "skillTemplateError": "Shablon koʻnikmalarini yuklashda xatolik yuz berdi.",
+    "skillTemplateHeading": "Kasb koʻnikmalari shabloni (6 ta)",
+    "skillTemplateHint": "Tanlangan kasb uchun eng kerakli 6 ta koʻnikmani bir bosishda qoʻshing.",
+    "skillTemplateApplyBtn": "Shablonni qoʻllash",
+    "skillTemplateApplyingBtn": "Qoʻshilmoqda..."
   },
   "CvStudio": {
     "heroTitle": "CV yaratish",

@@ -9,9 +9,9 @@ const buckets = new Map<string, Bucket>();
 export const LIMITS = {
   login: { max: 10, windowMs: 15 * 60_000 },
   loginIp: { max: 50, windowMs: 15 * 60_000 },
-  verify: { max: 20, windowMs: 15 * 60_000 },
-  sendCode: { max: 5, windowMs: 60 * 60_000 },
-  register: { max: 10, windowMs: 60 * 60_000 },
+  verify: { max: 25, windowMs: 15 * 60_000 },
+  sendCode: { max: 15, windowMs: 60 * 60_000 },
+  register: { max: 25, windowMs: 60 * 60_000 },
   cvGenerate: { max: 10, windowMs: 60 * 60_000 },
   cvPdf: { max: 30, windowMs: 60 * 60_000 },
   companyCvView: { max: 300, windowMs: 60 * 60_000 },

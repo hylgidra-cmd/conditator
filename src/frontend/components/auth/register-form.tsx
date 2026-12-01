@@ -10,8 +10,10 @@ const ROLES = ["STUDENT", "COMPANY"] as const;
 
 export function RegisterForm({
   defaultRole = "STUDENT",
+  isSwitch = false,
 }: {
   defaultRole?: (typeof ROLES)[number];
+  isSwitch?: boolean;
 } = {}) {
   const t = useTranslations("Auth.register");
   const tLogin = useTranslations("Auth.login");
@@ -57,7 +59,11 @@ export function RegisterForm({
     if (result.ok) {
       router.push({
         pathname: "/login",
-        query: { registered: "1", email: email.toLowerCase() },
+        query: {
+          registered: "1",
+          email: email.toLowerCase(),
+          ...(isSwitch ? { switch: "1" } : {}),
+        },
       });
       return;
     }

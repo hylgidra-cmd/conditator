@@ -9,6 +9,8 @@ import { FormAlert } from "@/frontend/components/ui/form";
 import { Link } from "@/i18n/navigation";
 import { companyAccess } from "@/backend/company/access";
 import { requireCompanyPage } from "@/backend/company/page";
+import { cvDataSchema } from "@/backend/cv/schema";
+import { buildCandidateSummary } from "@/backend/cv/summary";
 import { db } from "@/backend/db";
 import { listDecided } from "@/backend/match/decision";
 import { getMatchResults } from "@/backend/match/service";
@@ -72,6 +74,10 @@ const FILTER_LABELS_BY_LOCALE = {
     languages: "Barlıq tiller",
     experience: "Barlıq tájiriybe",
     filter: "Filtrlew",
+    languagePlaceholder: "Til",
+    personalityMatchBadge: "Xarakteri sáykes",
+    personalityMatchPctPrefix: "Xarakter sáykesligi",
+    summaryLabel: "Talaban tuwralı qısqasha",
     languageBands: [
       ["NATIVE_ONLY", "Ana tili"],
       ["ONE", "1 sırt el tili"],
@@ -92,6 +98,10 @@ const FILTER_LABELS_BY_LOCALE = {
     languages: "Barcha tillar",
     experience: "Barcha tajriba",
     filter: "Filtrlash",
+    languagePlaceholder: "Til",
+    personalityMatchBadge: "Xarakteri mos",
+    personalityMatchPctPrefix: "Xarakter mosligi",
+    summaryLabel: "Nomzod haqida qisqacha",
     languageBands: [
       ["NATIVE_ONLY", "Ona tili"],
       ["ONE", "1 xorijiy til"],
@@ -112,6 +122,10 @@ const FILTER_LABELS_BY_LOCALE = {
     languages: "Все языки",
     experience: "Любой опыт",
     filter: "Применить",
+    languagePlaceholder: "Язык",
+    personalityMatchBadge: "Характер подходит",
+    personalityMatchPctPrefix: "Совпадение характера",
+    summaryLabel: "Кратко о кандидате",
     languageBands: [
       ["NATIVE_ONLY", "Родной язык"],
       ["ONE", "1 иностранный"],
@@ -132,6 +146,10 @@ const FILTER_LABELS_BY_LOCALE = {
     languages: "All languages",
     experience: "Any experience",
     filter: "Filter",
+    languagePlaceholder: "Language",
+    personalityMatchBadge: "Personality match",
+    personalityMatchPctPrefix: "Personality match",
+    summaryLabel: "Candidate summary",
     languageBands: [
       ["NATIVE_ONLY", "Native only"],
       ["ONE", "1 foreign language"],
@@ -277,8 +295,12 @@ export default async function MatchesPage({
                   id: true,
                   title: true,
                   savedAt: true,
+                  skills: true,
+                  languages: true,
+                  data: true,
                   user: {
                     select: {
+                      fullName: true,
                       personalityResults: {
                         where: { archivedAt: null, invalidatedAt: null },
                         orderBy: { createdAt: "desc" },
@@ -304,8 +326,7 @@ export default async function MatchesPage({
       : [null, [], [], [], []];
 
   const stageMap = new Map(stages.map((s) => [s.cvId, s.stage]));
-  const personalityMatchBadge = "Xarakteri mos";
-  const personalityMatchPctPrefix = "Xarakter mosligi";
+  const personalityMatchBadge = filterLabels.personalityMatchBadge;
   const enrichedApplications = applications
     .map((app) => {
       const code = app.cv.user.personalityResults[0]?.typeCode ?? null;
@@ -319,13 +340,26 @@ export default async function MatchesPage({
       const typeInfo = code
         ? PERSONALITY_TYPE_CATALOG.find((item) => item.code === code)
         : null;
+      const parsedCv = cvDataSchema.safeParse(app.cv.data);
+      const summary = buildCandidateSummary({
+        data: parsedCv.success ? parsedCv.data : null,
+        title: app.cv.title,
+        skills: app.cv.skills,
+        languages: app.cv.languages,
+        personalityDescription: typeInfo?.description[langKey] ?? null,
+        personalityStrengths: typeInfo?.strengths[langKey] ?? null,
+        locale: langKey,
+      });
+      const candidateName =
+        (parsedCv.success ? parsedCv.data.fullName : null) ||
+        app.cv.user.fullName ||
+        app.cv.title;
       return {
         ...app,
+        candidateName,
+        summary,
         personalityTypeName: typeInfo?.title[langKey] ?? null,
         personalityMatchPct: pMatch ? pMatch.matchPct : null,
-        personalityMatchLabel: pMatch
-          ? `${personalityMatchPctPrefix}: ${pMatch.matchPct}%`
-          : null,
         isPersonalityMatch: Boolean(pMatch?.isExactMatch),
       };
     })
@@ -447,7 +481,7 @@ export default async function MatchesPage({
           <input
             name="language"
             defaultValue={filters.language ?? ""}
-            placeholder="Til"
+            placeholder={filterLabels.languagePlaceholder}
             className="border-line rounded-xl border p-2"
           />
           <select
@@ -501,8 +535,13 @@ export default async function MatchesPage({
                       <div className="min-w-0 flex-1 space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="text-text text-base font-extrabold">
-                            {app.cv.title}
+                            {app.candidateName}
                           </span>
+                          {app.cv.title && app.cv.title !== app.candidateName ? (
+                            <span className="text-primary-text text-xs font-bold">
+                              {app.cv.title}
+                            </span>
+                          ) : null}
                           {app.personalityTypeName ? (
                             <span className="border-line bg-canvas text-subtle rounded-full border px-2.5 py-0.5 text-xs font-semibold">
                               {app.personalityTypeName}
@@ -513,17 +552,17 @@ export default async function MatchesPage({
                               {personalityMatchBadge}
                             </span>
                           ) : null}
-                          {app.personalityMatchLabel ? (
-                            <span className="border-line bg-canvas text-text rounded-full border px-2.5 py-0.5 text-xs font-bold">
-                              {app.personalityMatchLabel}
-                            </span>
-                          ) : null}
                           {stage ? (
                             <span className="bg-primary/10 text-primary rounded-full px-2.5 py-0.5 text-xs font-bold">
                               {STAGE_LABELS[stage]}
                             </span>
                           ) : null}
                         </div>
+                        {app.summary ? (
+                          <p className="text-text/90 text-xs leading-relaxed">
+                            {app.summary}
+                          </p>
+                        ) : null}
                         {app.note ? (
                           <p className="text-text/85 border-line bg-canvas/70 rounded-xl border px-3 py-2 text-xs leading-relaxed whitespace-pre-line">
                             {app.note}

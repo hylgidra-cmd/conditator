@@ -28,10 +28,11 @@ export default async function CandidatePage({
 }: {
   params: Promise<{ id: string; cvId: string }>;
 }) {
-  const { company } = await requireCompanyPage();
+  const { company, locale } = await requireCompanyPage();
   const t = await getTranslations("Candidate");
   const tStatus = await getTranslations("Company.status");
   const tErrors = await getTranslations("Errors");
+  const tCompany = await getTranslations("Company");
   const { id, cvId } = await params;
   const vacancy = await db.vacancy.findFirst({
     where: { id, companyId: company.id },
@@ -142,12 +143,26 @@ export default async function CandidatePage({
     getDecision(vacancy.id, cv.id),
   ]);
 
+  const cLang =
+    locale === "kk" || locale === "ru" || locale === "en" ? locale : "uz";
   const qualityBadgeLabel = quality
     ? quality.isMukammal
-      ? `🌟 Mukammal CV (${quality.score}%)`
-      : `📄 AI bahosi: ${quality.score}%`
+      ? cLang === "kk"
+        ? `🌟 Múkammal CV (${quality.score}%)`
+        : cLang === "ru"
+          ? `🌟 Отличное CV (${quality.score}%)`
+          : cLang === "en"
+            ? `🌟 Top CV (${quality.score}%)`
+            : `🌟 Mukammal CV (${quality.score}%)`
+      : cLang === "kk"
+        ? `📄 AI bahası: ${quality.score}%`
+        : cLang === "ru"
+          ? `📄 AI-оценка: ${quality.score}%`
+          : cLang === "en"
+            ? `📄 AI Score: ${quality.score}%`
+            : `📄 AI bahosi: ${quality.score}%`
     : null;
-  const lockedPdfLabel = "🔒 Obuna bilan PDF yuklash";
+  const lockedPdfLabel = tCompany("buySubBtn");
 
   return (
     <div className="mx-auto max-w-4xl space-y-5 px-4 py-8">

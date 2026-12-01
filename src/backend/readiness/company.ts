@@ -121,6 +121,26 @@ export async function attachCompanyPersonality(
             : dbT.titleUz
       : (fallback?.title[locale] ?? "");
 
+    const typeDesc = dbT
+      ? locale === "kk"
+        ? dbT.descriptionKk
+        : locale === "ru"
+          ? dbT.descriptionRu
+          : locale === "en"
+            ? dbT.descriptionEn
+            : dbT.descriptionUz
+      : (fallback?.description[locale] ?? "");
+
+    const typeStrengths = dbT
+      ? locale === "kk"
+        ? dbT.strengthsKk
+        : locale === "ru"
+          ? dbT.strengthsRu
+          : locale === "en"
+            ? dbT.strengthsEn
+            : dbT.strengthsUz
+      : (fallback?.strengths[locale] ?? "");
+
     const match = hasWanted
       ? computePersonalityMatchPct(result.typeCode, wantedTypes, wantedGroups)
       : null;
@@ -143,6 +163,8 @@ export async function attachCompanyPersonality(
         typeName,
         groupName: getGroupName(group, locale),
         group,
+        description: typeDesc,
+        strengths: typeStrengths,
         mindPct: result.mindPct,
         energyPct: result.energyPct,
         naturePct: result.naturePct,

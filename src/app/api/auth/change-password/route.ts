@@ -3,7 +3,11 @@ import { z } from "zod";
 import { hashPassword, verifyPassword } from "@/backend/auth/password";
 import { LIMITS, rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { passwordSchema } from "@/backend/auth/schemas";
-import { createSession, requireRole } from "@/backend/auth/session";
+import {
+  createSession,
+  getBrowserAccountTokens,
+  requireRole,
+} from "@/backend/auth/session";
 import { db } from "@/backend/db";
 import { ApiError, parseJson } from "@/backend/http/errors";
 import { clientIp } from "@/backend/http/request";
@@ -54,9 +58,14 @@ export const POST = route(async (request) => {
   ]);
 
   const response = NextResponse.json({ ok: true });
-  await createSession(response, user.id, {
-    userAgent: request.headers.get("user-agent"),
-    ipAddress: clientIp(request),
-  });
+  await createSession(
+    response,
+    user.id,
+    {
+      userAgent: request.headers.get("user-agent"),
+      ipAddress: clientIp(request),
+    },
+    getBrowserAccountTokens(request),
+  );
   return response;
 });

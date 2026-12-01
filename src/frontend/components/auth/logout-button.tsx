@@ -9,8 +9,21 @@ export function LogoutButton({ className }: { className?: string }) {
   const router = useRouter();
 
   async function onClick() {
-    await postJson("/api/auth/logout");
-    router.replace("/");
+    const res = await postJson<{
+      ok: boolean;
+      switchedToRole?: "STUDENT" | "COMPANY" | "ADMIN";
+    }>("/api/auth/logout");
+    if (res.ok && res.data.switchedToRole) {
+      const target =
+        res.data.switchedToRole === "ADMIN"
+          ? "/admin"
+          : res.data.switchedToRole === "COMPANY"
+            ? "/company"
+            : "/account";
+      router.replace(target);
+    } else {
+      router.replace("/");
+    }
     router.refresh();
   }
 

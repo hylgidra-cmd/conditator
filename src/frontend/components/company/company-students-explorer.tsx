@@ -1,7 +1,7 @@
 "use client";
 
 import type { WorkType } from "@prisma/client";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { CompanySubscriptionPlans } from "@/frontend/components/company/company-subscription-plans";
 import { postJson } from "@/backend/client/api";
@@ -165,6 +165,35 @@ export function CompanyStudentsExplorer({
   initialRegion = "",
 }: Props) {
   const t = useTranslations("CompanyTalentExplorer");
+  const locale = useLocale();
+  const langKey =
+    locale === "kk" || locale === "ru" || locale === "en" ? locale : "uz";
+  const skillFilterCopy = {
+    kk: {
+      title: "Keminde N kónlikpe sáykes",
+      all: "Barlıǵı (0–6)",
+      atLeast: (n: number) => `Keminde ${n} / 6`,
+      badge: (n: number) => `Kónlikpeler: ${n} / 6`,
+    },
+    uz: {
+      title: "Kamida N ta ko'nikma mos",
+      all: "Barchasi (0–6)",
+      atLeast: (n: number) => `Kamida ${n} / 6`,
+      badge: (n: number) => `Ko'nikmalar: ${n} / 6`,
+    },
+    ru: {
+      title: "Минимум N совпадений навыков",
+      all: "Все (0–6)",
+      atLeast: (n: number) => `Минимум ${n} / 6`,
+      badge: (n: number) => `Навыки: ${n} / 6`,
+    },
+    en: {
+      title: "At least N skills matched",
+      all: "All (0–6)",
+      atLeast: (n: number) => `At least ${n} / 6`,
+      badge: (n: number) => `Skills: ${n} / 6`,
+    },
+  }[langKey];
   const router = useRouter();
 
   // Search & Filter States
@@ -902,7 +931,7 @@ export function CompanyStudentsExplorer({
                 htmlFor="min-skill-match"
                 className="block text-[13px] font-extrabold text-[#1f1a18] dark:text-[#f6ede7]"
               >
-                {"Kamida N ta ko'nikma mos"}
+                {skillFilterCopy.title}
               </label>
               <select
                 id="min-skill-match"
@@ -910,10 +939,10 @@ export function CompanyStudentsExplorer({
                 onChange={(e) => setMinSkillMatch(Number(e.target.value))}
                 className="mt-2 h-9 w-full cursor-pointer rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] px-2.5 text-xs font-bold outline-none focus:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#15100e] dark:text-white"
               >
-                <option value={0}>{"Barchasi (0–6)"}</option>
+                <option value={0}>{skillFilterCopy.all}</option>
                 {[1, 2, 3, 4, 5, 6].map((n) => (
                   <option key={n} value={n}>
-                    {`Kamida ${n} / 6`}
+                    {skillFilterCopy.atLeast(n)}
                   </option>
                 ))}
               </select>
@@ -1048,6 +1077,11 @@ export function CompanyStudentsExplorer({
                           <p className="truncate text-xs font-medium text-[#5e5956] dark:text-[#b2aca7]">
                             {cand.roleTitle}
                           </p>
+                          {cand.about ? (
+                            <p className="mt-0.5 line-clamp-1 text-[11px] text-[#746d68] dark:text-[#a89f99]">
+                              {cand.about}
+                            </p>
+                          ) : null}
                           <div className="mt-1 flex items-center gap-1 text-[11px] font-medium text-[#706b67] dark:text-[#a09a96]">
                             <svg
                               aria-hidden
@@ -1075,7 +1109,7 @@ export function CompanyStudentsExplorer({
                         <div className="flex shrink-0 flex-col items-end gap-1.5">
                           {cand.skillMatchCount !== null ? (
                             <span className="rounded-full bg-[#f6ece4] px-2 py-0.5 text-[10px] font-extrabold text-[#da4e0c] dark:bg-[#35241b] dark:text-[#f2853b]">
-                              {`Ko'nikmalar: ${cand.skillMatchCount} / 6`}
+                              {skillFilterCopy.badge(cand.skillMatchCount)}
                             </span>
                           ) : null}
                           {topSkills.map((sk) => (
@@ -1086,7 +1120,7 @@ export function CompanyStudentsExplorer({
                         </div>
                       ) : cand.skillMatchCount !== null ? (
                         <span className="shrink-0 rounded-full bg-[#f6ece4] px-2 py-0.5 text-[10px] font-extrabold text-[#da4e0c] dark:bg-[#35241b] dark:text-[#f2853b]">
-                          {`Ko'nikmalar: ${cand.skillMatchCount} / 6`}
+                          {skillFilterCopy.badge(cand.skillMatchCount)}
                         </span>
                       ) : null}
                     </div>
@@ -1281,6 +1315,18 @@ export function CompanyStudentsExplorer({
                       ) : null}
                     </div>
                   </div>
+
+                  {/* PERSON SUMMARY SECTION (always shown at top of CV preview) */}
+                  {activeCandidate.about ? (
+                    <div className="border-b border-[#f0eae6] py-4 dark:border-[#3d2b22]">
+                      <h4 className="text-[14px] font-extrabold text-[#191513] dark:text-[#f9f4f0]">
+                        {t("aboutTitle")}
+                      </h4>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#4f4945] dark:text-[#d5c4b8]">
+                        {activeCandidate.about}
+                      </p>
+                    </div>
+                  ) : null}
 
                   {/* EDUCATION SECTION */}
                   <div className="border-b border-[#f0eae6] py-4 dark:border-[#3d2b22]">
@@ -1496,20 +1542,6 @@ export function CompanyStudentsExplorer({
                           );
                         })}
                       </ul>
-                    </div>
-                  ) : null}
-
-                  {/* GOAL / ABOUT FALLBACK WHEN NEITHER PROJECTS NOR EXPERIENCE */}
-                  {activeCandidate.projects.length === 0 &&
-                  activeCandidate.experience.length === 0 &&
-                  activeCandidate.about ? (
-                    <div className="border-b border-[#f0eae6] py-4 dark:border-[#3d2b22]">
-                      <h4 className="text-[14px] font-extrabold text-[#191513] dark:text-[#f9f4f0]">
-                        {t("aboutTitle")}
-                      </h4>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#635e5a] dark:text-[#c3afa0]">
-                        {activeCandidate.about}
-                      </p>
                     </div>
                   ) : null}
 

@@ -5,6 +5,7 @@ import { requireCompanyPage } from "@/backend/company/page";
 import { parsePrivacy, sanitizeCvData } from "@/backend/cv/privacy";
 import { evaluateCvQuality } from "@/backend/cv/quality";
 import { cvDataSchema } from "@/backend/cv/schema";
+import { buildCandidateSummary } from "@/backend/cv/summary";
 import { db } from "@/backend/db";
 import { isCompanySubscribedOrUnlocked } from "@/backend/payment/service";
 import {
@@ -357,15 +358,26 @@ export default async function CompanyStudentsPage({
 
       const pers = cv.user.personalityResults[0] ?? null;
       const persGroupCode = pers ? getPersonalityGroup(pers.typeCode) : null;
-      const persTypeTitle = pers
-        ? (PERSONALITY_TYPE_BY_CODE.get(pers.typeCode)?.title[localeKey] ?? null)
+      const persCatalog = pers
+        ? PERSONALITY_TYPE_BY_CODE.get(pers.typeCode)
         : null;
+      const persTypeTitle = persCatalog?.title[localeKey] ?? null;
       const personalityLabel =
         persGroupCode && persTypeTitle
           ? `${getGroupName(persGroupCode, localeKey)} · ${persTypeTitle}`
           : persGroupCode
             ? getGroupName(persGroupCode, localeKey)
             : null;
+
+      const candidateSummary = buildCandidateSummary({
+        data: safe,
+        title: cleanTitle,
+        skills: mergedSkills,
+        languages: langList.map((l) => l.name),
+        personalityDescription: persCatalog?.description[localeKey] ?? null,
+        personalityStrengths: persCatalog?.strengths[localeKey] ?? null,
+        locale: localeKey,
+      });
 
       const directionHaystack = [
         cleanTitle,
@@ -396,7 +408,7 @@ export default async function CompanyStudentsPage({
         ),
         photo,
         roleTitle: cleanTitle,
-        about: safe?.goal || "",
+        about: candidateSummary,
         location: displayLocation,
         regionKey: normalizeRegion(displayLocation),
         workTypes:

@@ -14,7 +14,9 @@ import {
 import { modelFor } from "@/backend/ai/provider";
 import { AiError } from "@/backend/ai/run";
 import { companyAccess } from "@/backend/company/access";
+import { parsePrivacy, sanitizeCvData } from "@/backend/cv/privacy";
 import { cvDataSchema } from "@/backend/cv/schema";
+import { buildCandidateSummary, type SummaryLocale } from "@/backend/cv/summary";
 import { db } from "@/backend/db";
 import { isVacancyUnlocked } from "@/backend/payment/service";
 import {
@@ -32,6 +34,16 @@ export type MatchNotice =
 
 export type MatchItem = {
   cvId: string;
+  /** Nomzod ismi (maxfiylik/obunaga qarab). */
+  fullName?: string | null;
+  /** CV sarlavhasi / kasbi. */
+  cvTitle?: string | null;
+  /** Nomzod haqida qisqacha ma'lumot (summary). */
+  summary?: string | null;
+  /** Qisqa ta'lim qatori (masalan: "QDU — Axborot texnologiyalari"). */
+  educationLine?: string | null;
+  /** Qisqa tajriba qatori (masalan: "Frontend dasturchi · Tech Corp"). */
+  experienceLine?: string | null;
   score: number;
   baseScore: number;
   likeBonus: number;
@@ -52,6 +64,8 @@ export type MatchItem = {
     typeName: string;
     groupName: string;
     group: string;
+    description?: string;
+    strengths?: string;
     mindPct: number;
     energyPct: number;
     naturePct: number;
@@ -97,8 +111,43 @@ export function matchHash(
     .digest("hex");
 }
 
-function displayInfo(row: CandidateRow, isLocked: boolean) {
+type CandidateProfileMeta = {
+  fullName: string | null;
+  cvTitle: string | null;
+  summary: string | null;
+  educationLine: string | null;
+  experienceLine: string | null;
+};
+
+function toSummaryLocale(locale: Lang): SummaryLocale {
+  return locale === "kk" || locale === "ru" || locale === "en" ? locale : "uz";
+}
+
+function isGenericCvTitle(title: string | null | undefined): boolean {
+  if (!title) return true;
+  const t = title.trim().toLowerCase();
+  return (
+    !t ||
+    t === "mening rezyumem" ||
+    t === "meniń rezyumem" ||
+    t === "моё резюме" ||
+    t === "мое резюме" ||
+    t === "my resume" ||
+    t === "my cv"
+  );
+}
+
+function displayInfo(
+  row: CandidateRow,
+  isLocked: boolean,
+  profile?: CandidateProfileMeta,
+) {
   return {
+    fullName: profile?.fullName ?? null,
+    cvTitle: profile?.cvTitle ?? null,
+    summary: profile?.summary ?? null,
+    educationLine: profile?.educationLine ?? null,
+    experienceLine: profile?.experienceLine ?? null,
     skills: row.skills.slice(0, 12),
     location: isLocked || row.hideAddress ? null : row.location,
   };
@@ -111,9 +160,11 @@ function keywordResults(
   decisions: Map<string, MatchDecision>,
   likesMap: Map<string, { count: number; byThisCompany: boolean }>,
   stagesMap: Map<string, CandidateStageType>,
+  skillMatchMap: Map<string, number>,
+  profilesMap: Map<string, CandidateProfileMeta>,
   isUnlocked: boolean,
 ): MatchItem[] {
-  return candidates
+  const scored = candidates
     .map((row, order) => {
       const baseScore = terms.length
         ? Math.round((100 * row.matchedTerms.length) / terms.length)
@@ -140,14 +191,17 @@ function keywordResults(
           matchedTerms: row.matchedTerms,
           decision: decisions.get(row.id) ?? ("NONE" as const),
           stage: stagesMap.get(row.id),
-          ...displayInfo(row, isLocked),
+          skillMatchCount: skillMatchMap.get(row.id) ?? null,
+          ...displayInfo(row, isLocked, profilesMap.get(row.id)),
         },
       };
     })
-    .filter(({ item }) => item.score >= 50)
-    .sort((a, b) => b.item.score - a.item.score || a.order - b.order)
-    .slice(0, MATCH_SHOW)
-    .map(({ item }) => item);
+    .sort((a, b) => b.item.score - a.item.score || a.order - b.order);
+
+  const strong = scored.filter(({ item }) => item.score >= 50);
+  const picked =
+    strong.length >= MATCH_SHOW ? strong.slice(0, MATCH_SHOW) : scored.slice(0, MATCH_SHOW);
+  return picked.map(({ item }) => item);
 }
 
 async function loadState(
@@ -160,7 +214,7 @@ async function loadState(
     candidates.map((row) => [row.id, matchHash(vacancy, row, locale)]),
   );
   const candidateIds = candidates.map((row) => row.id);
-  const [stored, likesData, stagesData, skillMatchesData, unlocked] =
+  const [stored, likesData, stagesData, skillMatchesData, cvProfilesData, unlocked] =
     await Promise.all([
       db.match.findMany({
         where: {
@@ -186,8 +240,70 @@ async function loadState(
         orderBy: { matchedCount: "desc" },
         select: { cvId: true, matchedCount: true },
       }),
+      candidateIds.length > 0
+        ? db.cv.findMany({
+            where: { id: { in: candidateIds } },
+            select: {
+              id: true,
+              title: true,
+              skills: true,
+              languages: true,
+              data: true,
+              privacy: true,
+              user: { select: { fullName: true, educationSummary: true } },
+            },
+          })
+        : Promise.resolve([]),
       isVacancyUnlocked(vacancy.companyId, vacancy.id),
     ]);
+
+  const summaryLocale = toSummaryLocale(locale);
+  const profilesMap = new Map<string, CandidateProfileMeta>();
+  for (const cv of cvProfilesData) {
+    const parsed = cvDataSchema.safeParse(cv.data);
+    const privacy = parsePrivacy(cv.privacy);
+    const safe = parsed.success
+      ? sanitizeCvData(parsed.data, { privacy, isLocked: !unlocked })
+      : null;
+
+    const fullName =
+      unlocked && !privacy.hideName
+        ? safe?.fullName || cv.user.fullName || null
+        : safe?.fullName || null;
+
+    const cvTitle = !isGenericCvTitle(cv.title)
+      ? cv.title
+      : safe?.experience[0]?.position || null;
+
+    const firstEdu = safe?.education[0];
+    const educationLine = firstEdu?.institution
+      ? [firstEdu.institution, firstEdu.field || firstEdu.degree]
+          .filter(Boolean)
+          .join(" — ")
+      : cv.user.educationSummary || null;
+
+    const firstExp = safe?.experience[0];
+    const experienceLine =
+      firstExp?.position || firstExp?.organization
+        ? [firstExp.position, firstExp.organization].filter(Boolean).join(" · ")
+        : null;
+
+    const summary = buildCandidateSummary({
+      data: safe,
+      title: cvTitle ?? cv.title,
+      skills: cv.skills,
+      languages: cv.languages,
+      locale: summaryLocale,
+    });
+
+    profilesMap.set(cv.id, {
+      fullName,
+      cvTitle,
+      summary,
+      educationLine,
+      experienceLine,
+    });
+  }
 
   const skillMatchMap = new Map<string, number>();
   for (const sm of skillMatchesData) {
@@ -222,6 +338,7 @@ async function loadState(
     likesMap,
     stagesMap,
     skillMatchMap,
+    profilesMap,
     isVacancyUnlocked: unlocked,
     stale: candidates.filter((row) => !validIds.has(row.id)),
   };
@@ -231,7 +348,7 @@ type State = Awaited<ReturnType<typeof loadState>>;
 
 function aiOutcome(state: State): MatchOutcome {
   const rows = new Map(state.candidates.map((row) => [row.id, row]));
-  const results = state.valid
+  const scored = state.valid
     .map((match) => {
       const row = rows.get(match.cvId);
       if (!row) return null;
@@ -257,15 +374,15 @@ function aiOutcome(state: State): MatchOutcome {
         decision: match.decision,
         stage: state.stagesMap.get(match.cvId),
         skillMatchCount: state.skillMatchMap.get(match.cvId) ?? null,
-        ...displayInfo(row, isLocked),
+        ...displayInfo(row, isLocked, state.profilesMap.get(match.cvId)),
       };
     })
-    .filter(
-      (item): item is NonNullable<typeof item> =>
-        item !== null && item.score >= 50,
-    )
-    .sort((a, b) => b.score - a.score || a.cvId.localeCompare(b.cvId))
-    .slice(0, MATCH_SHOW);
+    .filter((item): item is NonNullable<typeof item> => item !== null)
+    .sort((a, b) => b.score - a.score || a.cvId.localeCompare(b.cvId));
+
+  const strong = scored.filter((item) => item.score >= 50);
+  const results =
+    strong.length >= MATCH_SHOW ? strong.slice(0, MATCH_SHOW) : scored.slice(0, MATCH_SHOW);
 
   return {
     mode: "ai",
@@ -278,7 +395,10 @@ function aiOutcome(state: State): MatchOutcome {
   };
 }
 
-function fallbackOutcome(state: State, notice: MatchNotice): MatchOutcome {
+function fallbackOutcome(
+  state: State,
+  notice: MatchNotice | null,
+): MatchOutcome {
   return {
     mode: "fallback",
     notice,
@@ -288,6 +408,8 @@ function fallbackOutcome(state: State, notice: MatchNotice): MatchOutcome {
       state.decisions,
       state.likesMap,
       state.stagesMap,
+      state.skillMatchMap,
+      state.profilesMap,
       state.isVacancyUnlocked,
     ),
     stats: state.stats,
@@ -297,7 +419,7 @@ function fallbackOutcome(state: State, notice: MatchNotice): MatchOutcome {
   };
 }
 
-/** Sahifa ochilganda: faqat bazadagi natijalar, AI chaqirilmaydi. */
+/** Sahifa ochilganda: AI natijalari bo'lsa ularni, hali ishga tushirilmagan bo'lsa mavjud CV larni darhol ko'rsatadi. */
 export async function getMatchResults(
   company: Company,
   vacancy: Vacancy,
@@ -307,6 +429,8 @@ export async function getMatchResults(
   const state = await loadState(vacancy, locale, filters);
   if (!companyAccess(company).canRunMatching)
     return fallbackOutcome(state, "NO_SUBSCRIPTION");
+  if (state.valid.length === 0 && state.candidates.length > 0)
+    return fallbackOutcome(state, null);
   return aiOutcome(state);
 }
 

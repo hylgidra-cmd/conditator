@@ -29,7 +29,7 @@ export default async function VacanciesPage({
   const page = pageSchema.parse((await searchParams).page);
   const { items, pageCount } = await listVacancies(company.id, page);
   const ids = items.map((item) => item.id);
-  const [counts, appRows] = await Promise.all([
+  const [counts, appRows, visibleCvCount] = await Promise.all([
     decisionCounts(ids),
     ids.length > 0
       ? db.vacancyApplication.groupBy({
@@ -38,6 +38,13 @@ export default async function VacanciesPage({
           _count: { _all: true },
         })
       : [],
+    db.cv.count({
+      where: {
+        isVisible: true,
+        savedAt: { not: null },
+        user: { status: "ACTIVE", role: "STUDENT" },
+      },
+    }),
   ]);
   const appCounts = new Map(appRows.map((r) => [r.vacancyId, r._count._all]));
 
@@ -149,18 +156,23 @@ export default async function VacanciesPage({
                     ) : null}
                     <div className="border-line/70 flex flex-wrap items-center gap-3 border-t pt-3 text-sm font-semibold">
                       <Link
+                        href={`/company/vacancies/${vacancy.id}/matches`}
+                        className="bg-primary text-on-primary shadow-primary hover:bg-primary-hover inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold transition-all"
+                      >
+                        <span>{t("list.candidates")}</span>
+                        {visibleCvCount > 0 ? (
+                          <span className="rounded-full bg-white/20 px-1.5 py-0.2 text-[10px] font-black">
+                            {visibleCvCount}
+                          </span>
+                        ) : null}
+                      </Link>
+                      <Link
                         href={`/company/vacancies/${vacancy.id}/matches?tab=applications`}
-                        className="bg-primary-soft text-primary-text rounded-xl px-3 py-1 text-xs font-bold hover:underline"
+                        className="bg-primary-soft text-primary-text rounded-xl px-3 py-1.5 text-xs font-bold hover:underline"
                       >
                         {t("list.applicationsCount", {
                           count: appCounts.get(vacancy.id) ?? 0,
                         })}
-                      </Link>
-                      <Link
-                        href={`/company/vacancies/${vacancy.id}/matches`}
-                        className="text-primary-text text-xs font-bold hover:underline"
-                      >
-                        {t("list.candidates")}
                       </Link>
                       <Link
                         href={`/company/vacancies/${vacancy.id}`}

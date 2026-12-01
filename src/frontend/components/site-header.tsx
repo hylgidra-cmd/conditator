@@ -3,9 +3,9 @@ import { buttonClass } from "@/frontend/components/ds/button";
 import { cn, FOCUS_RING } from "@/frontend/components/ds/cn";
 import { Logo } from "@/frontend/components/ds/logo";
 import { Link } from "@/i18n/navigation";
-import { currentUser } from "@/backend/auth/current-user";
+import { browserAccounts, currentUser } from "@/backend/auth/current-user";
 import { getUnreadMessageCount } from "@/backend/chat/unread";
-import { LogoutButton } from "./auth/logout-button";
+import { AccountSwitcher } from "./auth/account-switcher";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileMenu } from "./mobile-menu";
 import { ActivePageBadge, NavLinks } from "./nav-links";
@@ -20,9 +20,12 @@ export async function SiteHeader() {
   const t = await getTranslations("Header");
   const tTheme = await getTranslations("Theme");
   const user = await currentUser();
-  const unreadCount = user
-    ? await getUnreadMessageCount(user.id, user.role)
-    : 0;
+  const [unreadCount, accounts] = user
+    ? await Promise.all([
+        getUnreadMessageCount(user.id, user.role),
+        browserAccounts(),
+      ])
+    : [0, []];
 
   const sections = [
     { href: "/#student-journey", label: t("navStudents") },
@@ -93,63 +96,11 @@ export async function SiteHeader() {
           <LocaleSwitcher />
           <span className="hidden sm:inline-flex">{themeToggle}</span>
           {user ? (
-            user.role === "STUDENT" || user.role === "COMPANY" ? (
-              <Link
-                href="/account"
-                className={cn(
-                  "hidden h-9 items-center gap-2 rounded-full border border-[#f5ccb0] bg-[#fff4ec] px-4 text-xs font-bold text-[#9a3412] shadow-[0_2px_8px_rgba(240,90,18,0.08)] transition-all hover:border-[#f05a12]/60 hover:bg-[#ffe8d6] lg:inline-flex dark:border-orange-500/35 dark:bg-[#23150e] dark:text-[#ffb07a] dark:shadow-[0_4px_14px_rgba(0,0,0,0.4)] dark:hover:border-orange-400/65 dark:hover:bg-[#311c11]",
-                  FOCUS_RING,
-                )}
-              >
-                {user.role === "STUDENT" ? (
-                  <svg
-                    aria-hidden
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="text-[#f05a12] dark:text-[#ff8c42]"
-                  >
-                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                    <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
-                  </svg>
-                ) : (
-                  <svg
-                    aria-hidden
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="text-[#f05a12] dark:text-[#ff8c42]"
-                  >
-                    <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
-                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                  </svg>
-                )}
-                <span>
-                  {user.role === "STUDENT"
-                    ? t("studentBadge")
-                    : t("employerBadge")}
-                </span>
-              </Link>
-            ) : (
-              <span className="hidden lg:block">
-                <LogoutButton
-                  className={cn(
-                    buttonClass({ variant: "outline", size: "sm" }),
-                    "!rounded-full !px-5",
-                  )}
-                />
-              </span>
-            )
+            <AccountSwitcher
+              currentRole={user.role}
+              currentEmail={user.email}
+              accounts={accounts}
+            />
           ) : (
             <div className="hidden items-center gap-2.5 sm:flex">
               <Link
@@ -181,8 +132,11 @@ export async function SiteHeader() {
               <>
                 <span className="sm:hidden">{themeToggle}</span>
                 {user ? (
-                  <LogoutButton
-                    className={buttonClass({ variant: "outline", size: "sm" })}
+                  <AccountSwitcher
+                    currentRole={user.role}
+                    currentEmail={user.email}
+                    accounts={accounts}
+                    variant="inline"
                   />
                 ) : (
                   <>

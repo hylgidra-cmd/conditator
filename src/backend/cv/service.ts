@@ -357,7 +357,12 @@ export async function saveOwnCv(
 
   if (input.createNew) {
     return db.cv.create({
-      data: { userId, isVisible: false, isPaid: FREE_ACCESS_MODE, ...fields },
+      data: {
+        userId,
+        isVisible: FREE_ACCESS_MODE,
+        isPaid: FREE_ACCESS_MODE,
+        ...fields,
+      },
       select: STUDENT_CV_SELECT,
     });
   }
@@ -390,7 +395,12 @@ export async function saveOwnCv(
   }
 
   return db.cv.create({
-    data: { userId, isVisible: false, isPaid: FREE_ACCESS_MODE, ...fields },
+    data: {
+      userId,
+      isVisible: FREE_ACCESS_MODE,
+      isPaid: FREE_ACCESS_MODE,
+      ...fields,
+    },
     select: STUDENT_CV_SELECT,
   });
 }

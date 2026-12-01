@@ -14,10 +14,67 @@ import { DecisionBadge } from "./decision-badge";
 const FEW = 5;
 const WEAK_SCORE = 50;
 
+const PANEL_COPY = {
+  kk: {
+    summaryLabel: "Talaban tuwralı qısqasha",
+    aiNoteLabel: "AI juwmaǵı",
+    personalityMatch: "Xarakteri sáykes",
+    skillsMatched: (n: number) => `Kónlikpeler: ${n} / 6`,
+    buySubBtn: "🔓 Abuna satıp alıw (14 900 som)",
+    activateSubBtn: "🔓 Abunanı belsendiriw",
+    lockedBanner:
+      "Talabanlardıń tolıq atı, telefon nomeri, Telegram, emaili hám PDF rezyumesin kóriw ushın Kompaniya Abunasın belsendiriń.",
+    modalTitle: "Kompaniya Abunası — Tarifti tańlań",
+    modalDesc:
+      "Tarifti tańlap chek súwretin jiberiń. Admin tastıyıqlaǵannan keyin barlıq talabanlardıń kontaktleri, PDF rezyumeleri hám AI saralaw dárhal ashıladı.",
+  },
+  uz: {
+    summaryLabel: "Nomzod haqida qisqacha",
+    aiNoteLabel: "AI xulosasi",
+    personalityMatch: "Xarakteri mos",
+    skillsMatched: (n: number) => `Ko'nikmalar: ${n} / 6`,
+    buySubBtn: "🔓 Obuna sotib olish (14 900 so'm)",
+    activateSubBtn: "🔓 Obuna faollashtirish",
+    lockedBanner:
+      "Nomzodlarning to'liq ismi, telefon raqami, Telegram, emaili va PDF rezyumesini ko'rish uchun Kompaniya Obunasini faollashtiring.",
+    modalTitle: "Kompaniya Obunasi — Tarifni tanlang",
+    modalDesc:
+      "Tarifni tanlab chek rasmini yuboring. Admin tasdiqlagach barcha nomzodlarning kontaktlari, PDF rezyumelari va AI saralash darhol ochiladi.",
+  },
+  ru: {
+    summaryLabel: "Кратко о кандидате",
+    aiNoteLabel: "Комментарий AI",
+    personalityMatch: "Характер подходит",
+    skillsMatched: (n: number) => `Навыки: ${n} / 6`,
+    buySubBtn: "🔓 Купить подписку (14 900 сум)",
+    activateSubBtn: "🔓 Активировать подписку",
+    lockedBanner:
+      "Активируйте подписку компании, чтобы открыть полное имя, телефон, Telegram, email и PDF-резюме кандидатов.",
+    modalTitle: "Подписка компании — выберите тариф",
+    modalDesc:
+      "Выберите тариф и отправьте чек. После подтверждения администратором контакты, PDF-резюме и AI-подбор откроются сразу.",
+  },
+  en: {
+    summaryLabel: "Candidate summary",
+    aiNoteLabel: "AI summary",
+    personalityMatch: "Personality match",
+    skillsMatched: (n: number) => `Skills: ${n} / 6`,
+    buySubBtn: "🔓 Activate plan (14,900 UZS)",
+    activateSubBtn: "🔓 Activate subscription",
+    lockedBanner:
+      "Activate a company subscription to view full candidate names, phone numbers, Telegram, email, and PDF resumes.",
+    modalTitle: "Company Subscription — Choose a plan",
+    modalDesc:
+      "Select a plan and upload your receipt. Once approved by admin, contacts, PDF resumes, and AI matching unlock immediately.",
+  },
+} as const;
+
 function scoreTone(score: number) {
-  if (score >= 75) return "bg-green-100 text-green-800";
-  if (score >= WEAK_SCORE) return "bg-amber-100 text-amber-800";
-  return "bg-gray-100 text-gray-700";
+  if (score >= 75)
+    return "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+  if (score >= WEAK_SCORE)
+    return "bg-amber-500/15 text-amber-800 dark:text-amber-300";
+  return "bg-black/5 text-subtle dark:bg-white/10";
 }
 
 export function MatchPanel({
@@ -31,6 +88,9 @@ export function MatchPanel({
 }) {
   const t = useTranslations("Matches");
   const locale = useLocale();
+  const langKey =
+    locale === "kk" || locale === "ru" || locale === "en" ? locale : "uz";
+  const copy = PANEL_COPY[langKey];
   const errorText = useErrorText();
   const [outcome, setOutcome] = useState(initial);
   const [running, setRunning] = useState(false);
@@ -59,9 +119,9 @@ export function MatchPanel({
 
   return (
     <div className="space-y-5">
-      <div className="border-border bg-surface space-y-3 rounded-2xl border p-4 shadow-sm">
+      <div className="border-line bg-card/90 shadow-soft space-y-3 rounded-3xl border p-5 backdrop-blur-md">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-muted text-sm">
+          <p className="text-subtle text-sm font-medium">
             {t("considered", { count: outcome.considered })}
           </p>
           {canRun ? (
@@ -70,28 +130,32 @@ export function MatchPanel({
               onClick={run}
               disabled={running}
               aria-busy={running}
-              className="bg-brand text-brand-foreground rounded-lg px-5 py-2 font-semibold disabled:opacity-60"
+              className="bg-primary text-on-primary shadow-primary hover:bg-primary-hover cursor-pointer rounded-2xl px-5 py-2.5 text-xs font-extrabold transition-all disabled:opacity-60"
             >
-              {running ? t("running") : neverRun ? t("run") : t("refresh")}
+              {running
+                ? t("running")
+                : neverRun || (mode === "fallback" && pending > 0)
+                  ? t("run")
+                  : t("refresh")}
             </button>
           ) : (
             <button
               type="button"
               onClick={() => setShowCardModal(true)}
-              className="bg-primary text-on-primary shadow-primary hover:bg-primary-hover cursor-pointer rounded-xl px-4 py-2 text-xs font-extrabold transition-colors"
+              className="bg-primary text-on-primary shadow-primary hover:bg-primary-hover cursor-pointer rounded-2xl px-4 py-2 text-xs font-extrabold transition-colors"
             >
-              {"🔓 Obuna sotib olish (14 900 so'm)"}
+              {copy.buySubBtn}
             </button>
           )}
         </div>
         {running ? (
-          <p className="text-muted text-sm">{t("runningHint")}</p>
+          <p className="text-subtle text-sm">{t("runningHint")}</p>
         ) : null}
         {neverRun && !running ? (
           <p className="text-sm">{t("neverRun", { count: pending })}</p>
         ) : null}
-        {!neverRun && mode === "ai" && pending > 0 && !running ? (
-          <p className="text-sm">{t("pending", { count: pending })}</p>
+        {!neverRun && pending > 0 && !running && canRun ? (
+          <p className="text-subtle text-xs">{t("pending", { count: pending })}</p>
         ) : null}
         <FormAlert>{errorText(error)}</FormAlert>
       </div>
@@ -108,21 +172,21 @@ export function MatchPanel({
               onClick={() => setShowCardModal(true)}
               className="bg-primary text-on-primary shadow-primary hover:bg-primary-hover cursor-pointer rounded-xl px-4 py-2 text-xs font-extrabold transition-colors"
             >
-              {"🔓 Obuna faollashtirish"}
+              {copy.activateSubBtn}
             </button>
           ) : null}
         </div>
       ) : null}
 
-      {!neverRun && results.length < FEW ? (
-        <div className="border-border bg-surface space-y-1 rounded-2xl border p-4 text-sm">
+      {!neverRun && results.length === 0 && (
+        <div className="border-line bg-card/90 shadow-soft space-y-1 rounded-3xl border p-6 text-sm">
           <p className="font-semibold">
             {stats.visible === 0
               ? t("few.noCvs")
               : t("few.title", { count: stats.passed })}
           </p>
           {stats.visible > 0 ? (
-            <p className="text-muted">
+            <p className="text-subtle">
               {t("few.stats", {
                 visible: stats.visible,
                 workType: stats.droppedWorkType,
@@ -132,27 +196,38 @@ export function MatchPanel({
             </p>
           ) : null}
         </div>
+      )}
+
+      {!neverRun && results.length > 0 && results.length < FEW && stats.passed < FEW ? (
+        <div className="border-line bg-card/70 space-y-1 rounded-2xl border px-4 py-3 text-xs">
+          <p className="text-subtle">
+            {t("few.stats", {
+              visible: stats.visible,
+              workType: stats.droppedWorkType,
+              language: stats.droppedLanguage,
+              location: stats.droppedLocation,
+            })}
+          </p>
+        </div>
       ) : null}
 
       {results.length > 0 ? (
-        <section className="space-y-3">
-          <h2 className="text-lg font-semibold">
+        <section className="space-y-4">
+          <h2 className="text-text text-lg font-extrabold">
             {mode === "ai" ? t("resultsAi") : t("resultsKeyword")}
           </h2>
-          {weak ? <p className="text-muted text-sm">{t("weak")}</p> : null}
+          {weak ? <p className="text-subtle text-sm">{t("weak")}</p> : null}
           {hasLocked ? (
             <div className="border-primary/30 bg-primary-soft/80 flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4 backdrop-blur-md">
               <p className="text-text text-sm font-medium">
-                {
-                  "Nomzodlarning to'liq ismi, telefon raqami, Telegram, emaili va PDF rezyumesini ko'rish uchun Kompaniya Obunasini faollashtiring."
-                }
+                {copy.lockedBanner}
               </p>
               <button
                 type="button"
                 onClick={() => setShowCardModal(true)}
                 className="bg-primary text-on-primary shadow-primary hover:bg-primary-hover cursor-pointer rounded-xl px-5 py-2.5 text-xs font-extrabold transition-colors"
               >
-                {"🔓 Obuna sotib olish (14 900 so'm)"}
+                {copy.buySubBtn}
               </button>
             </div>
           ) : outcome.isVacancyUnlocked ? (
@@ -160,98 +235,137 @@ export function MatchPanel({
               {t("unlockedBanner")}
             </div>
           ) : null}
-          <ol className="space-y-3">
-            {results.map((item, index) => (
-              <li
-                key={item.cvId}
-                className="border-border bg-surface space-y-2 rounded-2xl border p-4 shadow-sm"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-semibold">
-                      {t("candidate", { n: index + 1 })}
-                    </h3>
-                    <DecisionBadge decision={item.decision} />
-                    {item.isLocked ? (
-                      <span className="bg-primary-soft text-primary-text rounded-full px-2.5 py-0.5 text-xs font-semibold">
-                        {t("lockedBadge")}
-                      </span>
-                    ) : null}
-                    {item.personality?.isPersonalityMatch ? (
-                      <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
-                        {"Xarakteri mos"}
-                      </span>
-                    ) : null}
-                    {item.skillMatchCount !== null &&
-                    item.skillMatchCount !== undefined ? (
-                      <span className="bg-primary-soft text-primary-text rounded-full px-2.5 py-0.5 text-xs font-extrabold">
-                        {`Ko'nikmalar: ${item.skillMatchCount} / 6`}
-                      </span>
-                    ) : null}
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    {item.personality?.personalityMatchPct !== null &&
-                    item.personality?.personalityMatchPct !== undefined ? (
-                      <span className="border-line bg-canvas text-text rounded-full border px-2.5 py-1 text-xs font-bold">
-                        {`Xarakter mosligi: ${item.personality.personalityMatchPct}%`}
-                      </span>
-                    ) : null}
-                    <span
-                      className={`rounded-full px-3 py-1 text-sm font-bold ${scoreTone(item.score)}`}
-                      title={mode === "ai" ? t("scoreAi") : t("scoreKeyword")}
-                    >
-                      {t("score", { score: item.score })}
-                    </span>
-                  </div>
-                </div>
-                <p className="text-sm">
-                  {item.reason ??
-                    (item.matchedTerms && item.matchedTerms.length > 0
-                      ? t("matchedTerms", {
-                          terms: item.matchedTerms.join(", "),
-                        })
-                      : t("noTerms"))}
-                </p>
-                {item.personality && item.personality.typeName && (
-                  <p className="text-muted text-xs font-medium">
-                    {`${item.personality.typeName} · ${item.personality.groupName}`}
-                  </p>
-                )}
-                {item.location ? (
-                  <p className="text-muted text-sm">
-                    {t("location", { location: item.location })}
-                  </p>
-                ) : null}
-                {item.skills.length > 0 ? (
-                  <ul className="flex flex-wrap gap-1.5">
-                    {item.skills.map((skill) => (
-                      <li
-                        key={skill}
-                        className="bg-brand-soft rounded px-2 py-0.5 text-xs"
+          <ol className="space-y-4">
+            {results.map((item, index) => {
+              const displayName =
+                item.fullName?.trim() || t("candidate", { n: index + 1 });
+              const summaryText =
+                item.summary?.trim() ||
+                item.personality?.description?.trim() ||
+                null;
+
+              return (
+                <li
+                  key={item.cvId}
+                  className="border-line bg-card/90 shadow-soft hover:border-primary/40 space-y-3.5 rounded-3xl border p-5 backdrop-blur-md transition-all"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="text-text text-base font-extrabold">
+                          {displayName}
+                        </h3>
+                        <DecisionBadge decision={item.decision} />
+                        {item.isLocked ? (
+                          <span className="bg-primary-soft text-primary-text rounded-full px-2.5 py-0.5 text-xs font-semibold">
+                            {t("lockedBadge")}
+                          </span>
+                        ) : null}
+                        {item.personality?.isPersonalityMatch ? (
+                          <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                            {copy.personalityMatch}
+                          </span>
+                        ) : null}
+                        {item.skillMatchCount !== null &&
+                        item.skillMatchCount !== undefined &&
+                        item.skillMatchCount > 0 ? (
+                          <span className="bg-primary-soft text-primary-text rounded-full px-2.5 py-0.5 text-xs font-extrabold">
+                            {copy.skillsMatched(item.skillMatchCount)}
+                          </span>
+                        ) : null}
+                      </div>
+                      {item.cvTitle ? (
+                        <p className="text-primary-text text-sm font-bold">
+                          {item.cvTitle}
+                        </p>
+                      ) : null}
+                    </div>
+
+                    {item.score > 0 ? (
+                      <span
+                        className={`shrink-0 rounded-full px-3 py-1 text-xs font-extrabold ${scoreTone(item.score)}`}
+                        title={
+                          mode === "ai" ? t("scoreAi") : t("scoreKeyword")
+                        }
                       >
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                <div className="flex flex-wrap gap-4 text-sm font-semibold">
-                  <Link
-                    href={`/company/vacancies/${vacancyId}/candidates/${item.cvId}`}
-                    className="text-brand hover:underline"
-                  >
-                    {t("openCv")}
-                  </Link>
-                  {!item.isLocked ? (
-                    <a
-                      href={`/api/cv/${item.cvId}/pdf?vacancyId=${vacancyId}`}
-                      className="text-brand hover:underline"
-                    >
-                      {t("downloadPdf")}
-                    </a>
+                        {t("score", { score: item.score })}
+                      </span>
+                    ) : null}
+                  </div>
+
+                  {/* Nomzod haqida qisqacha summary (test javoblari o'rniga) */}
+                  {summaryText ? (
+                    <div className="border-line/70 bg-canvas/75 rounded-2xl border p-3.5">
+                      <p className="text-subtle mb-1 text-[11px] font-extrabold tracking-wide uppercase">
+                        {copy.summaryLabel}
+                      </p>
+                      <p className="text-text text-sm leading-relaxed">
+                        {summaryText}
+                      </p>
+                    </div>
                   ) : null}
-                </div>
-              </li>
-            ))}
+
+                  {item.reason ? (
+                    <p className="text-subtle text-xs leading-relaxed">
+                      <strong className="text-text">{copy.aiNoteLabel}:</strong>{" "}
+                      {item.reason}
+                    </p>
+                  ) : null}
+
+                  {(item.experienceLine ||
+                    item.educationLine ||
+                    item.location ||
+                    item.personality?.typeName) && (
+                    <div className="text-subtle flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium">
+                      {item.experienceLine ? (
+                        <span>💼 {item.experienceLine}</span>
+                      ) : null}
+                      {item.educationLine ? (
+                        <span>🎓 {item.educationLine}</span>
+                      ) : null}
+                      {item.location ? (
+                        <span>📍 {item.location}</span>
+                      ) : null}
+                      {item.personality?.typeName ? (
+                        <span className="border-line bg-canvas text-text rounded-full border px-2.5 py-0.5 text-[11px] font-semibold">
+                          {item.personality.typeName}
+                        </span>
+                      ) : null}
+                    </div>
+                  )}
+
+                  {item.skills.length > 0 ? (
+                    <ul className="flex flex-wrap gap-1.5">
+                      {item.skills.map((skill) => (
+                        <li
+                          key={skill}
+                          className="border-line bg-card-cool text-text rounded-lg border px-2.5 py-0.5 text-xs font-semibold"
+                        >
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+
+                  <div className="border-line/60 flex flex-wrap items-center gap-3 border-t pt-3">
+                    <Link
+                      href={`/company/vacancies/${vacancyId}/candidates/${item.cvId}`}
+                      className="bg-primary text-on-primary shadow-primary hover:bg-primary-hover inline-flex items-center rounded-xl px-4 py-2 text-xs font-extrabold transition-all"
+                    >
+                      {t("openCv")}
+                    </Link>
+                    {!item.isLocked ? (
+                      <a
+                        href={`/api/cv/${item.cvId}/pdf?vacancyId=${vacancyId}`}
+                        className="border-line bg-canvas text-text hover:border-primary inline-flex items-center rounded-xl border px-4 py-2 text-xs font-bold transition-colors"
+                      >
+                        {t("downloadPdf")}
+                      </a>
+                    ) : null}
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </section>
       ) : null}
@@ -267,12 +381,10 @@ export function MatchPanel({
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="text-text text-lg font-black">
-                  {"Kompaniya Obunasi — Tarifni tanlang"}
+                  {copy.modalTitle}
                 </h3>
                 <p className="text-subtle mt-1 text-xs leading-relaxed">
-                  {
-                    "Tarifni tanlab chek rasmini yuboring. Admin tasdiqlagach barcha nomzodlarning kontaktlari, PDF rezyumelari va AI saralash darhol ochiladi."
-                  }
+                  {copy.modalDesc}
                 </p>
               </div>
               <button

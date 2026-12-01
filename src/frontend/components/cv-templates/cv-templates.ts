@@ -594,12 +594,12 @@ function renderPersonalityBlock(
   const isRu = lang === "ru";
   const isEn = lang === "en";
   const headingPrefix = isKk
-    ? "Jeke qásiyet"
+    ? "Qısqasha profil"
     : isRu
-      ? "Личность"
+      ? "Краткий профиль"
       : isEn
-        ? "Personality"
-        : "Shaxsiyat";
+        ? "Profile summary"
+        : "Qisqacha profil";
   const strengthsLbl = isKk
     ? "Qaysı jumıslarda kúshli"
     : isRu
@@ -607,28 +607,8 @@ function renderPersonalityBlock(
       : isEn
         ? "Strongest in"
         : "Qaysi ishlarda kuchli";
-  const footerPrefix = isKk
-    ? "Candidator jeke qásiyet testi"
-    : isRu
-      ? "Тест личности Candidator"
-      : isEn
-        ? "Candidator personality test"
-        : "Candidator shaxsiyat testi";
 
-  const dt = new Date(p.createdAt);
-  const dd = String(dt.getDate()).padStart(2, "0");
-  const mm = String(dt.getMonth() + 1).padStart(2, "0");
-  const yyyy = dt.getFullYear();
-  const dateStr = isNaN(dt.getTime()) ? "" : `, ${dd}.${mm}.${yyyy}`;
-
-  const barsHtml = p.scales
-    .map((bar) => {
-      const pos = Math.max(4, Math.min(96, bar.rightPct));
-      return `<div class="cv-pers-row"><div class="cv-pers-lbls"><span>${esc(bar.leftLabel)}</span><span>${esc(bar.rightLabel)}</span></div><div class="cv-pers-track"><i class="cv-pers-fill" style="width:${pos}%"></i><b class="cv-pers-dot" style="left:${pos}%"></b></div></div>`;
-    })
-    .join("");
-
-  return `<section class="s cv-pers"><h3 class="s-t">${esc(headingPrefix)}: ${esc(p.typeName)} <span class="cv-pers-grp">(${esc(p.groupName)})</span></h3><div class="s-b"><p class="cv-pers-desc">${esc(p.description)}</p>${p.strengths ? `<p class="cv-pers-str"><strong>${esc(strengthsLbl)}:</strong> ${esc(p.strengths)}</p>` : ""}<div class="cv-pers-bars">${barsHtml}</div><div class="cv-pers-foot">${esc(footerPrefix)}${esc(dateStr)}</div></div></section>`;
+  return `<section class="s cv-pers"><h3 class="s-t">${esc(headingPrefix)}: ${esc(p.typeName)} <span class="cv-pers-grp">(${esc(p.groupName)})</span></h3><div class="s-b"><p class="cv-pers-desc">${esc(p.description)}</p>${p.strengths ? `<p class="cv-pers-str"><strong>${esc(strengthsLbl)}:</strong> ${esc(p.strengths)}</p>` : ""}</div></section>`;
 }
 
 /* ------------------------------------------------------------------ */

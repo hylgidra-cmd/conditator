@@ -211,13 +211,20 @@ export async function filterCandidates(
       },
     }),
     db.$queryRaw<
-      Array<Omit<CandidateRow, "skillHits"> & { skillHits: number }>
+      Array<
+        Omit<CandidateRow, "skillHits"> & {
+          skillHits: number;
+          workTypeMatches: boolean;
+        }
+      >
     >(Prisma.sql`
       SELECT c.id, c.language, c.skills, c.languages, c.location,
         COALESCE((c.privacy->>'hideAddress')::boolean, false) AS "hideAddress",
         c."savedAt",
         cardinality(ARRAY(SELECT unnest(c.skills) INTERSECT SELECT unnest(${skills}::text[])))::int AS "skillHits",
-        ARRAY(SELECT t FROM unnest(${terms}::text[]) AS t WHERE strpos(c."searchText", t) > 0) AS "matchedTerms"
+        ARRAY(SELECT t FROM unnest(${terms}::text[]) AS t WHERE strpos(c."searchText", t) > 0) AS "matchedTerms",
+        (${workType}::text IS NULL OR cardinality(c."workTypes") = 0
+         OR ${workType}::text::"WorkType" = ANY(c."workTypes")) AS "workTypeMatches"
       FROM "Cv" c
       JOIN "User" u ON u.id = c."userId"
       WHERE c."isVisible" AND c."savedAt" IS NOT NULL
@@ -234,31 +241,60 @@ export async function filterCandidates(
           SELECT 1 FROM "UserLanguage" ul WHERE ul."userId" = u.id
           AND ul.language ILIKE '%' || ${filters.language ?? ""} || '%'
         ))
-        AND (${workType}::text IS NULL OR cardinality(c."workTypes") = 0
-             OR ${workType}::text::"WorkType" = ANY(c."workTypes"))
-      ORDER BY "skillHits" DESC, cardinality(ARRAY(SELECT t FROM unnest(${terms}::text[]) AS t WHERE strpos(c."searchText", t) > 0)) DESC,
-        c."savedAt" DESC, c.id
+      ORDER BY
+        "workTypeMatches" DESC,
+        "skillHits" DESC,
+        cardinality(ARRAY(SELECT t FROM unnest(${terms}::text[]) AS t WHERE strpos(c."searchText", t) > 0)) DESC,
+        c."savedAt" DESC,
+        c.id
       LIMIT ${SQL_ROW_CAP}
     `),
   ]);
 
+  let droppedWorkType = 0;
   let droppedLanguage = 0;
   let droppedLocation = 0;
   const passed: CandidateRow[] = [];
+  const softFallback: CandidateRow[] = [];
   for (const row of rows) {
-    if (!languagesMatch(vacancy.languages, row)) droppedLanguage++;
-    else if (!locationPasses(vacancy, row.location)) droppedLocation++;
-    else passed.push(row);
+    const cleanRow: CandidateRow = {
+      id: row.id,
+      language: row.language,
+      skills: row.skills,
+      languages: row.languages,
+      location: row.location,
+      hideAddress: row.hideAddress,
+      savedAt: row.savedAt,
+      skillHits: row.skillHits,
+      matchedTerms: row.matchedTerms,
+    };
+    if (!row.workTypeMatches) {
+      droppedWorkType++;
+      softFallback.push(cleanRow);
+    } else if (!languagesMatch(vacancy.languages, cleanRow)) {
+      droppedLanguage++;
+      softFallback.push(cleanRow);
+    } else if (!locationPasses(vacancy, cleanRow.location)) {
+      droppedLocation++;
+      softFallback.push(cleanRow);
+    } else {
+      passed.push(cleanRow);
+    }
   }
 
+  // Qat'iy filtrdan kam nomzod o'tsa, qolgan ochiq CV larni ham eng mos tartibda ko'rsatamiz
+  // (shunda bo'sh ro'yxat chiqib qolmaydi, lekin to'liq moslar doim birinchi turadi).
+  const combined =
+    passed.length >= MAX_CANDIDATES
+      ? passed.slice(0, MAX_CANDIDATES)
+      : [...passed, ...softFallback].slice(0, MAX_CANDIDATES);
+
   return {
-    candidates: passed.slice(0, MAX_CANDIDATES),
+    candidates: combined,
     terms,
     stats: {
       visible,
-      // Chegaraga yetilsa qolganlari ish turi sababli emas, tartib sababli qoladi.
-      droppedWorkType:
-        rows.length < SQL_ROW_CAP ? Math.max(0, visible - rows.length) : 0,
+      droppedWorkType,
       droppedLanguage,
       droppedLocation,
       passed: passed.length,

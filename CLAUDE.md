@@ -167,6 +167,8 @@ tests/                 Vitest integratsiya testlari
 - So'rov tanasi faqat `parseJson` yoki `readBodyLimited` orqali o'qiladi (chunked tana ham chegarada to'xtaydi). `request.json()` / `formData()` ni to'g'ridan-to'g'ri chaqirmang.
 - Mijoz IP si `clientIp`: `X-Forwarded-For` ning OXIRGI qiymati (proksi qo'shgani). Caddy bu sarlavhani o'zi qo'yishi kerak.
 - Tarjimalar brauzerga bo'lim bo'yicha (`ClientMessages` + har bo'lim `layout.tsx` dagi `namespaces`). Client komponentda yangi namespace ishlatsangiz, o'sha layoutga qo'shing.
+- Pentest (2026-12-01): `docs/SECURITY-AUDIT-2026-12.md`. Login akkaunt bo'yicha ham cheklangan (`LIMITS.loginAccount`, IP ga bog'liq emas), parol tiklash email va IP bo'yicha (`sendCodeEmail`, `sendCodeIp`). `route()` javobga `Cache-Control: no-store` qo'yadi (handler o'zi qo'ymagan bo'lsa). Prod seed standart parolli demo akkauntlarni bloklaydi (`lockDemoAccountsInProduction`).
+- Foydalanuvchi yuklagan rasmni berishda turi baytlardan aniqlanadi (`readLogo`), data URL dagi MIME ga ishonilmaydi.
 - `currentUser` React `cache()` da: bir so'rovda bitta DB so'rovi. Gzip Node da o'chiq (`compress: false`), Caddy qiladi. Docker da `connection_limit=20`.
 
 ## Production (2.7)

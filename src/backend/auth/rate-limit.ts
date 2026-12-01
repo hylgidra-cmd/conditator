@@ -9,8 +9,13 @@ const buckets = new Map<string, Bucket>();
 export const LIMITS = {
   login: { max: 10, windowMs: 15 * 60_000 },
   loginIp: { max: 50, windowMs: 15 * 60_000 },
+  // Bitta akkauntga turli IP lardan parol tanlash (credential stuffing) ga qarshi, IP ga bog'liq emas.
+  loginAccount: { max: 20, windowMs: 15 * 60_000 },
   verify: { max: 20, windowMs: 15 * 60_000 },
   sendCode: { max: 5, windowMs: 60 * 60_000 },
+  // Parol tiklash xati: bitta emailga (IP dan qat'i nazar) va bitta IP dan (turli emaillarga).
+  sendCodeEmail: { max: 5, windowMs: 60 * 60_000 },
+  sendCodeIp: { max: 20, windowMs: 60 * 60_000 },
   register: { max: 10, windowMs: 60 * 60_000 },
   cvGenerate: { max: 10, windowMs: 60 * 60_000 },
   cvPdf: { max: 30, windowMs: 60 * 60_000 },

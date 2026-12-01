@@ -1,0 +1,39 @@
+# Xavfsizlik tekshiruvi (pentest, kod tahlili) — 2026-12-01
+
+Usul: oq quti (white-box) — 99 ta API endpoint, auth, sessiya, to'lov webhooklari, fayl/rasm berish,
+CV HTML renderi (XSS), chat, admin, seed, sarlavhalar, bog'liqliklar (`npm audit`) ko'rib chiqildi;
+topilgan joylar lokal PostgreSQL bilan integratsiya testlarida tekshirildi.
+
+## Tuzatildi
+
+| #   | Daraja | Muammo                                                                                                                                                                                  | Tuzatish                                                                                                                                                                                                                                                            |
+| --- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Yuqori | Prod bazada ilgari yaratilgan demo akkauntlar (`admin@gmail.com` / `admin1234` va h.k., parollar repoda) qolib ketishi mumkin edi: seed ularni faqat yaratmaydi, lekin o'chirmasdi ham. | `prisma/seed.ts` → `lockDemoAccountsInProduction()`: prod da standart parolli demo akkaunt bloklanadi va sessiyalari o'chiriladi (parolini o'zgartirgan akkauntga tegilmaydi). Avval bloklanadi, keyin `ADMIN_EMAIL`/`ADMIN_PASSWORD` dan haqiqiy admin yaratiladi. |
+| 2   | Yuqori | Next.js 15.5.28: GHSA-pc58-hwjq-p385 (self-hosted, javob aralashib ketishi).                                                                                                            | `next` va `eslint-config-next` 15.5.29. `overrides`: `postcss` 8.5.31, `effect` 3.22.5.                                                                                                                                                                             |
+| 3   | O'rta  | Login cheklovi faqat IP+email bo'yicha edi: bitta akkauntga ko'p IP dan parol tanlash (credential stuffing) cheklanmagan.                                                               | `LIMITS.loginAccount` (15 daqiqada 20 urinish, IP ga bog'liq emas, bazada).                                                                                                                                                                                         |
+| 4   | O'rta  | Parol tiklash xati: IP almashtirib bitta manzilga xat yog'dirish mumkin edi; bitta IP dan cheksiz emaillarga.                                                                           | `LIMITS.sendCodeEmail` (emailga soatiga 5) va `LIMITS.sendCodeIp` (IP ga soatiga 20). Javob email mavjudligidan qat'i nazar bir xil.                                                                                                                                |
+| 5   | O'rta  | API javoblarida (shaxsiy ma'lumot) `Cache-Control` yo'q edi: brauzer/proksi keshlashi mumkin.                                                                                           | `route()` o'rami: handler o'zi qo'ymagan bo'lsa `Cache-Control: no-store` (xato javoblari ham).                                                                                                                                                                     |
+| 6   | Past   | To'lov cheki va support rasmi data URL dagi MIME bilan berilardi.                                                                                                                       | Turi baytlardan qayta aniqlanadi (`readLogo`), aks holda 404.                                                                                                                                                                                                       |
+| 7   | Past   | Sarlavhalar.                                                                                                                                                                            | `Cross-Origin-Opener-Policy: same-origin`, `X-Permitted-Cross-Domain-Policies: none`; CSP: `frame-src 'none'`, `worker-src`, `manifest-src`, `APP_URL` https bo'lsa `upgrade-insecure-requests`.                                                                    |
+| 8   | Test   | `security.test.ts` umuman ishlamasdi (Vitest 5 JSX ni o'qiy olmasdi), ochiq endpointlar ro'yxati eskirgan edi; DB rate-limit jadvali testlar orasida tozalanmasdi.                      | `vitest.config.mts` → `oxc.jsx`; `PUBLIC` ro'yxati sabablari bilan; `RateLimitBucket` TRUNCATE. Yangi testlar: akkaunt/email chegaralari, `no-store`.                                                                                                               |
+
+## Tekshirildi, muammo topilmadi
+
+- Har bir endpoint serverda `requireRole`/`requireCompany`/`requireApprovedCompany` bilan; ochiq endpointlar (12 ta) sabablari `tests/security.test.ts` → `PUBLIC` da.
+- IDOR: CV, talab, nomzod bosqichi/qarori, chat, support, to'lov cheki, shaxsiyat testi — hammasi egasi/`companyId` bilan filtrlanadi.
+- CSRF: `Origin`/`Referer` + `Sec-Fetch-Site`; cookie `SameSite=Lax`, `httpOnly`, prod da `Secure`.
+- Sessiya: 32 bayt tasodifiy token, bazada SHA-256; parol almashganda/tiklanganda barcha sessiyalar o'chadi.
+- Parol: argon2id, yo'q email uchun ham bir xil vaqt. Kodlar: HMAC, 5 urinish, kunlik 15, `timingSafeEqual`.
+- XSS: CV shablonlari barcha foydalanuvchi qiymatlarini `esc()` qiladi; CV rasmi faqat tekshirilgan PNG/JPEG/WEBP data URL; JSON-LD `safeJsonLd`.
+- Webhooklar: Click imzosi (MD5, `timingSafeEqual`), Payme Basic auth, summa tekshiruvi, `completePayment` atomik (ikki marta hisoblanmaydi). `test-complete` prod da o'chiq.
+- Repoda sir (API kalit, parol, `.env`) yo'q.
+
+## Ochiq tavsiyalar (kod tashqarisida yoki katta o'zgarish)
+
+1. **Prod bazani hozir tekshiring:** demo emaillar (`admin@gmail.com`, `talaba@gmail.com`, `biznes@gmail.com`, `firma1..5@gmail.com`, `student1..20@gmail.com`) bormi. Keyingi deployda seed ularni bloklaydi; `ADMIN_EMAIL`/`ADMIN_PASSWORD` (≥ 12 belgi) sozlangan bo'lsin, aks holda yangi admin yaratilmaydi.
+2. Admin uchun 2FA ni majburiy qilish (hozir ixtiyoriy).
+3. CSP da `script-src 'unsafe-inline'`: nonce asosidagi CSP ga o'tish (middleware orqali) XSS himoyasini ancha kuchaytiradi.
+4. Qolgan `npm audit`: `deepmerge-ts` (faqat Prisma CLI konfiguratsiyasi), `uuid` (exceljs, zaif funksiya ishlatilmaydi) — ish vaqtida ta'siri yo'q.
+5. Caddy `request_body max_size 2MB`, admin xlsx import 8 MB gacha: katta import Caddy da 413 oladi.
+6. `prisma migrate deploy` toza bazada yiqiladi (`20261120234500_db_hardening_indexes` hali yo'q `Vacancy.status` ga indeks qo'yadi). Yangi server/test bazasi uchun migratsiya tartibini tuzatish kerak.
+7. Eskirgan testlar (47 ta): cookie nomi `candidator_session`, CV saqlash uchun shaxsiyat testi, bepul rejim, logo data URL, `permissions.test.ts` → `ROWS` (yangi endpointlar yo'q). Xavfsizlik testlaridan faqat bittasi (CV saqlashga shaxsiyat natijasi kerak) shu sababli yiqiladi.

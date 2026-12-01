@@ -12,6 +12,10 @@ export const POST = route(async (request) => {
   await rateLimitDistributed(`login-ip:${ip}`, LIMITS.loginIp);
   const input = await parseJson(request, loginSchema);
   await rateLimitDistributed(`login:${ip}:${input.email}`, LIMITS.login);
+  await rateLimitDistributed(
+    `login-account:${input.email}`,
+    LIMITS.loginAccount,
+  );
   const user = await login(input);
 
   if (user.twoFactorEnabled) {

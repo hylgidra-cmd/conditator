@@ -137,6 +137,11 @@ Reja: `docs/PLAN.md`. Yangi sessiyada avval `CLAUDE.md` va shu faylni o'qing.
   - Testlar: 158/158. Qabul skripti repoda: `scripts/acceptance/`
   - Qo'lda tekshirilmagan: haqiqiy AI sifati va narxi, domen/HTTPS, SMTP, obrazdagi Chromium, qoraqalpoq matnlari, iOS/Android brauzerlari
 
+- [x] **Xavfsizlik tekshiruvi (pentest)** (01.12.2026) — `docs/SECURITY-AUDIT-2026-12.md`
+  - Tuzatildi: prod da standart parolli demo akkauntlar bloklanadi; Next.js 15.5.29 (GHSA-pc58-hwjq-p385), postcss/effect overrides; login akkaunt bo'yicha va parol tiklash email/IP bo'yicha chegara; API javoblari `no-store`; chek/support rasmi turi baytlardan; COOP va qat'iyroq CSP
+  - Testlar: `security.test.ts` yana ishlaydi (Vitest 5 JSX), `PUBLIC` ro'yxati yangilandi, 3 ta yangi test; jami 186/233 o'tadi, qolganlari xavfsizlikka aloqasiz eskirgan testlar (hisobotda ro'yxat)
+  - Ochiq: prod bazada demo akkauntlarni tekshirish, admin uchun majburiy 2FA, nonce CSP, toza bazada migratsiya tartibi
+
 ## Keyingi qadam
 
 - [ ] Serverga joylash va domenda tekshiruv (server ma'lumotlari kerak: domen, IP, SSH foydalanuvchisi, kirish usuli)

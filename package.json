@@ -33,7 +33,7 @@
     "@sparticuz/chromium": "^153.0.0",
     "docx": "^9.15.3",
     "exceljs": "^4.4.0",
-    "next": "15.5.28",
+    "next": "15.5.29",
     "next-intl": "4.14.9",
     "nodemailer": "10.2.1",
     "playwright-core": "^1.63.0",
@@ -50,7 +50,7 @@
     "@types/react": "19",
     "@types/react-dom": "19",
     "eslint": "9",
-    "eslint-config-next": "15.5.28",
+    "eslint-config-next": "15.5.29",
     "eslint-config-prettier": "10.1.8",
     "prettier": "3.9.10",
     "prettier-plugin-tailwindcss": "0.8.1",
@@ -62,5 +62,9 @@
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
+  },
+  "overrides": {
+    "postcss": "8.5.31",
+    "effect": "3.22.5"
   }
 }

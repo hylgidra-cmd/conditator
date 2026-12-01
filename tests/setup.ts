@@ -20,7 +20,7 @@ beforeEach(async () => {
   sentMails.length = 0;
   resetRateLimits();
   await db.$executeRawUnsafe(
-    'TRUNCATE "AdminLog", "AiLog", "Match", "Vacancy", "Company", "Cv", "EmailCode", "Session", "Setting", "User" CASCADE',
+    'TRUNCATE "RateLimitBucket", "AdminLog", "AiLog", "Match", "Vacancy", "Company", "Cv", "EmailCode", "Session", "Setting", "User" CASCADE',
   );
 });
 

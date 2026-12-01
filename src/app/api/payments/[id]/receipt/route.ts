@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireRole } from "@/backend/auth/session";
+import { readLogo } from "@/backend/company/logo";
 import { db } from "@/backend/db";
 import { ApiError } from "@/backend/http/errors";
 import { route } from "@/backend/http/route";
@@ -30,24 +31,19 @@ export const GET = route<{ params: Promise<{ id: string }> }>(
       receiptDataUrl?: string;
     } | null;
     const dataUrl = details?.receiptDataUrl;
-    if (!dataUrl || typeof dataUrl !== "string") {
+    if (typeof dataUrl !== "string" || !dataUrl.startsWith("data:")) {
       throw new ApiError(404, "NOT_FOUND");
     }
 
-    const match =
-      /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(
-        dataUrl,
-      );
-    if (!match) {
+    // Turi fayl baytlaridan qayta aniqlanadi: data URL dagi MIME ga ishonilmaydi.
+    const image = await readLogo(dataUrl);
+    if (!image) {
       throw new ApiError(404, "NOT_FOUND");
     }
 
-    const mime = match[1];
-    const bytes = Buffer.from(match[2], "base64");
-
-    return new NextResponse(new Uint8Array(bytes), {
+    return new NextResponse(new Uint8Array(image.bytes), {
       headers: {
-        "Content-Type": mime,
+        "Content-Type": image.mime,
         "Content-Disposition": "inline",
         "Cache-Control": "private, max-age=3600",
         "Content-Security-Policy": "default-src 'none'; sandbox",

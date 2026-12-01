@@ -5,7 +5,7 @@ import { PrismaClient } from "@prisma/client";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
-import { hashPassword } from "../src/backend/auth/password";
+import { hashPassword, verifyPassword } from "../src/backend/auth/password";
 import { PERSONALITY_TYPE_CATALOG } from "../src/backend/personality/catalog";
 import { PERSONALITY_QUESTIONS } from "./personality-questions";
 import { PERSONALITY_CHOICE_QUESTIONS } from "./personality-choice-questions";
@@ -479,8 +479,45 @@ async function seedDemoStudents() {
   console.log("20 ta demo talaba tekshirildi/yaratildi.");
 }
 
+/**
+ * Production da ommaga ma'lum (kodda yozilgan) parolli demo akkauntlar qolib ketgan bo'lsa,
+ * ular bloklanadi va sessiyalari o'chiriladi. Parol almashtirilgan akkauntga tegilmaydi.
+ */
+async function lockDemoAccountsInProduction() {
+  const known = [
+    ...DEMO_USERS.map((u) => ({ email: u.email, password: u.password })),
+    ...DEMO_COMPANIES.map((c) => ({ email: c.email, password: c.password })),
+    ...DEMO_STUDENT_PROFILES.map((_, i) => ({
+      email: `student${i + 1}@gmail.com`,
+      password: "student1234",
+    })),
+  ];
+  for (const item of known) {
+    const user = await db.user.findUnique({
+      where: { email: item.email },
+      select: { id: true, passwordHash: true, status: true },
+    });
+    if (!user || user.status === "BLOCKED") continue;
+    if (!(await verifyPassword(user.passwordHash, item.password))) continue;
+    await db.$transaction([
+      db.user.update({ where: { id: user.id }, data: { status: "BLOCKED" } }),
+      db.session.deleteMany({ where: { userId: user.id } }),
+    ]);
+    console.warn(
+      `XAVFSIZLIK: standart parolli demo akkaunt bloklandi: ${item.email}`,
+    );
+  }
+}
+
 async function main() {
   await seedSettings();
+  // Avval bloklanadi: demo admin yagona admin bo'lsa, seedAdmin .env dagi ADMIN_* dan yangisini yaratadi.
+  if (
+    process.env.NODE_ENV === "production" ||
+    process.env.VERCEL_ENV === "production"
+  ) {
+    await lockDemoAccountsInProduction();
+  }
   await seedAdmin();
   await seedPersonalityAndProfessions();
   if (

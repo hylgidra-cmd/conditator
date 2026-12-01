@@ -7,7 +7,8 @@ const testDatabaseUrl =
   "postgresql://jumis:jumis@localhost:5432/jumis_test?schema=public";
 
 export default defineConfig({
-  esbuild: { jsx: "automatic" },
+  // Vite 8 (Vitest 5) JSX ni oxc bilan o'giradi; tsconfig dagi "preserve" testda ishlamaydi.
+  oxc: { jsx: { runtime: "automatic" } },
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),

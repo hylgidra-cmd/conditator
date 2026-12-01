@@ -13,7 +13,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { POST as uploadLogo } from "@/app/api/company/me/logo/route";
 import { createSession } from "@/backend/auth/session";
 import { db } from "@/backend/db";
-import { MAX_JSON_BYTES } from "@/backend/http/errors";
 import {
   getRequest,
   jsonRequest,
@@ -87,6 +86,22 @@ describe("har bir API endpoint ruxsatni serverda tekshiradi", () => {
     "auth/register/route.ts",
     "auth/reset/route.ts",
     "health/route.ts",
+    // Kirishdan oldingi 2-bosqich: imzolangan challenge token + emaildagi kod.
+    "auth/login/verify-2fa/route.ts",
+    // Faqat tasdiqlangan va faol kompaniya logosi, turi baytlardan tekshiriladi.
+    "companies/[id]/logo/route.ts",
+    // Server-server: CRON_SECRET (Bearer, timingSafeEqual).
+    "cron/fifteen-days/route.ts",
+    // To'lov provayderi webhooklari: Click imzosi (sign_string), Payme Basic auth.
+    "payments/click/route.ts",
+    "payments/payme/route.ts",
+    // Prod da o'chiq (NODE_ENV/ENABLE_TEST_PAYMENTS); ichida currentUser + to'lov egasi tekshiriladi.
+    "payments/test-complete/route.ts",
+    // Ommaviy kataloglar (kasblar, shaxsiyat turlari): shaxsiy ma'lumot yo'q.
+    "personality-types/route.ts",
+    "professions/[id]/skill-template/route.ts",
+    "professions/route.ts",
+    "professions/suggestions/route.ts",
   ]);
 
   it.each(routes.filter((file) => !PUBLIC.has(file)))(
@@ -98,7 +113,10 @@ describe("har bir API endpoint ruxsatni serverda tekshiradi", () => {
   );
 
   it("CV ni ID bo'yicha faqat tasdiqlangan kompaniya ochadi", () => {
-    const byId = routes.filter((file) => file.startsWith("cv/["));
+    // skill-fit CV hujjatini bermaydi (faqat "4 / 6" soni): egasi, admin yoki tasdiqlangan kompaniya.
+    const byId = routes.filter(
+      (file) => file.startsWith("cv/[") && !file.endsWith("skill-fit/route.ts"),
+    );
     expect(byId.length).toBeGreaterThan(0);
     for (const file of byId) {
       const source = readFileSync(path.join(apiDir, file), "utf8");
@@ -111,11 +129,13 @@ describe("har bir API endpoint ruxsatni serverda tekshiradi", () => {
     const matching = routes.filter((file) =>
       /^vacancies\/\[id\]\/(match|candidates)/.test(file),
     );
-    expect(matching).toHaveLength(3);
+    expect(matching).toHaveLength(4);
     for (const file of matching) {
       const source = readFileSync(path.join(apiDir, file), "utf8");
       expect(source).toMatch(/requireApprovedCompany\(request\)/);
-      expect(source).toMatch(/(getOwnVacancy|setDecision)\(company\.id/);
+      expect(source).toMatch(
+        /(getOwnVacancy|setDecision)\(company\.id|companyId: company\.id/,
+      );
     }
   });
 
@@ -307,10 +327,13 @@ describe("bloklangan foydalanuvchi", () => {
   });
 });
 
+/** /api/cv/me ning tana chegarasi (rasm data URL tufayli umumiy MAX_JSON_BYTES dan katta). */
+const CV_ME_MAX_BYTES = 700_000;
+
 it("juda katta so'rov tanasi o'qilmaydi (413)", async () => {
   const cookie = await student("katta@test.local");
   const res = await putCv(
-    jsonRequest("/api/cv/me", cvBody("x".repeat(MAX_JSON_BYTES)), {
+    jsonRequest("/api/cv/me", cvBody("x".repeat(CV_ME_MAX_BYTES)), {
       cookie,
       method: "PUT",
     }),
@@ -358,7 +381,7 @@ it("Content-Length siz katta tana ham chegarada to'xtaydi (JSON va logo)", async
   const res = await putCv(json.request, ctx);
   expect(res.status).toBe(413);
   // 5 MB ning hammasi o'qilmadi.
-  expect(json.sent()).toBeLessThan(MAX_JSON_BYTES + 200_000);
+  expect(json.sent()).toBeLessThan(CV_ME_MAX_BYTES + 200_000);
 
   const company = await db.user.create({
     data: {
@@ -405,4 +428,61 @@ it("X-Forwarded-For ning birinchi qiymatini almashtirib rate limit ni aylanib bo
   // Bitta email uchun 10 ta urinishdan keyin 429 (IP almashsa ham).
   expect(statuses.slice(0, 10).every((s) => s === 401)).toBe(true);
   expect(statuses.slice(10)).toEqual([429, 429]);
+});
+
+describe("IP almashtirib aylanib o'tib bo'lmaydigan chegaralar", () => {
+  it("bitta akkauntga turli IP lardan parol tanlash to'xtatiladi", async () => {
+    await student("nishon@test.local");
+    const statuses: number[] = [];
+    for (let i = 0; i < 21; i++) {
+      const res = await login(
+        jsonRequest(
+          "/api/auth/login",
+          { email: "nishon@test.local", password: "notogri-parol" },
+          { ip: `10.1.${i}.1` },
+        ),
+        ctx,
+      );
+      statuses.push(res.status);
+    }
+    // student() da 1 ta muvaffaqiyatli kirish bo'ldi: 19 ta 401, keyin 429.
+    expect(statuses.slice(0, 19).every((status) => status === 401)).toBe(true);
+    expect(statuses.slice(19)).toEqual([429, 429]);
+    // To'g'ri parol bilan ham hozircha kirib bo'lmaydi (bruteforce oynasi yopiq).
+    const ok = await login(
+      jsonRequest(
+        "/api/auth/login",
+        { email: "nishon@test.local", password: PASSWORD },
+        { ip: "10.9.9.9" },
+      ),
+      ctx,
+    );
+    expect(ok.status).toBe(429);
+  });
+
+  it("parol tiklash xati bitta emailga turli IP lardan ham cheklangan", async () => {
+    const statuses: number[] = [];
+    for (let i = 0; i < 6; i++) {
+      const res = await forgot(
+        jsonRequest(
+          "/api/auth/forgot",
+          { email: "yoq@test.local" },
+          { ip: `10.2.${i}.1` },
+        ),
+        ctx,
+      );
+      statuses.push(res.status);
+    }
+    expect(statuses).toEqual([200, 200, 200, 200, 200, 429]);
+  });
+});
+
+it("API javoblari standart holatda keshlanmaydi", async () => {
+  const cookie = await student("kesh@test.local");
+  const res = await getCv(getRequest("/api/cv/me", cookie), ctx);
+  expect(res.status).toBe(200);
+  expect(res.headers.get("cache-control")).toBe("no-store");
+  const unauth = await getCv(getRequest("/api/cv/me"), ctx);
+  expect(unauth.status).toBe(401);
+  expect(unauth.headers.get("cache-control")).toBe("no-store");
 });

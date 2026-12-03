@@ -34,7 +34,7 @@ topilgan joylar lokal PostgreSQL bilan integratsiya testlarida tekshirildi.
 2. Admin uchun 2FA ni majburiy qilish (hozir ixtiyoriy).
 3. CSP da `script-src 'unsafe-inline'`: nonce asosidagi CSP ga o'tish (middleware orqali) XSS himoyasini ancha kuchaytiradi.
 4. Qolgan `npm audit`: `deepmerge-ts` (faqat Prisma CLI konfiguratsiyasi), `uuid` (exceljs, zaif funksiya ishlatilmaydi) — ish vaqtida ta'siri yo'q.
-5. Caddy `request_body max_size 2MB`, admin xlsx import 8 MB gacha: katta import Caddy da 413 oladi.
+5. Caddy `request_body max_size 2MB`, admin xlsx import 8 MB gacha: katta import Caddy da 413 oladi. _(3-bosqichda tuzatildi.)_
 6. `prisma migrate deploy` toza bazada yiqiladi (`20261120234500_db_hardening_indexes` hali yo'q `Vacancy.status` ga indeks qo'yadi). Yangi server/test bazasi uchun migratsiya tartibini tuzatish kerak.
 7. Eskirgan testlar (47 ta): cookie nomi `candidator_session`, CV saqlash uchun shaxsiyat testi, bepul rejim, logo data URL, `permissions.test.ts` → `ROWS` (yangi endpointlar yo'q). Xavfsizlik testlaridan faqat bittasi (CV saqlashga shaxsiyat natijasi kerak) shu sababli yiqiladi.
 
@@ -58,4 +58,7 @@ Testlar: 239/239 (pullik rejimda). Avvalgi "ochiq tavsiyalar"dan 2 (admin 2FA) v
 | Past   | Login `next` va chat `fileUrl` tekshiruvi faqat `\r\n` ni rad etardi: brauzer tab va boshqa boshqaruv belgilarini olib tashlaydi (`/\t/evil.com` → `//evil.com`, tashqi saytga yo'naltirish).                             | Barcha boshqaruv belgilari (va chat havolasida bo'shliq) rad etiladi.                                                                                                                         |
 | Past   | Kunlik cron: `Promise.all` da 7 so'rov, 6 ta nom: natija hisobotida sonlar siljigan (`prunedPaymentReceiptsCount` = `NaN`).                                                                                               | `deletedRateLimitBucketsCount` qo'shildi, hisobot to'g'ri.                                                                                                                                    |
 
-Testlar: 240/240.
+| O'rta | Saralash qulfi (`runMatching`) faqat jarayon xotirasida edi: Vercel da ikki nusxa bir talabni bir vaqtda AI bilan baholab, xarajatni ikki barobar qilishi mumkin edi. | Bazadagi qisqa qulf `acquireLease()` (`src/backend/auth/lease.ts`, `RateLimitBucket` dagi `lease:` kalit, 3 daqiqa, egasi belgisi bilan). Ikkinchi nusxa 45 soniyagacha kutadi va saqlangan natijani oladi. `tests/lease.test.ts`. |
+| Past | Caddy barcha so'rovlarni 2 MB bilan cheklardi, admin xlsx importi esa 8 MB gacha: katta import 413 olardi. | Faqat import yo'lida 9 MB, qolgani 2 MB (nomlangan matcher). |
+
+Testlar: 244/244.

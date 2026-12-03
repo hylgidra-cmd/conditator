@@ -141,7 +141,7 @@ tests/                 Vitest integratsiya testlari
 - AI ga: nomzod `c1..c10` taxallusi, ko'nikmalar, tajriba, ta'lim, tillar, joy. Ism/telefon/email/maqsad YO'Q, matn `redactPii` dan o'tadi. Sxema guruh ID lari bilan quriladi (`matchBatchSchema`): boshqa/takroriy/tushib qolgan ID = noto'g'ri javob → qayta urinish.
 - Kesh: `matchHash` = prompt versiyasi + model + izoh tili + `Vacancy.updatedAt` + `Cv.savedAt`. Hash mos bo'lsa AI chaqirilmaydi; "Saralash" va "Yangilash" faqat yangi/o'zgargan nomzodlarni yuboradi. Promptni o'zgartirsangiz `MATCH_PROMPT_VERSION` ni oshiring.
 - Zaxira: obuna yo'q (`NO_SUBSCRIPTION`), limit (`AI_LIMIT_REACHED`) yoki AI xatosi (`AI_UNAVAILABLE`) → 200 bilan kalit so'z natijasi va `notice`. Zaxira natijasi saqlanmaydi; muvaffaqiyatli AI guruhlari saqlanadi.
-- Takroriy bosish: talab bo'yicha xotiradagi qulf (`runMatching`), bitta jarayon uchun; + soatiga 30 ta (`LIMITS.matchRun`). Bir nechta konteyner bo'lsa, qulfni bazaga ko'chirish kerak.
+- Takroriy bosish: talab bo'yicha qulf: jarayon ichida `Map`, nusxalar orasida bazada (`acquireLease`, `lib/auth/lease.ts`, 3 daqiqa; ikkinchi nusxa 45 soniya kutib, saqlangan natijani oladi); + soatiga 30 ta (`LIMITS.matchRun`).
 - API: `POST /api/vacancies/:id/match` (`{locale}`), `GET /api/vacancies/:id/matches?locale=` (faqat bazadan, AI siz). Ikkalasi `requireApprovedCompany` + `getOwnVacancy`.
 
 ## Nomzod CV si va qaror
@@ -176,7 +176,7 @@ tests/                 Vitest integratsiya testlari
 
 ## Production (2.7)
 
-- `docker-compose.prod.yml` (loyiha nomi `jumis-prod`): `caddy` (HTTPS, gzip, `request_body` 2 MB, `X-Forwarded-For` ni o'zi qo'yadi) → `app` (healthcheck `/api/health`) ; `migrate` (migratsiya + seed, muvaffaqiyatsiz bo'lsa app ishga tushmaydi); `db`; `backup` (crond, 22:00 UTC = 03:00 Toshkent); `restore` (profil `tools`, faqat qo'lda).
+- `docker-compose.prod.yml` (loyiha nomi `jumis-prod`): `caddy` (HTTPS, gzip, `request_body` 2 MB, admin xlsx importi 9 MB, `X-Forwarded-For` ni o'zi qo'yadi) → `app` (healthcheck `/api/health`) ; `migrate` (migratsiya + seed, muvaffaqiyatsiz bo'lsa app ishga tushmaydi); `db`; `backup` (crond, 22:00 UTC = 03:00 Toshkent); `restore` (profil `tools`, faqat qo'lda).
 - Buyruqlar: `./deploy/deploy.sh` (tekshiradi, quradi, sog'liqni kutadi), `./deploy/dc ...` (`docker compose -f docker-compose.prod.yml --env-file .env.production`). Sozlama `.env.production` (namuna `.env.production.example`), gitga tushmaydi.
 - Zaxira skriptlari `deploy/backup/` (`backup.sh`, `restore.sh`, `restore-check.sh`), konteynerga faqat o'qish uchun ulanadi. Fayllar 600. Ilova foydalanuvchisi uid 1001 (Dockerfile), `restore.sh` logolarni shunga beradi.
 - Xatolar logi: bitta JSON qator (`"level":"error"`): API da `errorResponse`, qolganlari `src/instrumentation.ts` (`onRequestError`). So'rov tanasi/query yozilmaydi.

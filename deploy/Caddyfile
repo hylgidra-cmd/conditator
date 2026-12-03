@@ -12,8 +12,14 @@ www.{$DOMAIN} {
 	# Siqish shu yerda (Next.js da o'chirilgan: compress: false).
 	encode zstd gzip
 
-	# Eng katta so'rov: logo (1 MB). Ilova ham o'zi tekshiradi (readBodyLimited).
-	request_body {
+	# Odatiy so'rovlar uchun 2 MB (logo, chek, rasm: 1 MB gacha). Ilova ham o'zi tekshiradi (readBodyLimited).
+	# Faqat admin xlsx importi 8 MB gacha (ilova: MAX_IMPORT_BYTES, admin roli va Origin tekshiriladi).
+	@adminImport path /api/admin/skill-templates/import
+	request_body @adminImport {
+		max_size 9MB
+	}
+	@regularBody not path /api/admin/skill-templates/import
+	request_body @regularBody {
 		max_size 2MB
 	}
 

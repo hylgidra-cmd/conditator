@@ -17,6 +17,7 @@ import { companyAccess } from "@/backend/company/access";
 import { cvDataSchema } from "@/backend/cv/schema";
 import { db } from "@/backend/db";
 import { isVacancyUnlocked } from "@/backend/payment/service";
+import { acquireLease } from "@/backend/auth/lease";
 import {
   type CandidateRow,
   type CandidateReadinessFilter,
@@ -181,7 +182,9 @@ async function loadState(
       db.cvSkillMatch.findMany({
         where: {
           cvId: { in: candidateIds },
-          ...(vacancy.professionId ? { professionId: vacancy.professionId } : {}),
+          ...(vacancy.professionId
+            ? { professionId: vacancy.professionId }
+            : {}),
         },
         orderBy: { matchedCount: "desc" },
         select: { cvId: true, matchedCount: true },
@@ -365,8 +368,11 @@ async function scoreStale(
 }
 
 // Bir talab uchun bir vaqtda faqat bitta saralash. Ketma-ket bosilsa, ikkinchisi birinchisining natijasini kutadi.
-// Eslatma: bitta server jarayoni ichida ishlaydi (MVP: bitta konteyner).
+// Jarayon ichida Map, nusxalar orasida bazadagi qulf (acquireLease).
 const running = new Map<string, Promise<MatchOutcome>>();
+// Nusxalar orasidagi qulf (bazada): AI baholash 3 guruh x 3 urinishgacha davom etishi mumkin.
+const MATCH_LEASE_MS = 3 * 60_000;
+const MATCH_LEASE_WAIT_MS = 45_000;
 
 export function isMatchingRunning(vacancyId: string): boolean {
   return [...running.keys()].some((key) => key.startsWith(`${vacancyId}:`));
@@ -394,9 +400,22 @@ export function runMatching(params: {
       return fallbackOutcome(state, "NO_SUBSCRIPTION");
     if (state.stale.length === 0) return aiOutcome(state);
 
-    const failure = await scoreStale(state, vacancy, locale, userId);
-    const after = await loadState(vacancy, locale, filters);
-    return failure ? fallbackOutcome(after, failure) : aiOutcome(after);
+    // Boshqa nusxa (serverless) shu talabni baholayotgan bo'lsa, AI ni qayta to'lamaslik uchun kutamiz.
+    const lease = await acquireLease(
+      `match:${vacancy.id}`,
+      MATCH_LEASE_MS,
+      MATCH_LEASE_WAIT_MS,
+    );
+    if (!lease) return aiOutcome(await loadState(vacancy, locale, filters));
+    try {
+      const fresh = await loadState(vacancy, locale, filters);
+      if (fresh.stale.length === 0) return aiOutcome(fresh);
+      const failure = await scoreStale(fresh, vacancy, locale, userId);
+      const after = await loadState(vacancy, locale, filters);
+      return failure ? fallbackOutcome(after, failure) : aiOutcome(after);
+    } finally {
+      await lease.release();
+    }
   })().finally(() => running.delete(key));
 
   running.set(key, task);

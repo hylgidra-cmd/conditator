@@ -37,3 +37,15 @@ topilgan joylar lokal PostgreSQL bilan integratsiya testlarida tekshirildi.
 5. Caddy `request_body max_size 2MB`, admin xlsx import 8 MB gacha: katta import Caddy da 413 oladi.
 6. `prisma migrate deploy` toza bazada yiqiladi (`20261120234500_db_hardening_indexes` hali yo'q `Vacancy.status` ga indeks qo'yadi). Yangi server/test bazasi uchun migratsiya tartibini tuzatish kerak.
 7. Eskirgan testlar (47 ta): cookie nomi `candidator_session`, CV saqlash uchun shaxsiyat testi, bepul rejim, logo data URL, `permissions.test.ts` → `ROWS` (yangi endpointlar yo'q). Xavfsizlik testlaridan faqat bittasi (CV saqlashga shaxsiyat natijasi kerak) shu sababli yiqiladi.
+
+## 2-bosqich (2026-12-03)
+
+| Daraja | Muammo                                                                                                      | Tuzatish                                                                                                                                                                                            |
+| ------ | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| O'rta  | Admin faqat parol bilan kirardi.                                                                            | Admin uchun emaildagi kod (2FA) majburiy: `loginRequiresTwoFactor()`. `ADMIN_REQUIRE_2FA=false` bilan o'chiriladi. Email sozlanmagan bo'lsa admin bloklanib qolmaydi, logga ogohlantirish yoziladi. |
+| O'rta  | Ruxsat jadvali testi 122 endpoint-metoddan 36 tasini qamrardi.                                              | Hammasi qo'shildi: har biri 5 rol bilan haqiqatda chaqiriladi; rad etilgan so'rov hech narsa yaratmasligi tekshiriladi. Barcha rollar kutilganidek.                                                 |
+| Past   | `POST /api/cv/ai-about-me` bo'sh profil bilan ham AI ni chaqirib, oylik budjetni sarflardi.                 | Bo'sh profilda AI chaqirilmaydi, shablon matni qaytadi.                                                                                                                                             |
+| Past   | Noma'lum AI model narxi ($2/$10) eng qimmat ma'lum modeldan arzon: oylik limit kam hisoblanishi mumkin edi. | Noma'lum model = ro'yxatdagi eng qimmat narx.                                                                                                                                                       |
+| Past   | Admin xlsx importi multipart bo'lmagan tanada 500 qaytarardi.                                               | 400 `VALIDATION`.                                                                                                                                                                                   |
+
+Testlar: 239/239 (pullik rejimda). Avvalgi "ochiq tavsiyalar"dan 2 (admin 2FA) va 7 (eskirgan testlar) bajarildi.

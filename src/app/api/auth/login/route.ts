@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { LIMITS, rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { loginSchema } from "@/backend/auth/schemas";
-import { issueLogin2faChallenge, login } from "@/backend/auth/service";
+import {
+  issueLogin2faChallenge,
+  login,
+  loginRequiresTwoFactor,
+} from "@/backend/auth/service";
 import { createSession } from "@/backend/auth/session";
 import { parseJson } from "@/backend/http/errors";
 import { clientIp } from "@/backend/http/request";
@@ -18,7 +22,7 @@ export const POST = route(async (request) => {
   );
   const user = await login(input);
 
-  if (user.twoFactorEnabled) {
+  if (loginRequiresTwoFactor(user)) {
     const challengeToken = await issueLogin2faChallenge(user);
     return NextResponse.json({
       ok: true,

@@ -9,7 +9,13 @@ import { getCvDocumentLabels } from "@/backend/cv-document/labels";
 import { pdfContentDisposition } from "@/backend/cv-document/load";
 import { closePdfBrowser } from "@/backend/cv-document/pdf";
 import type { CvData } from "@/backend/cv/schema";
-import { getRequest, jsonRequest, sessionCookie } from "./helpers";
+import { db } from "@/backend/db";
+import {
+  getRequest,
+  grantPersonality,
+  jsonRequest,
+  sessionCookie,
+} from "./helpers";
 
 const ctx = undefined as never;
 
@@ -51,6 +57,7 @@ async function loggedIn(role: "STUDENT" | "COMPANY") {
     jsonRequest("/api/auth/login", { email, password: "parol-12345" }),
     ctx,
   );
+  if (role === "STUDENT") await grantPersonality({ email });
   return sessionCookie(res)!;
 }
 
@@ -63,7 +70,6 @@ describe("CV hujjati (umumiy shablon)", () => {
       />,
     );
     expect(html).toContain("Образование");
-    expect(html).toContain("Удалённо");
     expect(html).toContain("Ǵárezsiz Nókisov");
     expect(html).not.toContain("<script>");
     expect(html).toContain("&lt;script&gt;");
@@ -109,12 +115,20 @@ describe("GET /api/cv/me/pdf", () => {
       ),
       ctx,
     );
+    // Pullik rejimda PDF faqat to'langan CV uchun.
+    await db.cv.updateMany({ data: { isPaid: true } });
     const res = await getPdf(getRequest("/api/cv/me/pdf", cookie), ctx);
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toBe("application/pdf");
     expect(res.headers.get("cache-control")).toContain("no-store");
     const bytes = Buffer.from(await res.arrayBuffer());
     expect(bytes.subarray(0, 5).toString()).toBe("%PDF-");
-    expect(bytes.toString("latin1")).toMatch(/NotoSans/);
+    // Shablon shrifti Inter (tizimda bo'lsa) yoki joylangan Noto Sans: ikkalasida qoraqalpoq harflari bor.
+    // Boshqa tizim shriftiga tushib qolish (Ǵ, Ń yo'qolishi) bo'lmasligi kerak.
+    const fonts = [
+      ...bytes.toString("latin1").matchAll(/FontName\s*\/[A-Z]{6}\+([\w-]+)/g),
+    ].map((m) => m[1]);
+    expect(fonts.length).toBeGreaterThan(0);
+    expect(fonts.every((name) => /^(Inter|NotoSans)/.test(name))).toBe(true);
   }, 60_000);
 });

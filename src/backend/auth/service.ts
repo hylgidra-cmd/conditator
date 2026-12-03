@@ -67,6 +67,36 @@ function signChallengePayload(payloadB64: string): string {
     .digest("base64url");
 }
 
+let warnedAdminWithout2fa = false;
+
+/**
+ * Kirishda email kodi (2FA) so'raladimi. Foydalanuvchi o'zi yoqqan bo'lsa — ha.
+ * Admin uchun majburiy (ADMIN_REQUIRE_2FA=false bilan o'chiriladi), lekin email sozlanmagan
+ * bo'lsa admin bloklanib qolmasligi uchun so'ralmaydi va logga ogohlantirish yoziladi.
+ */
+export function loginRequiresTwoFactor(
+  user: Pick<User, "role" | "twoFactorEnabled">,
+): boolean {
+  if (user.twoFactorEnabled) return true;
+  if (user.role !== "ADMIN" || process.env.ADMIN_REQUIRE_2FA === "false") {
+    return false;
+  }
+  if (emailConfigured()) return true;
+  if (!warnedAdminWithout2fa) {
+    warnedAdminWithout2fa = true;
+    console.warn(
+      JSON.stringify({
+        level: "warn",
+        time: new Date().toISOString(),
+        type: "security",
+        message:
+          "Admin 2FA majburiy, lekin email sozlanmagan: admin faqat parol bilan kirmoqda",
+      }),
+    );
+  }
+  return false;
+}
+
 /** Parol tasdiqlangandan keyin 2FA yoqilgan foydalanuvchi uchun 6 xonali email kodi va imzolangan token yaratadi. */
 export async function issueLogin2faChallenge(
   user: Pick<User, "id" | "email" | "locale">,
@@ -140,7 +170,8 @@ export async function resetPassword(
   input: z.infer<typeof resetSchema>,
 ): Promise<void> {
   const user = await db.user.findUnique({ where: { email: input.email } });
-  if (!user || user.status !== "ACTIVE") throw new ApiError(400, "CODE_INVALID");
+  if (!user || user.status !== "ACTIVE")
+    throw new ApiError(400, "CODE_INVALID");
 
   await consumeCode(user.id, "RESET", input.code);
   await db.$transaction([

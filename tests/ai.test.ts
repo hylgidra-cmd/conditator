@@ -10,7 +10,7 @@ import { AiProviderError, setAiProviderForTests } from "@/backend/ai/provider";
 import { AI_EXTRA_ATTEMPTS } from "@/backend/ai/run";
 import type { AiCvDraft } from "@/backend/cv/schema";
 import { db } from "@/backend/db";
-import { jsonRequest, sessionCookie } from "./helpers";
+import { grantPersonality, jsonRequest, sessionCookie } from "./helpers";
 
 const ctx = undefined as never;
 
@@ -61,6 +61,8 @@ async function loggedIn(role: "STUDENT" | "COMPANY") {
     }),
     ctx,
   );
+  if (role === "STUDENT")
+    await grantPersonality({ email: `${role.toLowerCase()}@test.local` });
   return sessionCookie(res)!;
 }
 

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { POST as login } from "@/app/api/auth/login/route";
+import { POST as verify2fa } from "@/app/api/auth/login/verify-2fa/route";
 import { POST as logout } from "@/app/api/auth/logout/route";
 import { POST as register } from "@/app/api/auth/register/route";
 import { POST as reset } from "@/app/api/auth/reset/route";
@@ -119,7 +120,7 @@ describe("kirish", () => {
 
     expect(res.status).toBe(200);
     const setCookie = res.headers.get("set-cookie") ?? "";
-    expect(setCookie).toMatch(/jumis_session=/);
+    expect(setCookie).toMatch(/candidator_session=/);
     expect(setCookie).toMatch(/HttpOnly/i);
     expect(setCookie).toMatch(/SameSite=lax/i);
   });
@@ -209,6 +210,78 @@ describe("kirish", () => {
     const res = await login(request, ctx);
     expect(res.status).toBe(403);
     expect((await res.json()).error).toBe("BAD_ORIGIN");
+  });
+});
+
+describe("admin uchun majburiy 2FA", () => {
+  async function createAdmin() {
+    await db.user.create({
+      data: {
+        email: "boss@test.local",
+        passwordHash: await hashPassword(PASSWORD),
+        role: "ADMIN",
+      },
+    });
+  }
+
+  it("to'g'ri parol bilan ham sessiya ochilmaydi: emailga kod ketadi, kod bilan kiriladi", async () => {
+    await createAdmin();
+    const res = await login(
+      jsonRequest("/api/auth/login", {
+        email: "boss@test.local",
+        password: PASSWORD,
+      }),
+      ctx,
+    );
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.requiresTwoFactor).toBe(true);
+    expect(sessionCookie(res)).toBeUndefined();
+    expect(sentMails.at(-1)?.to).toBe("boss@test.local");
+
+    const wrong = await verify2fa(
+      jsonRequest("/api/auth/login/verify-2fa", {
+        challengeToken: body.challengeToken,
+        code: lastMailedCode() === "000000" ? "111111" : "000000",
+      }),
+      ctx,
+    );
+    expect(wrong.status).toBe(400);
+    expect(sessionCookie(wrong)).toBeUndefined();
+
+    const ok = await verify2fa(
+      jsonRequest("/api/auth/login/verify-2fa", {
+        challengeToken: body.challengeToken,
+        code: lastMailedCode(),
+      }),
+      ctx,
+    );
+    expect(ok.status).toBe(200);
+    expect((await ok.json()).role).toBe("ADMIN");
+    expect(sessionCookie(ok)).toBeTruthy();
+  });
+
+  it("ADMIN_REQUIRE_2FA=false bo'lsa oddiy kirish", async () => {
+    vi.stubEnv("ADMIN_REQUIRE_2FA", "false");
+    try {
+      await createAdmin();
+      const res = await login(
+        jsonRequest("/api/auth/login", {
+          email: "boss@test.local",
+          password: PASSWORD,
+        }),
+        ctx,
+      );
+      expect(res.status).toBe(200);
+      expect(sessionCookie(res)).toBeTruthy();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("talaba uchun 2FA o'zi yoqmasa so'ralmaydi", async () => {
+    const cookie = await registeredAndLoggedIn();
+    expect(cookie).toBeTruthy();
   });
 });
 
@@ -302,7 +375,16 @@ describe("rol tekshiruvi (requireRole)", () => {
       }),
       ctx,
     );
-    const cookie = sessionCookie(res)!;
+    // Admin uchun 2FA majburiy: sessiya emaildagi kod bilan ochiladi.
+    const { challengeToken } = await res.json();
+    const verified = await verify2fa(
+      jsonRequest("/api/auth/login/verify-2fa", {
+        challengeToken,
+        code: lastMailedCode(),
+      }),
+      ctx,
+    );
+    const cookie = sessionCookie(verified)!;
     await expect(
       requireRole(getRequest("/api/x", cookie), "ADMIN"),
     ).resolves.toMatchObject({

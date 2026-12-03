@@ -168,6 +168,9 @@ tests/                 Vitest integratsiya testlari
 - Mijoz IP si `clientIp`: `X-Forwarded-For` ning OXIRGI qiymati (proksi qo'shgani). Caddy bu sarlavhani o'zi qo'yishi kerak.
 - Tarjimalar brauzerga bo'lim bo'yicha (`ClientMessages` + har bo'lim `layout.tsx` dagi `namespaces`). Client komponentda yangi namespace ishlatsangiz, o'sha layoutga qo'shing.
 - Pentest (2026-12-01): `docs/SECURITY-AUDIT-2026-12.md`. Login akkaunt bo'yicha ham cheklangan (`LIMITS.loginAccount`, IP ga bog'liq emas), parol tiklash email va IP bo'yicha (`sendCodeEmail`, `sendCodeIp`). `route()` javobga `Cache-Control: no-store` qo'yadi (handler o'zi qo'ymagan bo'lsa). Prod seed standart parolli demo akkauntlarni bloklaydi (`lockDemoAccountsInProduction`).
+- Admin kirishi: email kodi (2FA) majburiy (`loginRequiresTwoFactor`, `ADMIN_REQUIRE_2FA=false` bilan o'chiriladi; email sozlanmagan bo'lsa so'ralmaydi va logga `warn` yoziladi).
+- Testlar pullik rejimda ishlaydi (`NEXT_PUBLIC_PAID_MODE=true`, `vitest.config.mts`). Talaba CV saqlashi uchun testda `grantPersonality()` (`tests/helpers.ts`). Test bazasi: `prisma db push` (+ `pg_trgm`), toza bazada `migrate deploy` yiqiladi.
+- `tests/permissions.test.ts` → `ROWS`: barcha 122 endpoint × 5 rol haqiqatda chaqiriladi.
 - Foydalanuvchi yuklagan rasmni berishda turi baytlardan aniqlanadi (`readLogo`), data URL dagi MIME ga ishonilmaydi.
 - `currentUser` React `cache()` da: bir so'rovda bitta DB so'rovi. Gzip Node da o'chiq (`compress: false`), Caddy qiladi. Docker da `connection_limit=20`.
 

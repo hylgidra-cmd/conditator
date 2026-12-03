@@ -142,6 +142,13 @@ Reja: `docs/PLAN.md`. Yangi sessiyada avval `CLAUDE.md` va shu faylni o'qing.
   - Testlar: `security.test.ts` yana ishlaydi (Vitest 5 JSX), `PUBLIC` ro'yxati yangilandi, 3 ta yangi test; jami 186/233 o'tadi, qolganlari xavfsizlikka aloqasiz eskirgan testlar (hisobotda ro'yxat)
   - Ochiq: prod bazada demo akkauntlarni tekshirish, admin uchun majburiy 2FA, nonce CSP, toza bazada migratsiya tartibi
 
+- [x] **Xavfsizlik, 2-bosqich** (03.12.2026)
+  - Admin uchun majburiy 2FA (email kodi), testlar bilan
+  - Ruxsat jadvali to'liq: 122 endpoint × 5 rol (`permissions.test.ts`); topildi va tuzatildi: bo'sh profil bilan AI chaqirilib budjet sarflanardi (`generateAboutMe`), admin importi buzilgan tanada 500 berardi
+  - Noma'lum AI model narxi endi eng qimmat ma'lum narx (oylik limit kam hisoblanmaydi)
+  - CV PDF: shablon shrifti ro'yxatiga joylangan Noto Sans qo'shildi (serverda Inter bo'lmasa qoraqalpoq harflari yo'qolmaydi)
+  - Eskirgan testlar yangilandi: 239/239 o'tadi
+
 ## Keyingi qadam
 
 - [ ] Serverga joylash va domenda tekshiruv (server ma'lumotlari kerak: domen, IP, SSH foydalanuvchisi, kirish usuli)

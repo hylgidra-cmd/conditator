@@ -1,4 +1,4 @@
-import { mkdtemp, readdir, rm } from "node:fs/promises";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { NextRequest } from "next/server";
@@ -25,7 +25,12 @@ import { LOGO_MAX_BYTES } from "@/backend/company/logo";
 import { closePdfBrowser } from "@/backend/cv-document/pdf";
 import { db } from "@/backend/db";
 import { NextResponse } from "next/server";
-import { getRequest, jsonRequest, sessionCookie } from "./helpers";
+import {
+  getRequest,
+  grantPersonality,
+  jsonRequest,
+  sessionCookie,
+} from "./helpers";
 
 const ctx = undefined as never;
 let uploadDir: string;
@@ -80,6 +85,7 @@ async function adminCookie() {
 /** Ochiq (saqlangan va ko'rinadigan) CV li talaba. */
 async function visibleCv(email = "talaba@test.local") {
   const cookie = await signUp(email, "STUDENT");
+  await grantPersonality({ email });
   await putCv(
     jsonRequest(
       "/api/cv/me",
@@ -331,9 +337,10 @@ describe("logo", () => {
     expect(res.status).toBe(200);
     expect((await res.json()).company.hasLogo).toBe(true);
 
+    // Logo bazada data URL bo'lib saqlanadi (Vercel): yuborilgan fayl nomi hech qayerda ishlatilmaydi.
     const { logoPath } = await db.company.findFirstOrThrow();
-    expect(logoPath).toMatch(/^[a-z0-9]+-[0-9a-f-]{36}\.png$/);
-    expect(await readdir(path.join(uploadDir, "logos"))).toEqual([logoPath]);
+    expect(logoPath).toMatch(/^data:image\/png;base64,/);
+    expect(logoPath).not.toContain("passwd");
 
     const logo = await getLogo(getRequest("/api/company/me/logo", cookie), ctx);
     expect(logo.headers.get("content-type")).toBe("image/png");
@@ -350,7 +357,7 @@ describe("logo", () => {
       }),
       ctx,
     );
-    expect(await readdir(path.join(uploadDir, "logos"))).toEqual([]);
+    expect((await db.company.findFirstOrThrow()).logoPath).toBeNull();
   });
 
   it("rasm bo'lmagan fayl va katta fayl rad etiladi", async () => {

@@ -15,6 +15,7 @@ import { createSession } from "@/backend/auth/session";
 import { db } from "@/backend/db";
 import {
   getRequest,
+  grantPersonality,
   jsonRequest,
   lastMailedCode,
   sessionCookie,
@@ -39,6 +40,7 @@ async function student(email: string) {
     jsonRequest("/api/auth/login", { email, password: PASSWORD }),
     ctx,
   );
+  await grantPersonality({ email });
   return sessionCookie(res)!;
 }
 

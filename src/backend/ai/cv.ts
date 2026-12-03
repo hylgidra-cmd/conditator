@@ -162,6 +162,15 @@ export async function generateAboutMe(input: {
   experience?: string[];
 }) {
   const profession = input.jobTitle?.trim() || "Mutaxassis";
+  // Bo'sh profil: AI ga yuboradigan fakt yo'q (natija shablon bilan bir xil) — oylik budjet sarflanmaydi.
+  const hasFacts =
+    Boolean(input.jobTitle?.trim()) ||
+    input.skills.some((s) => s.trim()) ||
+    (input.education ?? []).some((s) => s.trim()) ||
+    (input.experience ?? []).some((s) => s.trim());
+  if (!hasFacts) {
+    return fallbackAboutMe(input.language, profession, input.skills);
+  }
   const safeProfile = redactPii(
     JSON.stringify({
       profession,

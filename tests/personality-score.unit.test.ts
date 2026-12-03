@@ -41,8 +41,9 @@ describe("personality scoring", () => {
 
   it("uses the last keyed item to break a tie", () => {
     const answers = Object.fromEntries(questions.map((q) => [q.id, 0]));
-    answers[questions[0].id] = 3;
-    answers[questions[11].id] = 3;
+    // Shkala -2..+2: ikkalasi +2, yo'nalishlari qarama-qarshi, yig'indi 0 — oxirgi savol hal qiladi.
+    answers[questions[0].id] = 2;
+    answers[questions[11].id] = 2;
     expect(scorePersonality(questions, answers).typeCode[0]).toBe("I");
   });
 

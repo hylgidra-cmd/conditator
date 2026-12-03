@@ -314,7 +314,9 @@ describe("noto'g'ri AI javobi, limit va zaxira qidiruv", () => {
     expect(body.results[0].matchedTerms).toEqual(
       expect.arrayContaining(["react", "typescript"]),
     );
-    expect(body.results[0].score).toBeGreaterThan(body.results[1].score);
+    // Zaxira natijasida 50% dan past mos nomzod ko'rsatilmaydi (Excel).
+    expect(body.results).toHaveLength(1);
+    expect(body.results[0].score).toBeGreaterThanOrEqual(50);
     expect(await db.match.count()).toBe(0);
   });
 

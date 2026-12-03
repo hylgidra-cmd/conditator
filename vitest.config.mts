@@ -26,6 +26,10 @@ export default defineConfig({
     env: {
       DATABASE_URL: testDatabaseUrl,
       NODE_ENV: "test",
+      // Testlar pullik rejim (obuna, CV to'lovi) tekshiruvlarini ham qamraydi.
+      NEXT_PUBLIC_PAID_MODE: "true",
+      AI_MODEL_CV: "claude-haiku-5-5",
+      AI_MODEL_MATCH: "claude-haiku-5-5",
       APP_URL: "http://localhost:3000",
       AUTH_SECRET: "test-secret-0123456789abcdef0123456789abcdef",
       SMTP_HOST: "localhost",

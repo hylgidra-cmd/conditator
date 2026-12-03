@@ -12,7 +12,7 @@ import type { CvData } from "@/backend/cv/schema";
 import { saveOwnCv } from "@/backend/cv/service";
 import { db } from "@/backend/db";
 import type { MatchOutcome } from "@/backend/match/service";
-import { jsonRequest, sessionCookie } from "./helpers";
+import { grantPersonality, jsonRequest, sessionCookie } from "./helpers";
 
 // Saralash va nomzod testlari uchun umumiy yordamchilar.
 export const ctx = undefined as never;
@@ -172,6 +172,7 @@ export async function studentCv(
     languages: (options.languages ?? []).map((name) => ({ name, level: null })),
     certificates: [],
   };
+  await grantPersonality({ userId: user.id });
   const cv = await saveOwnCv(user.id, {
     language: options.language ?? "uz",
     workTypes: options.workTypes ?? [],

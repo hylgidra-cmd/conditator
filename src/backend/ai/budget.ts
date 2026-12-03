@@ -13,8 +13,11 @@ const PRICES: Record<string, { input: number; output: number }> = {
   "claude-sonnet-5-5": { input: 2, output: 10 },
   "claude-opus-5-5": { input: 4, output: 20 },
 };
-// Noma'lum model uchun ehtiyotkor narx: limit kam hisoblanib ketmasligi uchun.
-const FALLBACK_PRICE = { input: 2, output: 10 };
+// Noma'lum model uchun ehtiyotkor narx: ro'yxatdagi eng qimmat narx (limit kam hisoblanib ketmasligi uchun).
+const FALLBACK_PRICE = {
+  input: Math.max(...Object.values(PRICES).map((p) => p.input)),
+  output: Math.max(...Object.values(PRICES).map((p) => p.output)),
+};
 
 export function costUsd(
   model: string,

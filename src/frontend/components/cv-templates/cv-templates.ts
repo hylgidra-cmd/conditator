@@ -1042,7 +1042,7 @@ const MONO =
   "'JetBrains Mono','IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace";
 
 export const CV_TEMPLATES_CSS = `
-.cv{width:794px;min-height:1122px;box-sizing:border-box;background:#fff;color:#1f2937;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:13px;line-height:1.5;position:relative;overflow:hidden;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cv{width:794px;min-height:1122px;box-sizing:border-box;background:#fff;color:#1f2937;font-family:Inter,"Noto Sans Variable",system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:13px;line-height:1.5;position:relative;overflow:hidden;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .cv *,.cv *:before,.cv *:after{box-sizing:border-box;margin:0;padding:0}
 .cv ul{padding-left:16px}.cv li{margin:2px 0}
 .cv .ic{width:14px;height:14px;flex:none}

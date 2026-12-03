@@ -15,7 +15,10 @@ export const POST = route(async (request) => {
     headers: request.headers,
     body: new Uint8Array(raw),
   });
-  const form = await limitedReq.formData();
+  // multipart bo'lmagan yoki buzilgan tana: 500 emas, 400.
+  const form = await limitedReq.formData().catch(() => {
+    throw new ApiError(400, "VALIDATION");
+  });
   const file = form.get("file");
   if (!(file instanceof File)) {
     throw new ApiError(400, "VALIDATION");

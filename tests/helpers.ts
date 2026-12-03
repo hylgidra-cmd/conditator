@@ -40,3 +40,39 @@ export function lastMailedCode(): string {
   if (!code) throw new Error("Xatda kod topilmadi");
   return code;
 }
+
+/**
+ * CV saqlash faqat shaxsiyat testi natijasi bor talaba uchun (saveOwnCv). Testlarda natija to'g'ridan-to'g'ri yoziladi.
+ * userId yoki email beriladi.
+ */
+export async function grantPersonality(who: {
+  userId?: string;
+  email?: string;
+}) {
+  const { db } = await import("@/backend/db");
+  const user = who.userId
+    ? { id: who.userId }
+    : await db.user.findUniqueOrThrow({
+        where: { email: who.email!.toLowerCase() },
+        select: { id: true },
+      });
+  const existing = await db.personalityResult.findFirst({
+    where: { userId: user.id, archivedAt: null, invalidatedAt: null },
+    select: { id: true },
+  });
+  if (existing) return;
+  await db.personalityResult.create({
+    data: {
+      userId: user.id,
+      typeCode: "INTJ",
+      identity: "A",
+      mindPct: 60,
+      energyPct: 60,
+      naturePct: 60,
+      tacticsPct: 60,
+      identityPct: 60,
+      version: 1,
+      consentAt: new Date(),
+    },
+  });
+}

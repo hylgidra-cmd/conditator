@@ -153,7 +153,8 @@ Reja: `docs/PLAN.md`. Yangi sessiyada avval `CLAUDE.md` va shu faylni o'qing.
   - Login `next` va chat `fileUrl`: boshqaruv belgilari rad etiladi (tashqi saytga yo'naltirish yopildi)
   - Kunlik cron hisobotidagi siljigan sonlar tuzatildi
   - Saralash qulfi bazaga (`acquireLease`): serverless da bir talab ikki marta AI bilan baholanmaydi
-  - Caddy: admin xlsx importi uchun 9 MB, qolgani 2 MB; 244/244 test
+  - Caddy: admin xlsx importi uchun 9 MB, qolgani 2 MB
+  - CSP nonce bilan (`unsafe-inline` siz): HTML ga kiritilgan skript bajarilmaydi; prod build da brauzerda tekshirildi; 245/245 test
 
 ## Keyingi qadam
 

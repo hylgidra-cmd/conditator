@@ -91,7 +91,7 @@ tests/                 Vitest integratsiya testlari
 - Kodga kunlik chegara: 24 soatda 15 noto'g'ri urinish (`CODE_DAILY_LIMIT`), IP ga bog'liq emas.
 - `parseJson()` 100 KB dan katta tanani o'qimaydi (413 `PAYLOAD_TOO_LARGE`).
 - Yangi API endpoint: `route()` bilan o'rang va boshida `requireRole(request, ...)` chaqiring. `tests/security.test.ts` buni tekshiradi; ochiq endpoint bo'lsa, u yerdagi `PUBLIC` ro'yxatiga qo'shing va sababini yozing.
-- Xavfsizlik sarlavhalari `next.config.ts` → `headers()`. Prod da ilova porti tashqariga ochilmaydi, faqat Caddy orqali (rate limit IP ni `X-Forwarded-For` dan oladi).
+- Xavfsizlik sarlavhalari `next.config.ts` → `headers()`. CSP: sahifalar uchun `src/middleware.ts` har so'rovga nonce beradi (`buildCsp`, `lib/http/csp.ts`; `unsafe-inline` yo'q, `strict-dynamic`). Inline `<script>` kerak bo'lsa `nonce={(await headers()).get("x-nonce")}` qo'ying, aks holda brauzer bloklaydi (`application/ld+json` bundan mustasno). Prod da ilova porti tashqariga ochilmaydi, faqat Caddy orqali (rate limit IP ni `X-Forwarded-For` dan oladi).
 
 ## AI qanday ishlaydi
 

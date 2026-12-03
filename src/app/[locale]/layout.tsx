@@ -4,7 +4,8 @@ import "@fontsource-variable/inter";
 import "../globals.css";
 
 import type { Metadata, Viewport } from "next";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { NONCE_HEADER } from "@/backend/http/csp";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -72,7 +73,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
         { url: "/logo-512.png", sizes: "512x512", type: "image/png" },
       ],
-      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+      apple: [
+        { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      ],
       shortcut: ["/favicon.ico"],
     },
     alternates: buildAlternates(validLocale, ""),
@@ -127,13 +130,18 @@ export default async function LocaleLayout({ children, params }: Props) {
   // Standart rejim Neo-Editorial Emerald ("light"); foydalanuvchi oʻzgartirsa cookie/localStorage ishlaydi.
   const theme =
     parseTheme((await cookies()).get(THEME_COOKIE)?.value) ?? "light";
+  // CSP nonce (middleware): `unsafe-inline` siz faqat shu nonce li inline skript bajariladi.
+  const nonce = (await headers()).get(NONCE_HEADER) ?? undefined;
 
   return (
     // suppressHydrationWarning: <head> dagi skript data-theme ni React dan oldin oʻzgartirishi mumkin.
     <html lang={locale} data-theme={theme} suppressHydrationWarning>
       <head>
         {/* Saqlangan rejim birinchi chizishdan oldin qoʻyiladi: miltillash yoʻq. */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script
+          nonce={nonce}
+          dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
+        />
       </head>
       <body className="flex min-h-screen flex-col overflow-x-clip font-sans antialiased">
         <ClientMessages namespaces={[]}>

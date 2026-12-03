@@ -32,7 +32,7 @@ topilgan joylar lokal PostgreSQL bilan integratsiya testlarida tekshirildi.
 
 1. **Prod bazani hozir tekshiring:** demo emaillar (`admin@gmail.com`, `talaba@gmail.com`, `biznes@gmail.com`, `firma1..5@gmail.com`, `student1..20@gmail.com`) bormi. Keyingi deployda seed ularni bloklaydi; `ADMIN_EMAIL`/`ADMIN_PASSWORD` (≥ 12 belgi) sozlangan bo'lsin, aks holda yangi admin yaratilmaydi.
 2. Admin uchun 2FA ni majburiy qilish (hozir ixtiyoriy).
-3. CSP da `script-src 'unsafe-inline'`: nonce asosidagi CSP ga o'tish (middleware orqali) XSS himoyasini ancha kuchaytiradi.
+3. CSP da `script-src 'unsafe-inline'`: nonce asosidagi CSP ga o'tish (middleware orqali) XSS himoyasini ancha kuchaytiradi. _(3-bosqichda bajarildi.)_
 4. Qolgan `npm audit`: `deepmerge-ts` (faqat Prisma CLI konfiguratsiyasi), `uuid` (exceljs, zaif funksiya ishlatilmaydi) — ish vaqtida ta'siri yo'q.
 5. Caddy `request_body max_size 2MB`, admin xlsx import 8 MB gacha: katta import Caddy da 413 oladi. _(3-bosqichda tuzatildi.)_
 6. `prisma migrate deploy` toza bazada yiqiladi (`20261120234500_db_hardening_indexes` hali yo'q `Vacancy.status` ga indeks qo'yadi). Yangi server/test bazasi uchun migratsiya tartibini tuzatish kerak.
@@ -61,4 +61,6 @@ Testlar: 239/239 (pullik rejimda). Avvalgi "ochiq tavsiyalar"dan 2 (admin 2FA) v
 | O'rta | Saralash qulfi (`runMatching`) faqat jarayon xotirasida edi: Vercel da ikki nusxa bir talabni bir vaqtda AI bilan baholab, xarajatni ikki barobar qilishi mumkin edi. | Bazadagi qisqa qulf `acquireLease()` (`src/backend/auth/lease.ts`, `RateLimitBucket` dagi `lease:` kalit, 3 daqiqa, egasi belgisi bilan). Ikkinchi nusxa 45 soniyagacha kutadi va saqlangan natijani oladi. `tests/lease.test.ts`. |
 | Past | Caddy barcha so'rovlarni 2 MB bilan cheklardi, admin xlsx importi esa 8 MB gacha: katta import 413 olardi. | Faqat import yo'lida 9 MB, qolgani 2 MB (nomlangan matcher). |
 
-Testlar: 244/244.
+| O'rta | CSP `script-src 'unsafe-inline'`: biror joyda XSS (HTML in'yeksiya) topilsa, kiritilgan inline skript va `onerror=` bajarilardi. | Sahifalar uchun har so'rovga yangi nonce: `script-src 'self' 'nonce-…' 'strict-dynamic'` (`src/middleware.ts`, `src/backend/http/csp.ts`); layoutdagi mavzu skripti nonce bilan. Barcha sahifalar allaqachon dinamik (layout `cookies()` o'qiydi), tezlikka ta'sir yo'q. Brauzerda tekshirildi: 9 sahifa, ro'yxatdan o'tish va kirish xatosiz; HTML ga kiritilgan inline skript va `onerror` bloklandi. `next.config.ts` dagi CSP endi faqat API/`_next`/fayllar uchun. |
+
+Testlar: 245/245.

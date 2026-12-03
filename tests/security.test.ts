@@ -12,6 +12,7 @@ import { CODE_DAILY_MAX_FAILURES } from "@/backend/auth/email-code";
 import { NextRequest, NextResponse } from "next/server";
 import { POST as uploadLogo } from "@/app/api/company/me/logo/route";
 import { createSession } from "@/backend/auth/session";
+import { buildCsp, createNonce } from "@/backend/http/csp";
 import { db } from "@/backend/db";
 import {
   getRequest,
@@ -504,4 +505,22 @@ it("route va sahifalarda faqat bazadagi (umumiy) rate limit ishlatiladi", () => 
     }
   })(path.join(process.cwd(), "src/app"));
   expect(offenders).toEqual([]);
+});
+
+it("sahifalar CSP si har so'rovga yangi nonce bilan, unsafe-inline siz", () => {
+  // Middleware (src/middleware.ts) shu funksiyalarni chaqiradi; brauzerda tekshirilgan (3-bosqich).
+  const policies = [0, 1].map(() =>
+    buildCsp({ nonce: createNonce(), isDev: false }),
+  );
+  for (const csp of policies) {
+    const script = csp.split("; ").find((d) => d.startsWith("script-src"));
+    expect(script).toMatch(/'nonce-[A-Za-z0-9+/=]{20,}' 'strict-dynamic'$/);
+    expect(script).not.toContain("unsafe-inline");
+    expect(csp).toContain("object-src 'none'");
+    expect(csp).toContain("frame-ancestors 'none'");
+  }
+  expect(policies[0]).not.toBe(policies[1]);
+  expect(
+    readFileSync(path.join(process.cwd(), "src/middleware.ts"), "utf8"),
+  ).toMatch(/buildCsp\(\{\s*nonce/);
 });

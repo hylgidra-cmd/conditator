@@ -1,17 +1,16 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { buildCsp } from "./src/backend/http/csp";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
-const isProd = process.env.NODE_ENV === "production";
-const scriptSrc = isProd
-  ? "script-src 'self' 'unsafe-inline'"
-  : "script-src 'self' 'unsafe-inline' 'unsafe-eval'";
-// HTTPS domenda sahifadagi tasodifiy http:// so'rovlar ham HTTPS ga o'tkaziladi
-// (lokal http://localhost dagi prod sinovini buzmaslik uchun faqat APP_URL https bo'lsa).
-const upgradeInsecure = process.env.APP_URL?.startsWith("https://")
-  ? "; upgrade-insecure-requests"
-  : "";
+// Sahifalar CSP ni middleware dan oladi (har so'rovga nonce, `unsafe-inline` siz).
+// Bu yerdagisi faqat middleware o'tmaydigan yo'llar uchun (API, /_next, public fayllar).
+// HTTPS domenda upgrade-insecure-requests (lokal http://localhost dagi prod sinovini buzmaslik uchun faqat APP_URL https bo'lsa).
+const staticCsp = buildCsp({
+  isDev: process.env.NODE_ENV !== "production",
+  httpsOnly: process.env.APP_URL?.startsWith("https://"),
+});
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -38,12 +37,12 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=(self)",
           },
-          {
-            key: "Content-Security-Policy",
-            value:
-              `default-src 'self'; img-src 'self' data: blob: https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; ${scriptSrc}; connect-src 'self' https://nominatim.openstreetmap.org; frame-src 'none'; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'${upgradeInsecure}`,
-          },
         ],
+      },
+      {
+        // Sahifa yo'llari (middleware matcher) bu yerga tushmaydi: ularda nonce li CSP.
+        source: "/:path((?:api|_next|_vercel)/.*|.*\\..*)",
+        headers: [{ key: "Content-Security-Policy", value: staticCsp }],
       },
     ];
   },

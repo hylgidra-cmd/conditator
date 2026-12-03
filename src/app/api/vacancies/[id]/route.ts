@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { LIMITS, rateLimit } from "@/backend/auth/rate-limit";
+import { LIMITS, rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { requireCompany } from "@/backend/company/access";
 import { parseJson } from "@/backend/http/errors";
 import { route } from "@/backend/http/route";
@@ -22,7 +22,7 @@ export const GET = route<Context>(async (request, { params }) => {
 
 export const PUT = route<Context>(async (request, { params }) => {
   const { company } = await requireCompany(request);
-  rateLimit(`vacancy:${company.id}`, LIMITS.vacancyWrite);
+  await rateLimitDistributed(`vacancy:${company.id}`, LIMITS.vacancyWrite);
   const input = await parseJson(request, vacancyInputSchema);
   const vacancy = await updateVacancy(company.id, (await params).id, input);
   return NextResponse.json({ vacancy: vacancyView(vacancy) });
@@ -30,7 +30,7 @@ export const PUT = route<Context>(async (request, { params }) => {
 
 export const DELETE = route<Context>(async (request, { params }) => {
   const { company } = await requireCompany(request);
-  rateLimit(`vacancy:${company.id}`, LIMITS.vacancyWrite);
+  await rateLimitDistributed(`vacancy:${company.id}`, LIMITS.vacancyWrite);
   await deleteVacancy(company.id, (await params).id);
   return NextResponse.json({ ok: true });
 });

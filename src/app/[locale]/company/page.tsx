@@ -89,7 +89,7 @@ export default async function CompanyPage() {
       {/* Prominent Company Subscription Purchase Banner */}
       {!hasActiveAbuna ? (
         <Reveal delay={75}>
-          <section className="relative overflow-hidden rounded-3xl border border-emerald-500/35 bg-gradient-to-br from-[#100c0a] via-[#191310] to-[#2f1f17] p-6 text-white shadow-[0_20px_50px_-15px_rgba(16, 12, 10, 0.55)]">
+          <section className="shadow-[0_20px_50px_-15px_rgba(16, 12, 10, 0.55)] relative overflow-hidden rounded-3xl border border-emerald-500/35 bg-gradient-to-br from-[#100c0a] via-[#191310] to-[#2f1f17] p-6 text-white">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="max-w-xl space-y-1.5">
                 <h2 className="text-base font-black text-white sm:text-lg">
@@ -100,10 +100,7 @@ export default async function CompanyPage() {
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2.5">
-                <CompanySubscribeButton
-                  variant="dark"
-                  label={buySubBtnLabel}
-                />
+                <CompanySubscribeButton variant="dark" label={buySubBtnLabel} />
                 <Link
                   href="/company/billing"
                   className="rounded-2xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-extrabold text-white transition-colors hover:bg-white/20"

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { LIMITS, rateLimit } from "@/backend/auth/rate-limit";
+import { LIMITS, rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { requireRole } from "@/backend/auth/session";
 import {
   loadSavedCvDocument,
@@ -19,8 +19,9 @@ export const GET = route(async (request) => {
   const cvId = request.nextUrl.searchParams.get("cvId") || undefined;
   const cv = await loadSavedCvDocument(user.id, cvId);
   if (!cv) throw new ApiError(409, "CV_NOT_SAVED");
-  if (!FREE_ACCESS_MODE && !cv.isPaid) throw new ApiError(402, "CV_PAYMENT_REQUIRED");
-  rateLimit(`cv-pdf:${user.id}`, LIMITS.cvPdf);
+  if (!FREE_ACCESS_MODE && !cv.isPaid)
+    throw new ApiError(402, "CV_PAYMENT_REQUIRED");
+  await rateLimitDistributed(`cv-pdf:${user.id}`, LIMITS.cvPdf);
 
   const pdf = await renderCvPdf(cv);
   return new NextResponse(new Uint8Array(pdf), {

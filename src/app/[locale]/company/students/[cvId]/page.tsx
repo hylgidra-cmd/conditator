@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { LIMITS, rateLimit } from "@/backend/auth/rate-limit";
+import { LIMITS, rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { companyAccess } from "@/backend/company/access";
 import { requireCompanyPage } from "@/backend/company/page";
 import { getCvDocumentLabels } from "@/backend/cv-document/labels";
@@ -84,7 +84,10 @@ export default async function CompanyStudentCvPage({
   if (!cv) notFound();
 
   try {
-    rateLimit(`company-cv:${company.id}`, LIMITS.companyCvView);
+    await rateLimitDistributed(
+      `company-cv:${company.id}`,
+      LIMITS.companyCvView,
+    );
   } catch (error) {
     if (!(error instanceof ApiError)) throw error;
     return (
@@ -104,14 +107,16 @@ export default async function CompanyStudentCvPage({
     kk: {
       mukammal: (s: number) => `🌟 Múkammal CV (${s}%)`,
       aiScore: (s: number) => `📄 AI bahası: ${s}%`,
-      lockedTitle: "🔒 Talabannıń F.I.Sh, kontaktleri hám PDF rezyumesi qulıplanǵan",
+      lockedTitle:
+        "🔒 Talabannıń F.I.Sh, kontaktleri hám PDF rezyumesi qulıplanǵan",
       lockedDesc:
         "Kompaniya abunasın belsendiriń — bul hám basqa barlıq talabanlardıń telefon nomeri, Telegram, emaili, PDF hújjeti hám chat dárhal ashıladı.",
     },
     uz: {
       mukammal: (s: number) => `🌟 Mukammal CV (${s}%)`,
       aiScore: (s: number) => `📄 AI bahosi: ${s}%`,
-      lockedTitle: "🔒 Nomzodning F.I.Sh, kontaktlari va PDF rezyumesi qulflangan",
+      lockedTitle:
+        "🔒 Nomzodning F.I.Sh, kontaktlari va PDF rezyumesi qulflangan",
       lockedDesc:
         "Kompaniya obunasini faollashtiring — ushbu va boshqa barcha nomzodlarning telefon raqami, Telegram, emaili, PDF hujjati hamda chat darhol ochiladi.",
     },
@@ -184,7 +189,7 @@ export default async function CompanyStudentCvPage({
         </div>
 
         {quality ? (
-          <div className="border-primary/25 bg-primary-soft/60 text-text rounded-2xl border p-3.5 text-xs font-medium leading-relaxed">
+          <div className="border-primary/25 bg-primary-soft/60 text-text rounded-2xl border p-3.5 text-xs leading-relaxed font-medium">
             {quality.aiSummary}
           </div>
         ) : null}

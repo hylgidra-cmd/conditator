@@ -33,7 +33,7 @@ export async function AuthCard({
           </div>
 
           {/* Right column: wide, tall frosted auth panel */}
-          <div className="mx-auto w-full max-w-md lg:col-span-5 lg:ml-auto lg:mr-0 lg:max-w-[645px]">
+          <div className="mx-auto w-full max-w-md lg:col-span-5 lg:mr-0 lg:ml-auto lg:max-w-[645px]">
             <Reveal>
               <div
                 className={`${styles.authCardSurface} flex flex-col justify-between p-7 sm:p-10 lg:min-h-[675px] lg:px-12 lg:py-11`}
@@ -74,7 +74,7 @@ export async function AuthCard({
                       </svg>
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-text whitespace-nowrap text-sm font-bold lg:text-[15px]">
+                      <p className="text-text text-sm font-bold whitespace-nowrap lg:text-[15px]">
                         {tFooter("studentTitle")}
                       </p>
                       <p className="text-subtle mt-0.5 text-xs leading-snug lg:text-[13px]">
@@ -128,7 +128,7 @@ export async function AuthCard({
                       </svg>
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-text whitespace-nowrap text-sm font-bold lg:text-[15px]">
+                      <p className="text-text text-sm font-bold whitespace-nowrap lg:text-[15px]">
                         {tFooter("employerTitle")}
                       </p>
                       <p className="text-subtle mt-0.5 text-xs leading-snug lg:text-[13px]">

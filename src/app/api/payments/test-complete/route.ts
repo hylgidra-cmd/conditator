@@ -9,7 +9,12 @@ function safeReturnPath(
   reqUrl: string,
   fallback: string,
 ): string {
-  if (!raw || !raw.startsWith("/") || raw.startsWith("//") || raw.includes("\\")) {
+  if (
+    !raw ||
+    !raw.startsWith("/") ||
+    raw.startsWith("//") ||
+    raw.includes("\\")
+  ) {
     return fallback;
   }
   try {

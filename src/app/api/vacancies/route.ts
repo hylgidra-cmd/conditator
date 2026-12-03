@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { LIMITS, rateLimit } from "@/backend/auth/rate-limit";
+import { LIMITS, rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { requireCompany } from "@/backend/company/access";
 import { parseJson } from "@/backend/http/errors";
 import { route } from "@/backend/http/route";
@@ -19,7 +19,7 @@ export const GET = route(async (request: NextRequest) => {
 
 export const POST = route(async (request: NextRequest) => {
   const { company } = await requireCompany(request);
-  rateLimit(`vacancy:${company.id}`, LIMITS.vacancyWrite);
+  await rateLimitDistributed(`vacancy:${company.id}`, LIMITS.vacancyWrite);
   const input = await parseJson(request, vacancyInputSchema);
   const vacancy = await createVacancy(company.id, input);
   return NextResponse.json({ vacancy: vacancyView(vacancy) }, { status: 201 });

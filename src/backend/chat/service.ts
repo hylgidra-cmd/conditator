@@ -1,4 +1,9 @@
-import { ComplaintStatus, ConversationStatus, Prisma, Role } from "@prisma/client";
+import {
+  ComplaintStatus,
+  ConversationStatus,
+  Prisma,
+  Role,
+} from "@prisma/client";
 import { db } from "@/backend/db";
 import { ApiError } from "@/backend/http/errors";
 import { isCompanySubscribedOrUnlocked } from "@/backend/payment/service";
@@ -25,7 +30,7 @@ async function assertConversationParticipant(
 }
 
 function isSafeFileUrl(url: string): boolean {
-  if (url.includes("\\") || /[\r\n]/.test(url)) return false;
+  if (url.includes("\\") || /[\u0000-\u001f\u007f\s]/.test(url)) return false;
   return url.startsWith("/") && !url.startsWith("//");
 }
 
@@ -201,9 +206,7 @@ export async function listUserConversations(userId: string, role: Role) {
 
   const cvIds = Array.from(
     new Set(
-      rows
-        .map((r) => r.studentCvId)
-        .filter((id): id is string => Boolean(id)),
+      rows.map((r) => r.studentCvId).filter((id): id is string => Boolean(id)),
     ),
   );
 
@@ -273,10 +276,7 @@ export async function ensureConversationForCompany(
         id: cvId,
         savedAt: { not: null },
         user: { status: "ACTIVE" },
-        OR: [
-          { isVisible: true },
-          { applications: { some: { vacancyId } } },
-        ],
+        OR: [{ isVisible: true }, { applications: { some: { vacancyId } } }],
       },
       select: { id: true, userId: true },
     }),

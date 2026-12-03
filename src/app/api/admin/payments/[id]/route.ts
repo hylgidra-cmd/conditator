@@ -2,7 +2,7 @@ import { PaymentStatus, Role } from "@prisma/client";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { writeAdminLog } from "@/backend/admin/log";
-import { rateLimit } from "@/backend/auth/rate-limit";
+import { rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { requireRole } from "@/backend/auth/session";
 import {
   ensureSupportThread,
@@ -21,7 +21,10 @@ const reviewSchema = z.object({
 export const PATCH = route<{ params: Promise<{ id: string }> }>(
   async (request, { params }) => {
     const admin = await requireRole(request, "ADMIN");
-    rateLimit(`admin-pay:${admin.id}`, { max: 60, windowMs: 60_000 });
+    await rateLimitDistributed(`admin-pay:${admin.id}`, {
+      max: 60,
+      windowMs: 60_000,
+    });
     const { id } = await params;
     const { action, reason } = await parseJson(request, reviewSchema);
 

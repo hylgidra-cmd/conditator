@@ -1,7 +1,7 @@
 import type { Prisma } from "@prisma/client";
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { rateLimit } from "@/backend/auth/rate-limit";
+import { rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { requireRole } from "@/backend/auth/session";
 import { isValidImageDataUrl } from "@/backend/company/logo";
 import { db } from "@/backend/db";
@@ -36,7 +36,7 @@ const profilePatchSchema = z.object({
 
 export const PATCH = route(async (request) => {
   const sessionUser = await requireRole(request);
-  rateLimit(`account-profile:${sessionUser.id}`, {
+  await rateLimitDistributed(`account-profile:${sessionUser.id}`, {
     max: 30,
     windowMs: 10 * 60_000,
   });

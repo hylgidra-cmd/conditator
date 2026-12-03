@@ -7,7 +7,7 @@ import { SparkIcon } from "@/frontend/components/icons";
 import { DecisionButtons } from "@/frontend/components/match/decision-buttons";
 import { FormAlert } from "@/frontend/components/ui/form";
 import { Link } from "@/i18n/navigation";
-import { LIMITS, rateLimit } from "@/backend/auth/rate-limit";
+import { LIMITS, rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { companyAccess } from "@/backend/company/access";
 import { requireCompanyPage } from "@/backend/company/page";
 import { getCvDocumentLabels } from "@/backend/cv-document/labels";
@@ -125,7 +125,10 @@ export default async function CandidatePage({
   if (!cv) notFound();
 
   try {
-    rateLimit(`company-cv:${company.id}`, LIMITS.companyCvView);
+    await rateLimitDistributed(
+      `company-cv:${company.id}`,
+      LIMITS.companyCvView,
+    );
   } catch (error) {
     if (!(error instanceof ApiError)) throw error;
     return (
@@ -192,7 +195,7 @@ export default async function CandidatePage({
       </div>
 
       {quality ? (
-        <div className="border-primary/25 bg-primary-soft/60 text-text rounded-2xl border p-3.5 text-xs font-medium leading-relaxed">
+        <div className="border-primary/25 bg-primary-soft/60 text-text rounded-2xl border p-3.5 text-xs leading-relaxed font-medium">
           {quality.aiSummary}
         </div>
       ) : null}

@@ -18,7 +18,10 @@ export function extractSupportImageDataUrl(text: string): string | null {
   return SUPPORT_IMAGE_DATA_RE.exec(text)?.[1] ?? null;
 }
 
-function summarizeCleanSupportText(cleanText: string, hasImage: boolean): string {
+function summarizeCleanSupportText(
+  cleanText: string,
+  hasImage: boolean,
+): string {
   const hasReceipt = RECEIPT_ID_RE.test(cleanText);
   const cleaned = cleanText.replace(RECEIPT_TAG_GLOBAL_RE, "").trim();
   if (cleaned) return cleaned;
@@ -286,7 +289,9 @@ export async function sendSupportMessage(params: {
   }
 
   const storedText = validatedImage
-    ? [cleanText, `[SUPPORT_IMAGE:${validatedImage}]`].filter(Boolean).join("\n")
+    ? [cleanText, `[SUPPORT_IMAGE:${validatedImage}]`]
+        .filter(Boolean)
+        .join("\n")
     : cleanText;
 
   const message = await db.supportMessage.create({
@@ -306,7 +311,9 @@ export async function sendSupportMessage(params: {
   return {
     ...message,
     text: validatedImage ? cleanText : message.text,
-    imageUrl: validatedImage ? `/api/support/messages/${message.id}/image` : null,
+    imageUrl: validatedImage
+      ? `/api/support/messages/${message.id}/image`
+      : null,
     receiptPaymentStatus: null,
   };
 }

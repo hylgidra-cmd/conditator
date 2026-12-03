@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { LIMITS, rateLimit } from "@/backend/auth/rate-limit";
+import { LIMITS, rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { requireRole } from "@/backend/auth/session";
 import {
   cvSaveSchema,
@@ -20,7 +20,7 @@ export const GET = route(async (request) => {
 
 export const PUT = route(async (request) => {
   const user = await requireRole(request, "STUDENT");
-  rateLimit(`cv-write:${user.id}`, LIMITS.cvWrite);
+  await rateLimitDistributed(`cv-write:${user.id}`, LIMITS.cvWrite);
   const input = await parseJson(request, cvSaveSchema, 700_000);
   const cv = await saveOwnCv(user.id, input);
   await rebuildReadiness(user.id);
@@ -30,7 +30,7 @@ export const PUT = route(async (request) => {
 
 export const DELETE = route(async (request) => {
   const user = await requireRole(request, "STUDENT");
-  rateLimit(`cv-write:${user.id}`, LIMITS.cvWrite);
+  await rateLimitDistributed(`cv-write:${user.id}`, LIMITS.cvWrite);
   const cvId = request.nextUrl.searchParams.get("cvId")?.trim();
   if (!cvId) throw new ApiError(400, "VALIDATION");
   await deleteOwnCv(user.id, cvId);

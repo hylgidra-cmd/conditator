@@ -1,8 +1,11 @@
 import { Lang } from "@prisma/client";
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { rateLimit } from "@/backend/auth/rate-limit";
-import { companyAccess, requireApprovedCompany } from "@/backend/company/access";
+import { rateLimitDistributed } from "@/backend/auth/rate-limit";
+import {
+  companyAccess,
+  requireApprovedCompany,
+} from "@/backend/company/access";
 import { scanCvsWithAi } from "@/backend/cv/quality";
 import { cvDataSchema } from "@/backend/cv/schema";
 import { db } from "@/backend/db";
@@ -25,7 +28,10 @@ export const POST = route(async (request) => {
   if (!companyAccess(company).canRunMatching) {
     throw new ApiError(403, "SUBSCRIPTION_REQUIRED");
   }
-  rateLimit(`ai-scan:${company.id}`, { max: 6, windowMs: 10 * 60_000 });
+  await rateLimitDistributed(`ai-scan:${company.id}`, {
+    max: 6,
+    windowMs: 10 * 60_000,
+  });
   const input = await parseJson(request, bodySchema);
 
   const cvs = await db.cv.findMany({

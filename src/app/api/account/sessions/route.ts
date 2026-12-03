@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { rateLimit } from "@/backend/auth/rate-limit";
+import { rateLimitDistributed } from "@/backend/auth/rate-limit";
 import {
   deleteOtherSessions,
   hashToken,
@@ -70,7 +70,10 @@ export const GET = route(async (request) => {
 
 export const DELETE = route(async (request) => {
   const user = await requireRole(request);
-  rateLimit(`account-sessions:${user.id}`, { max: 30, windowMs: 10 * 60_000 });
+  await rateLimitDistributed(`account-sessions:${user.id}`, {
+    max: 30,
+    windowMs: 10 * 60_000,
+  });
 
   const currentToken =
     request.cookies.get(SESSION_COOKIE)?.value ??

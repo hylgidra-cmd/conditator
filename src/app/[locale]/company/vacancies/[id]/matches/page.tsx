@@ -329,7 +329,12 @@ export default async function MatchesPage({
         isPersonalityMatch: Boolean(pMatch?.isExactMatch),
       };
     })
-    .filter((app) => !onlyPersonalityMatch || !hasWantedPersonality || app.isPersonalityMatch)
+    .filter(
+      (app) =>
+        !onlyPersonalityMatch ||
+        !hasWantedPersonality ||
+        app.isPersonalityMatch,
+    )
     .sort(
       (a, b) =>
         Number(b.isPersonalityMatch) - Number(a.isPersonalityMatch) ||

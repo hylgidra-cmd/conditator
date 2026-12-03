@@ -3,7 +3,7 @@ import { z } from "zod";
 import { redactPii } from "@/backend/ai/pii";
 import { runJsonTask } from "@/backend/ai/run";
 import { requireRole } from "@/backend/auth/session";
-import { LIMITS, rateLimit } from "@/backend/auth/rate-limit";
+import { LIMITS, rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { parseJson } from "@/backend/http/errors";
 import { route } from "@/backend/http/route";
 import { getSuggestedSkillsForTitle } from "@/frontend/components/cv/profession-skills";
@@ -19,7 +19,7 @@ const skillsResponseSchema = z.object({
 
 export const POST = route(async (request) => {
   const user = await requireRole(request, "STUDENT");
-  rateLimit(`ai-skills:${user.id}`, LIMITS.cvGenerate);
+  await rateLimitDistributed(`ai-skills:${user.id}`, LIMITS.cvGenerate);
 
   const parsed = await parseJson(request, requestSchema);
   const jobTitle = parsed.jobTitle;
@@ -38,8 +38,8 @@ export const POST = route(async (request) => {
   try {
     const hasKey = Boolean(
       process.env.GEMINI_API_KEY ||
-        process.env.GROQ_API_KEY ||
-        process.env.ANTHROPIC_API_KEY,
+      process.env.GROQ_API_KEY ||
+      process.env.ANTHROPIC_API_KEY,
     );
 
     if (hasKey) {

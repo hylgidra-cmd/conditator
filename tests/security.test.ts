@@ -488,3 +488,20 @@ it("API javoblari standart holatda keshlanmaydi", async () => {
   expect(unauth.status).toBe(401);
   expect(unauth.headers.get("cache-control")).toBe("no-store");
 });
+
+it("route va sahifalarda faqat bazadagi (umumiy) rate limit ishlatiladi", () => {
+  // Xotiradagi rateLimit() serverless da (Vercel) har nusxada alohida: AI va boshqa
+  // chegaralarni chetlab o'tish mumkin. Faqat rateLimitDistributed() ishlatiladi.
+  const offenders: string[] = [];
+  (function walk(dir: string) {
+    for (const name of readdirSync(dir)) {
+      const full = path.join(dir, name);
+      if (statSync(full).isDirectory()) walk(full);
+      else if (/\.tsx?$/.test(name)) {
+        const src = readFileSync(full, "utf8");
+        if (/(?<![\w.])rateLimit\(/.test(src)) offenders.push(full);
+      }
+    }
+  })(path.join(process.cwd(), "src/app"));
+  expect(offenders).toEqual([]);
+});

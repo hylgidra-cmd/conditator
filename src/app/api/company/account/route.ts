@@ -1,7 +1,7 @@
 import type { Prisma } from "@prisma/client";
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { rateLimit } from "@/backend/auth/rate-limit";
+import { rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { requireCompany } from "@/backend/company/access";
 import { isValidImageDataUrl, removeLogo } from "@/backend/company/logo";
 import { COMPANY_SIZES } from "@/backend/company/sizes";
@@ -35,11 +35,12 @@ const companyAccountSchema = z.object({
     .max(254, { error: "FIELD_TOO_LONG" })
     .nullable()
     .optional()
-    .transform((v) => (v === undefined ? undefined : v ? v.toLowerCase() : null))
-    .refine(
-      (v) => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
-      { error: "INVALID_EMAIL" },
-    ),
+    .transform((v) =>
+      v === undefined ? undefined : v ? v.toLowerCase() : null,
+    )
+    .refine((v) => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), {
+      error: "INVALID_EMAIL",
+    }),
   contactPerson: nullableText(100),
   size: z.enum(COMPANY_SIZES).nullable().optional(),
   description: nullableText(1200),
@@ -56,7 +57,7 @@ const companyAccountSchema = z.object({
 
 export const PATCH = route(async (request) => {
   const { company } = await requireCompany(request);
-  rateLimit(`company-account:${company.id}`, {
+  await rateLimitDistributed(`company-account:${company.id}`, {
     max: 30,
     windowMs: 10 * 60_000,
   });
@@ -70,7 +71,8 @@ export const PATCH = route(async (request) => {
   if (input.country !== undefined) data.country = input.country;
   if (input.website !== undefined) data.website = input.website;
   if (input.contactEmail !== undefined) data.contactEmail = input.contactEmail;
-  if (input.contactPerson !== undefined) data.contactPerson = input.contactPerson;
+  if (input.contactPerson !== undefined)
+    data.contactPerson = input.contactPerson;
   if (input.size !== undefined) data.size = input.size;
   if (input.description !== undefined) data.description = input.description;
 

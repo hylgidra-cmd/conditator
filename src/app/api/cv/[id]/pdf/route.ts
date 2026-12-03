@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { LIMITS, rateLimit } from "@/backend/auth/rate-limit";
+import { LIMITS, rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { requireApprovedCompany } from "@/backend/company/access";
 import {
   loadVisibleCvDocument,
@@ -18,7 +18,7 @@ export const maxDuration = 60;
 export const GET = route<{ params: Promise<{ id: string }> }>(
   async (request, { params }) => {
     const { company } = await requireApprovedCompany(request);
-    rateLimit(`cv-pdf:company:${company.id}`, LIMITS.cvPdf);
+    await rateLimitDistributed(`cv-pdf:company:${company.id}`, LIMITS.cvPdf);
     const cvId = (await params).id;
     const vacancyId = new URL(request.url).searchParams.get("vacancyId");
     const isLocked = await isCvLockedForCompany(cvId, company.id, vacancyId);

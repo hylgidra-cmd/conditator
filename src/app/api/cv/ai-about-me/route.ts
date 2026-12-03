@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { generateAboutMe } from "@/backend/ai/cv";
 import { requireRole } from "@/backend/auth/session";
-import { LIMITS, rateLimit } from "@/backend/auth/rate-limit";
+import { LIMITS, rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { parseJson } from "@/backend/http/errors";
 import { route } from "@/backend/http/route";
 
@@ -17,7 +17,7 @@ const aboutMeRequestSchema = z.object({
 
 export const POST = route(async (request) => {
   const user = await requireRole(request, "STUDENT");
-  rateLimit(`ai-about:${user.id}`, LIMITS.cvGenerate);
+  await rateLimitDistributed(`ai-about:${user.id}`, LIMITS.cvGenerate);
   const body = await parseJson(request, aboutMeRequestSchema);
 
   const aboutMe = await generateAboutMe({

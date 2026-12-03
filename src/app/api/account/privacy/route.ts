@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { rateLimit } from "@/backend/auth/rate-limit";
+import { rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { requireRole } from "@/backend/auth/session";
 import { parsePrivacy } from "@/backend/cv/privacy";
 import { db } from "@/backend/db";
@@ -25,12 +25,17 @@ import { FREE_ACCESS_MODE } from "@/backend/payment/free-mode";
 
 export const PATCH = route(async (request) => {
   const user = await requireRole(request, "STUDENT");
-  rateLimit(`account-privacy:${user.id}`, { max: 30, windowMs: 10 * 60_000 });
+  await rateLimitDistributed(`account-privacy:${user.id}`, {
+    max: 30,
+    windowMs: 10 * 60_000,
+  });
 
   const input = await parseJson(request, privacyPatchSchema);
 
   const existing = await db.cv.findFirst({
-    where: input.cvId ? { id: input.cvId, userId: user.id } : { userId: user.id },
+    where: input.cvId
+      ? { id: input.cvId, userId: user.id }
+      : { userId: user.id },
     orderBy: { updatedAt: "desc" },
     select: {
       id: true,

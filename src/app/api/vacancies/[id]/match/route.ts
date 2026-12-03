@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { LIMITS, rateLimit } from "@/backend/auth/rate-limit";
+import { LIMITS, rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { requireApprovedCompany } from "@/backend/company/access";
 import { parseJson } from "@/backend/http/errors";
 import { route } from "@/backend/http/route";
@@ -30,7 +30,7 @@ export const POST = route<Context>(async (request, { params }) => {
     request,
     bodySchema,
   );
-  rateLimit(`match:${company.id}`, LIMITS.matchRun);
+  await rateLimitDistributed(`match:${company.id}`, LIMITS.matchRun);
   const outcome = await runMatching({
     company,
     vacancy,

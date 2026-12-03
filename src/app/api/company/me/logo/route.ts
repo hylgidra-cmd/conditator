@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { LIMITS, rateLimit } from "@/backend/auth/rate-limit";
+import { LIMITS, rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { requireCompany } from "@/backend/company/access";
 import {
   LOGO_MAX_BYTES,
@@ -29,7 +29,7 @@ export const GET = route(async (request) => {
 
 export const POST = route(async (request) => {
   const { company } = await requireCompany(request);
-  rateLimit(`logo:${company.id}`, LIMITS.logoUpload);
+  await rateLimitDistributed(`logo:${company.id}`, LIMITS.logoUpload);
   // Tana chegaragacha o'qiladi (multipart sarlavhalari uchun ozgina zaxira bilan).
   const raw = await readBodyLimited(
     request,

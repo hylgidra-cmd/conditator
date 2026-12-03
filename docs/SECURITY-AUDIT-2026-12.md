@@ -49,3 +49,13 @@ topilgan joylar lokal PostgreSQL bilan integratsiya testlarida tekshirildi.
 | Past   | Admin xlsx importi multipart bo'lmagan tanada 500 qaytarardi.                                               | 400 `VALIDATION`.                                                                                                                                                                                   |
 
 Testlar: 239/239 (pullik rejimda). Avvalgi "ochiq tavsiyalar"dan 2 (admin 2FA) va 7 (eskirgan testlar) bajarildi.
+
+## 3-bosqich (2026-12-03)
+
+| Daraja | Muammo                                                                                                                                                                                                                    | Tuzatish                                                                                                                                                                                      |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| O'rta  | 31 ta API route va 2 ta kompaniya sahifasi xotiradagi `rateLimit()` ishlatardi. Vercel (serverless) da har nusxaning hisobi alohida: AI (CV yaratish, saralash, ai-scan), chat, CV ko'rish chegaralari amalda ishlamasdi. | Hammasi `rateLimitDistributed()` (Postgres, barcha nusxalar uchun umumiy; baza xatosida xotiraga qaytadi). `tests/security.test.ts` `src/app` da sinxron `rateLimit(` qolmaganini tekshiradi. |
+| Past   | Login `next` va chat `fileUrl` tekshiruvi faqat `\r\n` ni rad etardi: brauzer tab va boshqa boshqaruv belgilarini olib tashlaydi (`/\t/evil.com` → `//evil.com`, tashqi saytga yo'naltirish).                             | Barcha boshqaruv belgilari (va chat havolasida bo'shliq) rad etiladi.                                                                                                                         |
+| Past   | Kunlik cron: `Promise.all` da 7 so'rov, 6 ta nom: natija hisobotida sonlar siljigan (`prunedPaymentReceiptsCount` = `NaN`).                                                                                               | `deletedRateLimitBucketsCount` qo'shildi, hisobot to'g'ri.                                                                                                                                    |
+
+Testlar: 240/240.

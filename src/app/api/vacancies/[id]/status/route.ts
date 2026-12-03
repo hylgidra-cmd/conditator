@@ -1,7 +1,7 @@
 import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { rateLimit } from "@/backend/auth/rate-limit";
+import { rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { requireCompany } from "@/backend/company/access";
 import { db } from "@/backend/db";
 import { ApiError, parseJson } from "@/backend/http/errors";
@@ -17,7 +17,7 @@ type Context = { params: Promise<{ id: string }> };
 
 export const PATCH = route<Context>(async (request, { params }) => {
   const { company } = await requireCompany(request);
-  rateLimit(`vacancy-status:${company.id}`, {
+  await rateLimitDistributed(`vacancy-status:${company.id}`, {
     max: 60,
     windowMs: 10 * 60_000,
   });

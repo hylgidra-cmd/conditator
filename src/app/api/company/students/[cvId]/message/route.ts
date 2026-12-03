@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { rateLimit } from "@/backend/auth/rate-limit";
+import { rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { sendMessage } from "@/backend/chat/service";
 import { requireApprovedCompany } from "@/backend/company/access";
 import { db } from "@/backend/db";
@@ -21,7 +21,10 @@ const directMessageSchema = z.object({
 export const POST = route<{ params: Promise<{ cvId: string }> }>(
   async (request, context) => {
     const { user, company } = await requireApprovedCompany(request);
-    rateLimit(`company-dm:${company.id}`, { max: 30, windowMs: 10 * 60_000 });
+    await rateLimitDistributed(`company-dm:${company.id}`, {
+      max: 30,
+      windowMs: 10 * 60_000,
+    });
 
     const { cvId } = await context.params;
     const input = await parseJson(request, directMessageSchema);

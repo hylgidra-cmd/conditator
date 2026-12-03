@@ -148,6 +148,10 @@ Reja: `docs/PLAN.md`. Yangi sessiyada avval `CLAUDE.md` va shu faylni o'qing.
   - Noma'lum AI model narxi endi eng qimmat ma'lum narx (oylik limit kam hisoblanmaydi)
   - CV PDF: shablon shrifti ro'yxatiga joylangan Noto Sans qo'shildi (serverda Inter bo'lmasa qoraqalpoq harflari yo'qolmaydi)
   - Eskirgan testlar yangilandi: 239/239 o'tadi
+- [x] **Xavfsizlik, 3-bosqich** (03.12.2026)
+  - Barcha route va sahifalardagi rate limit bazaga (`rateLimitDistributed`) o'tkazildi: Vercel da AI, chat, CV ko'rish chegaralari endi barcha nusxalar uchun umumiy; test sinxron `rateLimit(` qaytmasligini tekshiradi
+  - Login `next` va chat `fileUrl`: boshqaruv belgilari rad etiladi (tashqi saytga yo'naltirish yopildi)
+  - Kunlik cron hisobotidagi siljigan sonlar tuzatildi; 240/240 test
 
 ## Keyingi qadam
 

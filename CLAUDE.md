@@ -85,7 +85,7 @@ tests/                 Vitest integratsiya testlari
 - Sessiya: tasodifiy token `jumis_session` cookie da (httpOnly, SameSite=Lax, prod da Secure, 7 kun); bazada faqat SHA-256 xeshi. Bloklangan foydalanuvchining sessiyasi ishlamaydi.
 - Har bir himoyalangan API: `const user = await requireRole(request, "COMPANY")` (sessiyasiz 401, rol mos emas 403). Handler `route()` bilan o'raladi: xatolar `{ error: "KOD", fields? }` ko'rinishida, o'zgartiruvchi so'rovlarda Origin tekshiriladi.
 - Email kodlari: 6 xonali, HMAC-SHA256 (`AUTH_SECRET`) xeshi, 10 daqiqa, 5 noto'g'ri urinishdan keyin bloklanadi, qayta yuborish 60 soniyada 1 marta. Kod faqat emailga ketadi.
-- Rate limit xotirada (`lib/auth/rate-limit.ts`): bitta ilova nusxasi uchun. Bir nechta nusxaga o'tilsa, Redis/bazaga ko'chirish kerak.
+- Rate limit: route va sahifalarda faqat `await rateLimitDistributed(key, LIMITS.x)` (Postgres `RateLimitBucket`, barcha nusxalar uchun umumiy, baza xatosida xotiraga qaytadi). Sinxron `rateLimit()` faqat zaxira; `src/app` da ishlatilsa `security.test.ts` yiqiladi. Eski yozuvlarni kunlik cron o'chiradi.
 - Xato kodlari ro'yxati: `src/lib/http/errors.ts` + `messages/*.json` → `Errors`. Yangi kod qo'shilsa, 4 tilga tarjima ham qo'shiladi.
 - Kirgan foydalanuvchi auth sahifalaridan `/account` ga yo'naltiriladi.
 - Kodga kunlik chegara: 24 soatda 15 noto'g'ri urinish (`CODE_DAILY_LIMIT`), IP ga bog'liq emas.

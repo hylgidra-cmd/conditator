@@ -11,10 +11,7 @@ import { route } from "@/backend/http/route";
 
 const twoFactorPatchSchema = z.object({
   enabled: z.boolean(),
-  currentPassword: z
-    .string()
-    .min(1, { error: "PASSWORD_REQUIRED" })
-    .max(128),
+  currentPassword: z.string().min(1, { error: "PASSWORD_REQUIRED" }).max(128),
 });
 
 export const PATCH = route(async (request) => {

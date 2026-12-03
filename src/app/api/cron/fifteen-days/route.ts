@@ -11,7 +11,9 @@ function isAuthorizedCron(authHeader: string | null, secret?: string): boolean {
 }
 
 export async function GET(req: Request) {
-  if (!isAuthorizedCron(req.headers.get("authorization"), process.env.CRON_SECRET)) {
+  if (
+    !isAuthorizedCron(req.headers.get("authorization"), process.env.CRON_SECRET)
+  ) {
     return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
   }
 

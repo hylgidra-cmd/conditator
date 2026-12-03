@@ -121,7 +121,7 @@ export default async function CompanyBillingPage() {
           <div
             className={`space-y-2 rounded-3xl border p-6 backdrop-blur-md ${
               hasActiveAbuna
-                ? "border-emerald-500/30 bg-success-soft text-success"
+                ? "bg-success-soft text-success border-emerald-500/30"
                 : "border-line bg-card/90 text-text shadow-soft"
             }`}
           >
@@ -147,7 +147,7 @@ export default async function CompanyBillingPage() {
 
       {FREE_ACCESS_MODE ? (
         <Reveal delay={150}>
-          <section className="border-emerald-500/30 bg-success-soft text-success space-y-2 rounded-3xl border p-6 backdrop-blur-md">
+          <section className="bg-success-soft text-success space-y-2 rounded-3xl border border-emerald-500/30 p-6 backdrop-blur-md">
             <h2 className="text-lg font-extrabold">{freeModeTitle}</h2>
             <p className="text-sm leading-relaxed opacity-90">{freeModeDesc}</p>
           </section>

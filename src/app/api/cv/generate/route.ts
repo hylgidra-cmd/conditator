@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { generateCv } from "@/backend/ai/cv";
 import { AiError } from "@/backend/ai/run";
-import { LIMITS, rateLimit } from "@/backend/auth/rate-limit";
+import { LIMITS, rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { CV_TEXT_MAX } from "@/backend/cv/schema";
 import { requireRole } from "@/backend/auth/session";
 import { ApiError, parseJson } from "@/backend/http/errors";
@@ -30,7 +30,7 @@ const bodySchema = z.object({
 export const POST = route(async (request) => {
   const user = await requireRole(request, "STUDENT");
   if (!(await activeResult(user.id))) throw new ApiError(403, "FORBIDDEN");
-  rateLimit(`cv-generate:${user.id}`, LIMITS.cvGenerate);
+  await rateLimitDistributed(`cv-generate:${user.id}`, LIMITS.cvGenerate);
   const input = await parseJson(request, bodySchema);
 
   try {

@@ -10,10 +10,7 @@ import { clientIp } from "@/backend/http/request";
 import { route } from "@/backend/http/route";
 
 const changePasswordSchema = z.object({
-  currentPassword: z
-    .string()
-    .min(1, { error: "PASSWORD_REQUIRED" })
-    .max(128),
+  currentPassword: z.string().min(1, { error: "PASSWORD_REQUIRED" }).max(128),
   newPassword: passwordSchema,
 });
 

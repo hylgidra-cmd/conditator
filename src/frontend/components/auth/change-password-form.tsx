@@ -50,7 +50,7 @@ export function ChangePasswordForm() {
       {saved ? (
         <p
           role="status"
-          className="border-emerald-500/30 bg-success-soft text-success rounded-xl border px-4 py-3 text-sm font-semibold"
+          className="bg-success-soft text-success rounded-xl border border-emerald-500/30 px-4 py-3 text-sm font-semibold"
         >
           {t("success")}
         </p>

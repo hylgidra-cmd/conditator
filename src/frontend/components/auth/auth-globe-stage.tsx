@@ -485,8 +485,10 @@ export function AuthGlobeStage() {
     for (let i = 0; i <= steps; i++) {
       const a = phase - (i / steps) * 0.42;
       const pt = pointOnOrbit(a);
-      if ((pt.depth >= 0) === frontOnly) {
-        pts.push(`${pts.length === 0 ? "M" : "L"} ${pt.x.toFixed(2)} ${pt.y.toFixed(2)}`);
+      if (pt.depth >= 0 === frontOnly) {
+        pts.push(
+          `${pts.length === 0 ? "M" : "L"} ${pt.x.toFixed(2)} ${pt.y.toFixed(2)}`,
+        );
       }
     }
     return pts.length >= 2 ? pts.join(" ") : "";
@@ -596,12 +598,7 @@ export function AuthGlobeStage() {
             <stop offset="55%" stopColor="#d8570e" stopOpacity="0.2" />
             <stop offset="100%" stopColor="#d8570e" stopOpacity="0" />
           </radialGradient>
-          <radialGradient
-            id={`beadBody-rear-${uid}`}
-            cx="35%"
-            cy="32%"
-            r="68%"
-          >
+          <radialGradient id={`beadBody-rear-${uid}`} cx="35%" cy="32%" r="68%">
             <stop offset="0%" stopColor="#f8e2d3" />
             <stop offset="32%" stopColor="#f17221" />
             <stop offset="75%" stopColor="#e24f03" />

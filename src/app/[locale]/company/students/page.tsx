@@ -34,7 +34,12 @@ function normalizeRegion(raw: string | null | undefined): string {
     return "Samarqand";
   if (lower.includes("buxoro") || lower.includes("bukhara")) return "Buxoro";
   if (lower.includes("andijon") || lower.includes("andijan")) return "Andijon";
-  if (lower.includes("nukus") || lower.includes("no'kis") || lower.includes("nukis") || lower.includes("qoraqalpoq"))
+  if (
+    lower.includes("nukus") ||
+    lower.includes("no'kis") ||
+    lower.includes("nukis") ||
+    lower.includes("qoraqalpoq")
+  )
     return "Nukus";
   if (lower.includes("farg")) return "Farg'ona";
   if (lower.includes("namangan")) return "Namangan";
@@ -56,7 +61,9 @@ function detectDirections(haystack: string): DirectionKey[] {
   ) {
     dirs.push("dev");
   }
-  if (/(dizayn|design|figma|ui\/ux|ux|grafik|illustrator|photoshop|3d)/.test(h)) {
+  if (
+    /(dizayn|design|figma|ui\/ux|ux|grafik|illustrator|photoshop|3d)/.test(h)
+  ) {
     dirs.push("design");
   }
   if (/(product|mahsulot|project manager|agile|scrum|jira|pm|ba)/.test(h)) {
@@ -69,7 +76,9 @@ function detectDirections(haystack: string): DirectionKey[] {
   ) {
     dirs.push("data");
   }
-  if (/(marketing|smm|target|seo|kontent|copywrit|brand|pr|sotuv|sales)/.test(h)) {
+  if (
+    /(marketing|smm|target|seo|kontent|copywrit|brand|pr|sotuv|sales)/.test(h)
+  ) {
     dirs.push("marketing");
   }
   if (
@@ -150,10 +159,10 @@ export default async function CompanyStudentsPage({
   };
   const hasReadinessFilter = Boolean(
     professionId ||
-      personalityGroup ||
-      typeCode ||
-      languageBand ||
-      experienceBand,
+    personalityGroup ||
+    typeCode ||
+    languageBand ||
+    experienceBand,
   );
 
   if (company.approval !== "APPROVED") {
@@ -187,15 +196,25 @@ export default async function CompanyStudentsPage({
               OR: [
                 { title: { contains: q.trim(), mode: "insensitive" } },
                 { location: { contains: q.trim(), mode: "insensitive" } },
-                { user: { fullName: { contains: q.trim(), mode: "insensitive" } } },
+                {
+                  user: {
+                    fullName: { contains: q.trim(), mode: "insensitive" },
+                  },
+                },
               ],
             }
           : {}),
         ...(location?.trim()
           ? {
               OR: [
-                { location: { contains: location.trim(), mode: "insensitive" } },
-                { user: { city: { contains: location.trim(), mode: "insensitive" } } },
+                {
+                  location: { contains: location.trim(), mode: "insensitive" },
+                },
+                {
+                  user: {
+                    city: { contains: location.trim(), mode: "insensitive" },
+                  },
+                },
               ],
             }
           : {}),
@@ -358,7 +377,8 @@ export default async function CompanyStudentsPage({
       const pers = cv.user.personalityResults[0] ?? null;
       const persGroupCode = pers ? getPersonalityGroup(pers.typeCode) : null;
       const persTypeTitle = pers
-        ? (PERSONALITY_TYPE_BY_CODE.get(pers.typeCode)?.title[localeKey] ?? null)
+        ? (PERSONALITY_TYPE_BY_CODE.get(pers.typeCode)?.title[localeKey] ??
+          null)
         : null;
       const personalityLabel =
         persGroupCode && persTypeTitle
@@ -371,7 +391,9 @@ export default async function CompanyStudentsPage({
         cleanTitle,
         safe?.goal ?? "",
         ...mergedSkills,
-        ...(safe?.projects ?? []).map((p) => `${p.name} ${p.description ?? ""}`),
+        ...(safe?.projects ?? []).map(
+          (p) => `${p.name} ${p.description ?? ""}`,
+        ),
         ...(safe?.experience ?? []).map(
           (e) => `${e.position ?? ""} ${e.organization}`,
         ),

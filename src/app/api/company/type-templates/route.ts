@@ -7,8 +7,14 @@ import { route } from "@/backend/http/route";
 
 const createSchema = z.object({
   name: z.string().trim().min(2).max(80),
-  wantedTypes: z.array(z.string().regex(/^[IE][NS][TF][JP]$/)).max(16).default([]),
-  wantedGroups: z.array(z.enum(["NT", "NF", "SJ", "SP"])).max(4).default([]),
+  wantedTypes: z
+    .array(z.string().regex(/^[IE][NS][TF][JP]$/))
+    .max(16)
+    .default([]),
+  wantedGroups: z
+    .array(z.enum(["NT", "NF", "SJ", "SP"]))
+    .max(4)
+    .default([]),
 });
 
 export const GET = route(async (request) => {

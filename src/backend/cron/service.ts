@@ -6,7 +6,7 @@ import { recalculateAllCvSkillMatches } from "@/backend/skill-templates/service"
 /**
  * Kunlik baza texnik xizmati va 15 kunlik vakansiya qoidasi:
  * - 15 kundan oshgan faol vakansiyalarni CLOSED qilish
- * - Muddati o'tgan VacancyUnlock, Session va EmailCode yozuvlarini o'chirish
+ * - Muddati o'tgan VacancyUnlock, Session, EmailCode va RateLimitBucket yozuvlarini o'chirish
  * - 90 kundan eski o'qilgan Notification va AiLog yozuvlarini tozalash
  * - 90 kundan eski yakunlangan to'lovlardagi og'ir receiptDataUrl Base64 tasvirini tozalash
  *   (to'lov summasi, holati, izohi va ID to'liq saqlanib qoladi)
@@ -36,6 +36,7 @@ export async function runFifteenDaysCron() {
     deletedUnlocks,
     deletedSessions,
     deletedCodes,
+    deletedRateLimitBuckets,
     deletedNotifications,
     deletedAiLogs,
     prunedPaymentReceipts,
@@ -83,6 +84,7 @@ export async function runFifteenDaysCron() {
     deletedUnlocksCount: deletedUnlocks.count,
     deletedSessionsCount: deletedSessions.count,
     deletedEmailCodesCount: deletedCodes.count,
+    deletedRateLimitBucketsCount: deletedRateLimitBuckets.count,
     deletedNotificationsCount: deletedNotifications.count,
     deletedAiLogsCount: deletedAiLogs.count,
     prunedPaymentReceiptsCount: Number(prunedPaymentReceipts),

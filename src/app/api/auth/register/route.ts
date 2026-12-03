@@ -7,10 +7,7 @@ import { clientIp } from "@/backend/http/request";
 import { route } from "@/backend/http/route";
 
 export const POST = route(async (request) => {
-  await rateLimitDistributed(
-    `register:${clientIp(request)}`,
-    LIMITS.register,
-  );
+  await rateLimitDistributed(`register:${clientIp(request)}`, LIMITS.register);
   const input = await parseJson(request, registerSchema);
   await register(input);
   // Kod faqat emailga ketadi: javobda hech qanday kod yo'q.

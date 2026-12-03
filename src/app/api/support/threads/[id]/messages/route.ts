@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { rateLimit } from "@/backend/auth/rate-limit";
+import { rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { requireRole } from "@/backend/auth/session";
 import {
   MAX_SUPPORT_IMAGE_DATA_URL_LEN,
@@ -36,7 +36,10 @@ export const GET = route<{ params: Promise<{ id: string }> }>(
 export const POST = route<{ params: Promise<{ id: string }> }>(
   async (request, context) => {
     const user = await requireRole(request);
-    rateLimit(`support-msg:${user.id}`, { max: 40, windowMs: 60_000 });
+    await rateLimitDistributed(`support-msg:${user.id}`, {
+      max: 40,
+      windowMs: 60_000,
+    });
     const { id: threadId } = await context.params;
     const { text, imageDataUrl } = await parseJson(
       request,

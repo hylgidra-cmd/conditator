@@ -3,7 +3,7 @@ import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { writeAdminLog } from "@/backend/admin/log";
-import { rateLimit } from "@/backend/auth/rate-limit";
+import { rateLimitDistributed } from "@/backend/auth/rate-limit";
 import { requireRole } from "@/backend/auth/session";
 import { db } from "@/backend/db";
 import { ApiError, parseJson } from "@/backend/http/errors";
@@ -17,7 +17,10 @@ type Context = { params: Promise<{ id: string }> };
 
 export const PATCH = route<Context>(async (request, { params }) => {
   const admin = await requireRole(request, "ADMIN");
-  rateLimit(`admin-vac:${admin.id}`, { max: 60, windowMs: 60_000 });
+  await rateLimitDistributed(`admin-vac:${admin.id}`, {
+    max: 60,
+    windowMs: 60_000,
+  });
   const { id } = await params;
   const { status } = await parseJson(request, patchSchema);
 
@@ -65,7 +68,10 @@ export const PATCH = route<Context>(async (request, { params }) => {
 
 export const DELETE = route<Context>(async (request, { params }) => {
   const admin = await requireRole(request, "ADMIN");
-  rateLimit(`admin-vac:${admin.id}`, { max: 60, windowMs: 60_000 });
+  await rateLimitDistributed(`admin-vac:${admin.id}`, {
+    max: 60,
+    windowMs: 60_000,
+  });
   const { id } = await params;
 
   const existing = await db.vacancy.findUnique({

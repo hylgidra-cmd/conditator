@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { LIMITS, rateLimit } from "@/backend/auth/rate-limit";
 import { requireCompany } from "@/backend/company/access";
+import { sendVacancyMatchesEmail } from "@/backend/email/candidate-matches-email";
 import { parseJson } from "@/backend/http/errors";
 import { route } from "@/backend/http/route";
 import { pageSchema, vacancyInputSchema } from "@/backend/vacancy/schema";
@@ -22,5 +23,25 @@ export const POST = route(async (request: NextRequest) => {
   rateLimit(`vacancy:${company.id}`, LIMITS.vacancyWrite);
   const input = await parseJson(request, vacancyInputSchema);
   const vacancy = await createVacancy(company.id, input);
-  return NextResponse.json({ vacancy: vacancyView(vacancy) }, { status: 201 });
+
+  // Tasdiqlangan kompaniya yangi vakansiya ochganda mos CV egalari darhol emailga yuboriladi.
+  let emailedMatchesCount = 0;
+  if (company.approval === "APPROVED") {
+    try {
+      const emailRes = await Promise.race([
+        sendVacancyMatchesEmail(vacancy.id, { limit: 6 }),
+        new Promise<{ sent: false; count: 0 }>((resolve) =>
+          setTimeout(() => resolve({ sent: false, count: 0 }), 7000),
+        ),
+      ]);
+      if (emailRes.sent) emailedMatchesCount = emailRes.count;
+    } catch (err) {
+      console.error("Vacancy creation match email error:", err);
+    }
+  }
+
+  return NextResponse.json(
+    { vacancy: vacancyView(vacancy), emailedMatchesCount },
+    { status: 201 },
+  );
 });

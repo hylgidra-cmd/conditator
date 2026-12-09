@@ -1,6 +1,7 @@
 import { Prisma, VacancyStatus } from "@prisma/client";
 import { refreshCompanyStatsSnapshot } from "@/backend/company/stats";
 import { db } from "@/backend/db";
+import { sendDailyCandidateMatchDigests } from "@/backend/email/candidate-matches-email";
 import { recalculateAllCvSkillMatches } from "@/backend/skill-templates/service";
 
 /**
@@ -36,6 +37,7 @@ export async function runFifteenDaysCron() {
     deletedUnlocks,
     deletedSessions,
     deletedCodes,
+    deletedRateLimitBuckets,
     deletedNotifications,
     deletedAiLogs,
     prunedPaymentReceipts,
@@ -77,16 +79,23 @@ export async function runFifteenDaysCron() {
       return 0;
     },
   );
+  const sentCandidateDigestEmails =
+    await sendDailyCandidateMatchDigests().catch((err) => {
+      console.error("Daily candidate digest email error:", err);
+      return 0;
+    });
 
   return {
     closedVacanciesCount: closedVacancies.count,
     deletedUnlocksCount: deletedUnlocks.count,
     deletedSessionsCount: deletedSessions.count,
     deletedEmailCodesCount: deletedCodes.count,
+    deletedRateLimitBucketsCount: deletedRateLimitBuckets.count,
     deletedNotificationsCount: deletedNotifications.count,
     deletedAiLogsCount: deletedAiLogs.count,
     prunedPaymentReceiptsCount: Number(prunedPaymentReceipts),
     recalculatedCvSkillMatches,
+    sentCandidateDigestEmails,
     timestamp: now.toISOString(),
   };
 }

@@ -7,6 +7,7 @@ import {
   getOwnCv,
   saveOwnCv,
 } from "@/backend/cv/service";
+import { notifyMatchingCompaniesForCv } from "@/backend/email/candidate-matches-email";
 import { ApiError, parseJson } from "@/backend/http/errors";
 import { route } from "@/backend/http/route";
 import { rebuildReadiness } from "@/backend/readiness/service";
@@ -25,6 +26,14 @@ export const PUT = route(async (request) => {
   const cv = await saveOwnCv(user.id, input);
   await rebuildReadiness(user.id);
   await recalculateCvSkillMatchesForCv(cv.id).catch(() => undefined);
+  if (cv.isVisible) {
+    await Promise.race([
+      notifyMatchingCompaniesForCv(cv.id),
+      new Promise((resolve) => setTimeout(resolve, 6000)),
+    ]).catch((err) => {
+      console.error("CV save match email notify error:", err);
+    });
+  }
   return NextResponse.json({ cv });
 });
 

@@ -2,7 +2,12 @@ import nodemailer, { type Transporter } from "nodemailer";
 import { emailConfigured, emailFrom, serverEnv } from "@/backend/env";
 import { ApiError } from "@/backend/http/errors";
 
-export type MailMessage = { to: string; subject: string; text: string };
+export type MailMessage = {
+  to: string;
+  subject: string;
+  text: string;
+  html?: string;
+};
 
 let transporter: Transporter | undefined;
 

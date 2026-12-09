@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { LIMITS, rateLimit } from "@/backend/auth/rate-limit";
 import { requireRole } from "@/backend/auth/session";
+import { sendApplicationEmailToCompany } from "@/backend/email/candidate-matches-email";
 import { parseJson } from "@/backend/http/errors";
 import { route } from "@/backend/http/route";
 import { applyToVacancy } from "@/backend/vacancy/application-service";
@@ -23,6 +24,13 @@ export const POST = route<{ params: Promise<{ id: string }> }>(
       vacancyId,
       cvId,
       note,
+    });
+
+    await Promise.race([
+      sendApplicationEmailToCompany(vacancyId, cvId),
+      new Promise((resolve) => setTimeout(resolve, 6000)),
+    ]).catch((err) => {
+      console.error("Application company email error:", err);
     });
 
     return NextResponse.json({ ok: true, application });

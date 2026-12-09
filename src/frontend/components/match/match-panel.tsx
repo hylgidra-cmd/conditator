@@ -28,10 +28,6 @@ const PANEL_COPY = {
     modalTitle: "Kompaniya Abunası — Tarifti tańlań",
     modalDesc:
       "Tarifti tańlap chek súwretin jiberiń. Admin tastıyıqlaǵannan keyin barlıq talabanlardıń kontaktleri, PDF rezyumeleri hám AI saralaw dárhal ashıladı.",
-    emailMatchesBtn: "✉️ Emailǵa jiberiw",
-    emailSending: "Jiberilmekte...",
-    emailSent: (n: number) => `✅ ${n} ta sáykes CV emailıńızǵa jiberildi!`,
-    emailEmpty: "Jiberiw ushın sáykes CV tabılmadı.",
   },
   uz: {
     summaryLabel: "Nomzod haqida qisqacha",
@@ -45,10 +41,6 @@ const PANEL_COPY = {
     modalTitle: "Kompaniya Obunasi — Tarifni tanlang",
     modalDesc:
       "Tarifni tanlab chek rasmini yuboring. Admin tasdiqlagach barcha nomzodlarning kontaktlari, PDF rezyumelari va AI saralash darhol ochiladi.",
-    emailMatchesBtn: "✉️ Emailga yuborish",
-    emailSending: "Yuborilmoqda...",
-    emailSent: (n: number) => `✅ ${n} ta mos CV emailingizga yuborildi!`,
-    emailEmpty: "Yuborish uchun mos CV topilmadi.",
   },
   ru: {
     summaryLabel: "Кратко о кандидате",
@@ -62,10 +54,6 @@ const PANEL_COPY = {
     modalTitle: "Подписка компании — выберите тариф",
     modalDesc:
       "Выберите тариф и отправьте чек. После подтверждения администратором контакты, PDF-резюме и AI-подбор откроются сразу.",
-    emailMatchesBtn: "✉️ Отправить на email",
-    emailSending: "Отправка...",
-    emailSent: (n: number) => `✅ ${n} подходящих CV отправлено на вашу почту!`,
-    emailEmpty: "Нет подходящих CV для отправки.",
   },
   en: {
     summaryLabel: "Candidate summary",
@@ -79,10 +67,6 @@ const PANEL_COPY = {
     modalTitle: "Company Subscription — Choose a plan",
     modalDesc:
       "Select a plan and upload your receipt. Once approved by admin, contacts, PDF resumes, and AI matching unlock immediately.",
-    emailMatchesBtn: "✉️ Send to Email",
-    emailSending: "Sending...",
-    emailSent: (n: number) => `✅ Sent ${n} matching CVs to your email!`,
-    emailEmpty: "No matching CVs available to send.",
   },
 } as const;
 
@@ -111,29 +95,8 @@ export function MatchPanel({
   const errorText = useErrorText();
   const [outcome, setOutcome] = useState(initial);
   const [running, setRunning] = useState(false);
-  const [emailing, setEmailing] = useState(false);
-  const [emailStatus, setEmailStatus] = useState<string>();
   const [showCardModal, setShowCardModal] = useState(false);
   const [error, setError] = useState<string>();
-
-  async function sendToEmail() {
-    if (emailing) return;
-    setEmailing(true);
-    setEmailStatus(undefined);
-    setError(undefined);
-    const res = await postJson<{ ok: boolean; sent: boolean; count: number }>(
-      `/api/vacancies/${vacancyId}/email-matches`,
-      {},
-    );
-    setEmailing(false);
-    if (res.ok) {
-      setEmailStatus(
-        res.data.sent ? copy.emailSent(res.data.count) : copy.emailEmpty,
-      );
-    } else {
-      setError(res.error);
-    }
-  }
 
   async function run() {
     // Tugma bosilgan zahoti o'chadi: ketma-ket bosish takroriy so'rov yubormaydi (server ham himoyalangan).
@@ -162,45 +125,30 @@ export function MatchPanel({
           <p className="text-subtle text-sm font-medium">
             {t("considered", { count: outcome.considered })}
           </p>
-          <div className="flex flex-wrap items-center gap-2">
-            {results.length > 0 ? (
-              <button
-                type="button"
-                onClick={sendToEmail}
-                disabled={emailing}
-                className="border-line bg-canvas text-text hover:border-primary cursor-pointer rounded-2xl border px-4 py-2.5 text-xs font-extrabold transition-colors disabled:opacity-60"
-              >
-                {emailing ? copy.emailSending : copy.emailMatchesBtn}
-              </button>
-            ) : null}
-            {canRun ? (
-              <button
-                type="button"
-                onClick={run}
-                disabled={running}
-                aria-busy={running}
-                className="bg-primary text-on-primary shadow-primary hover:bg-primary-hover cursor-pointer rounded-2xl px-5 py-2.5 text-xs font-extrabold transition-all disabled:opacity-60"
-              >
-                {running
-                  ? t("running")
-                  : neverRun || (mode === "fallback" && pending > 0)
-                    ? t("run")
-                    : t("refresh")}
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setShowCardModal(true)}
-                className="bg-primary text-on-primary shadow-primary hover:bg-primary-hover cursor-pointer rounded-2xl px-4 py-2 text-xs font-extrabold transition-colors"
-              >
-                {copy.buySubBtn}
-              </button>
-            )}
-          </div>
+          {canRun ? (
+            <button
+              type="button"
+              onClick={run}
+              disabled={running}
+              aria-busy={running}
+              className="bg-primary text-on-primary shadow-primary hover:bg-primary-hover cursor-pointer rounded-2xl px-5 py-2.5 text-xs font-extrabold transition-all disabled:opacity-60"
+            >
+              {running
+                ? t("running")
+                : neverRun || (mode === "fallback" && pending > 0)
+                  ? t("run")
+                  : t("refresh")}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setShowCardModal(true)}
+              className="bg-primary text-on-primary shadow-primary hover:bg-primary-hover cursor-pointer rounded-2xl px-4 py-2 text-xs font-extrabold transition-colors"
+            >
+              {copy.buySubBtn}
+            </button>
+          )}
         </div>
-        {emailStatus ? (
-          <p className="text-success text-xs font-bold">{emailStatus}</p>
-        ) : null}
         {running ? (
           <p className="text-subtle text-sm">{t("runningHint")}</p>
         ) : null}

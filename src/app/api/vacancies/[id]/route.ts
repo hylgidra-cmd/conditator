@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { LIMITS, rateLimit } from "@/backend/auth/rate-limit";
 import { requireCompany } from "@/backend/company/access";
+import { sendVacancyUpdatedMatchesEmail } from "@/backend/email/candidate-matches-email";
 import { parseJson } from "@/backend/http/errors";
 import { route } from "@/backend/http/route";
 import { vacancyInputSchema } from "@/backend/vacancy/schema";
@@ -21,10 +22,18 @@ export const GET = route<Context>(async (request, { params }) => {
 });
 
 export const PUT = route<Context>(async (request, { params }) => {
-  const { company } = await requireCompany(request);
+  const { user, company } = await requireCompany(request);
   rateLimit(`vacancy:${company.id}`, LIMITS.vacancyWrite);
   const input = await parseJson(request, vacancyInputSchema);
   const vacancy = await updateVacancy(company.id, (await params).id, input);
+  if (company.approval === "APPROVED" && vacancy.status === "ACTIVE") {
+    await Promise.race([
+      sendVacancyUpdatedMatchesEmail(vacancy.id, user.id),
+      new Promise((resolve) => setTimeout(resolve, 6000)),
+    ]).catch((err) => {
+      console.error("Vacancy update match email error:", err);
+    });
+  }
   return NextResponse.json({ vacancy: vacancyView(vacancy) });
 });
 

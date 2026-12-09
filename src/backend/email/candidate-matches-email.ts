@@ -722,3 +722,95 @@ export async function sendLatestVacancyMatchesOnCompanyApproval(
   }
   return sentCount;
 }
+
+/**
+ * Talaba vakansiyaga ariza (CV) yuborganda kompaniya emailiga darhol xabar yuboradi.
+ */
+export async function sendApplicationEmailToCompany(
+  vacancyId: string,
+  cvId: string,
+): Promise<boolean> {
+  if (!emailConfigured()) return false;
+
+  const vacancy = await db.vacancy.findUnique({
+    where: { id: vacancyId },
+    include: {
+      company: {
+        select: {
+          id: true,
+          approval: true,
+          user: {
+            select: { id: true, email: true, locale: true, status: true },
+          },
+        },
+      },
+    },
+  });
+
+  if (
+    !vacancy ||
+    vacancy.company.approval !== "APPROVED" ||
+    vacancy.company.user.status !== "ACTIVE"
+  ) {
+    return false;
+  }
+
+  const locale = getLocaleKey(vacancy.company.user.locale);
+  const cards = await buildEmailCardsForVacancy(vacancy, locale, {
+    onlyCvIds: [cvId],
+    limit: 1,
+  });
+  if (cards.length === 0) return false;
+
+  const vacancyUrl = `${CANONICAL_SITE_URL}/${locale}/company/vacancies/${vacancy.id}/matches?tab=applications`;
+  const message = renderCandidateMatchesEmail({
+    locale,
+    vacancyTitle: vacancy.title,
+    vacancyUrl,
+    cards: cards.map((card) => ({ ...card, isStrongMatch: true })),
+    isNewCandidateAlert: true,
+  });
+
+  await sendMail({
+    to: vacancy.company.user.email,
+    subject: message.subject,
+    text: message.text,
+    html: message.html,
+  });
+  return true;
+}
+
+/**
+ * Vakansiya tahrirlanganda (6 soat ichida 1 marta) yangilangan mos CV larni avtomatik yuboradi.
+ */
+export async function sendVacancyUpdatedMatchesEmail(
+  vacancyId: string,
+  companyUserId: string,
+): Promise<boolean> {
+  if (!emailConfigured()) return false;
+  const sixHoursAgo = new Date(Date.now() - 6 * 60 * 60 * 1000);
+  const recent = await db.notification.findFirst({
+    where: {
+      userId: companyUserId,
+      link: `/company/vacancies/${vacancyId}/matches`,
+      createdAt: { gte: sixHoursAgo },
+    },
+    select: { id: true },
+  });
+  if (recent) return false;
+
+  const res = await sendVacancyMatchesEmail(vacancyId, { limit: 6 });
+  if (res.sent) {
+    await db.notification
+      .create({
+        data: {
+          userId: companyUserId,
+          title: `Vacancy match digest (${res.count})`,
+          body: `Sent ${res.count} matching candidates to email.`,
+          link: `/company/vacancies/${vacancyId}/matches`,
+        },
+      })
+      .catch(() => undefined);
+  }
+  return res.sent;
+}

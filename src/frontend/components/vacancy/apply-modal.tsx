@@ -1,7 +1,8 @@
 "use client";
 
 import { useLocale } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { postJson } from "@/backend/client/api";
 import { formatDate } from "@/backend/format-date";
 import { ManualCardPaymentBox } from "@/frontend/components/payment/manual-card-payment";
@@ -60,6 +61,9 @@ const COPY: Record<
       VACANCY_INACTIVE_OR_EXPIRED: "Bul vakansiya jabılǵan yamasa múddeti tawsılǵan.",
       VACANCY_NOT_FOUND: "Vakansiya tabılmadı.",
       RATE_LIMITED: "Júdá kóp soraw jiberildi. Biraz kútip qayta urınıp kóriń.",
+      UNAUTHORIZED: "Qayta akkauntıńızǵa kiriń.",
+      FORBIDDEN: "Tek student akkauntı menen arza jiberiwge boladı.",
+      NETWORK: "Internet baylanısın tekserip qayta urınıp kóriń.",
     },
     pickCvError: "Ótinish, rezyumeni tańlań",
     submitError: "Arza jiberiwde qátelik júz berdi",
@@ -105,6 +109,9 @@ const COPY: Record<
       VACANCY_INACTIVE_OR_EXPIRED: "Ushbu vakansiya yopilgan yoki muddati tugagan.",
       VACANCY_NOT_FOUND: "Vakansiya topilmadi.",
       RATE_LIMITED: "Juda ko'p so'rov yuborildi. Biroz kutib qayta urinib ko'ring.",
+      UNAUTHORIZED: "Iltimos, akkauntingizga qayta kiring.",
+      FORBIDDEN: "Faqat talaba akkaunti orqali ariza yuborish mumkin.",
+      NETWORK: "Internet aloqasini tekshirib qayta urinib ko'ring.",
     },
     pickCvError: "Iltimos, rezyumeni tanlang",
     submitError: "Ariza yuborishda xatolik yuz berdi",
@@ -150,6 +157,9 @@ const COPY: Record<
       VACANCY_INACTIVE_OR_EXPIRED: "Эта вакансия закрыта или срок её действия истёк.",
       VACANCY_NOT_FOUND: "Вакансия не найдена.",
       RATE_LIMITED: "Слишком много запросов. Подождите немного и попробуйте снова.",
+      UNAUTHORIZED: "Пожалуйста, войдите в аккаунт снова.",
+      FORBIDDEN: "Откликаться могут только аккаунты студентов.",
+      NETWORK: "Проверьте интернет-соединение и попробуйте снова.",
     },
     pickCvError: "Пожалуйста, выберите резюме",
     submitError: "Ошибка при отправке отклика",
@@ -195,6 +205,9 @@ const COPY: Record<
       VACANCY_INACTIVE_OR_EXPIRED: "This vacancy is closed or has expired.",
       VACANCY_NOT_FOUND: "Vacancy not found.",
       RATE_LIMITED: "Too many requests. Please wait a moment and try again.",
+      UNAUTHORIZED: "Please sign in to your account again.",
+      FORBIDDEN: "Only student accounts can apply for vacancies.",
+      NETWORK: "Please check your internet connection and try again.",
     },
     pickCvError: "Please select a resume",
     submitError: "Failed to submit application",
@@ -270,6 +283,20 @@ export function ApplyModal({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string>();
   const [success, setSuccess] = useState(alreadyApplied);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isOpen]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -395,85 +422,92 @@ export function ApplyModal({
         </span>
       </div>
 
-      {isOpen && (
-        <div
-          className="ds-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-md"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setIsOpen(false);
-          }}
-        >
-          <div className="ds-modal-panel bg-card border-line shadow-float w-full max-w-lg space-y-4 rounded-3xl border p-6">
-            <div className="flex items-start justify-between">
-              <div>
-                <h3 className="text-text text-xl font-bold">{t.modalTitle}</h3>
-                <p className="text-subtle mt-1 text-xs">{t.modalDesc}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                className="text-subtle hover:text-text text-xl"
-              >
-                ✕
-              </button>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-4 pt-2">
-              <div className="space-y-1.5">
-                <label className="text-subtle text-xs font-semibold tracking-wider uppercase">
-                  {t.selectCvLabel}
-                </label>
-                <select
-                  value={selectedCvId}
-                  onChange={(e) => setSelectedCvId(e.target.value)}
-                  className="border-line focus:border-primary bg-canvas text-text w-full rounded-xl border p-3 text-sm font-medium outline-none focus:ring-2"
-                >
-                  {paidCvs.map((cv) => (
-                    <option key={cv.id} value={cv.id}>
-                      {cv.title || t.defaultCvTitle}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-subtle text-xs font-semibold tracking-wider uppercase">
-                  {t.noteLabel}
-                </label>
-                <textarea
-                  rows={3}
-                  value={note}
-                  onChange={(e) => setNote(e.target.value)}
-                  placeholder={t.notePlaceholder}
-                  className="border-line focus:border-primary bg-canvas text-text w-full rounded-xl border p-3 text-sm outline-none focus:ring-2"
-                />
-              </div>
-
-              {error && (
-                <p className="border-red-500/30 bg-danger-soft text-danger rounded-xl border p-3 text-sm font-medium">
-                  {error}
-                </p>
-              )}
-
-              <div className="flex justify-end gap-3 pt-2">
+      {isOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="ds-modal-backdrop fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-slate-950/75 p-4 backdrop-blur-md"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setIsOpen(false);
+            }}
+          >
+            <div className="ds-modal-panel bg-card border-line shadow-float relative z-10 my-auto w-full max-w-lg space-y-4 rounded-3xl border p-6">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h3 className="text-text text-xl font-bold">
+                    {t.modalTitle}
+                  </h3>
+                  <p className="text-subtle mt-1 text-xs">{t.modalDesc}</p>
+                </div>
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="text-subtle hover:bg-card-cool hover:text-text rounded-xl px-4 py-2 text-sm font-medium transition-colors"
+                  className="text-subtle hover:text-text cursor-pointer rounded-lg p-1 text-xl leading-none"
                 >
-                  {t.cancel}
-                </button>
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="bg-primary text-on-primary shadow-primary hover:bg-primary-hover rounded-xl px-6 py-2.5 text-sm font-bold disabled:opacity-60"
-                >
-                  {submitting ? t.sending : t.send}
+                  ✕
                 </button>
               </div>
-            </form>
-          </div>
-        </div>
-      )}
+
+              <form onSubmit={handleSubmit} className="space-y-4 pt-2">
+                <div className="space-y-1.5">
+                  <label className="text-subtle text-xs font-semibold tracking-wider uppercase">
+                    {t.selectCvLabel}
+                  </label>
+                  <select
+                    value={selectedCvId}
+                    onChange={(e) => setSelectedCvId(e.target.value)}
+                    className="border-line focus:border-primary bg-canvas text-text w-full rounded-xl border p-3 text-sm font-medium outline-none focus:ring-2"
+                  >
+                    {paidCvs.map((cv) => (
+                      <option key={cv.id} value={cv.id}>
+                        {cv.title || t.defaultCvTitle}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-subtle text-xs font-semibold tracking-wider uppercase">
+                    {t.noteLabel}
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={note}
+                    onChange={(e) => setNote(e.target.value)}
+                    placeholder={t.notePlaceholder}
+                    className="border-line focus:border-primary bg-canvas text-text w-full rounded-xl border p-3 text-sm outline-none focus:ring-2"
+                  />
+                </div>
+
+                {error && (
+                  <p className="border-red-500/30 bg-danger-soft text-danger rounded-xl border p-3 text-sm font-medium">
+                    {error}
+                  </p>
+                )}
+
+                <div className="flex justify-end gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsOpen(false)}
+                    className="text-subtle hover:bg-card-cool hover:text-text cursor-pointer rounded-xl px-4 py-2 text-sm font-medium transition-colors"
+                  >
+                    {t.cancel}
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="bg-primary text-on-primary shadow-primary hover:bg-primary-hover cursor-pointer rounded-xl px-6 py-2.5 text-sm font-bold disabled:opacity-60"
+                  >
+                    {submitting ? t.sending : t.send}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

@@ -31,10 +31,7 @@ export async function applyToVacancy(params: {
     throw new ApiError(404, "VACANCY_NOT_FOUND");
   }
 
-  const fifteenDaysAgo = new Date(Date.now() - 15 * 24 * 60 * 60 * 1000);
-  const expired = vacancy.expiresAt
-    ? vacancy.expiresAt < new Date()
-    : vacancy.createdAt < fifteenDaysAgo;
+  const expired = Boolean(vacancy.expiresAt && vacancy.expiresAt <= new Date());
 
   if (vacancy.status !== "ACTIVE" || expired) {
     throw new ApiError(400, "VACANCY_INACTIVE_OR_EXPIRED");

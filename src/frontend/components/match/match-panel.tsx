@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { CompanySubscriptionPlans } from "@/frontend/components/company/company-subscription-plans";
 import { FormAlert, useErrorText } from "@/frontend/components/ui/form";
 import { Link } from "@/i18n/navigation";
@@ -370,36 +371,39 @@ export function MatchPanel({
         </section>
       ) : null}
 
-      {showCardModal ? (
-        <div
-          className="ds-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-md"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setShowCardModal(false);
-          }}
-        >
-          <div className="ds-modal-panel border-line bg-card shadow-float max-h-[92vh] w-full max-w-2xl space-y-4 overflow-y-auto rounded-3xl border p-5 sm:p-6">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h3 className="text-text text-lg font-black">
-                  {copy.modalTitle}
-                </h3>
-                <p className="text-subtle mt-1 text-xs leading-relaxed">
-                  {copy.modalDesc}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowCardModal(false)}
-                className="text-subtle hover:text-text cursor-pointer text-xl font-bold"
-              >
-                {"✕"}
-              </button>
-            </div>
+      {showCardModal && typeof document !== "undefined"
+        ? createPortal(
+            <div
+              className="ds-modal-backdrop fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-md"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) setShowCardModal(false);
+              }}
+            >
+              <div className="ds-modal-panel border-line bg-card shadow-float max-h-[92vh] w-full max-w-2xl space-y-4 overflow-y-auto rounded-3xl border p-5 sm:p-6">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 className="text-text text-lg font-black">
+                      {copy.modalTitle}
+                    </h3>
+                    <p className="text-subtle mt-1 text-xs leading-relaxed">
+                      {copy.modalDesc}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowCardModal(false)}
+                    className="text-subtle hover:text-text cursor-pointer text-xl font-bold"
+                  >
+                    {"✕"}
+                  </button>
+                </div>
 
-            <CompanySubscriptionPlans vacancyId={vacancyId} compact />
-          </div>
-        </div>
-      ) : null}
+                <CompanySubscriptionPlans vacancyId={vacancyId} compact />
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }

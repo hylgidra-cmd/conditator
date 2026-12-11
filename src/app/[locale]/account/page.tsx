@@ -16,6 +16,7 @@ import {
 import {
   StudentAccountDashboard,
   type StudentApplicationRow,
+  type StudentOpenVacancyRow,
   type StudentRecentMessageRow,
   type StudentSavedVacancyRow,
 } from "@/frontend/components/account/student-account-dashboard";
@@ -110,11 +111,14 @@ export default async function AccountPage() {
 
   // ================= STUDENT CABINET (NEW STUDIO FULL-STACK DASHBOARD) =================
   if (sessionUser.role === "STUDENT") {
+    const now = new Date();
     const [
       student,
       appGroups,
       recentApps,
       savedRows,
+      openVacancyList,
+      allAppliedVacancyRows,
       unreadMessages,
       pendingPassRow,
       conversations,
@@ -200,6 +204,36 @@ export default async function AccountPage() {
           },
         },
       }),
+      db.vacancy.findMany({
+        where: {
+          status: "ACTIVE",
+          OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
+          company: { approval: "APPROVED", user: { status: "ACTIVE" } },
+        },
+        orderBy: { createdAt: "desc" },
+        take: 6,
+        select: {
+          id: true,
+          title: true,
+          location: true,
+          salaryFrom: true,
+          salaryTo: true,
+          currency: true,
+          workType: true,
+          createdAt: true,
+          company: {
+            select: {
+              id: true,
+              name: true,
+              hasLogo: true,
+            },
+          },
+        },
+      }),
+      db.vacancyApplication.findMany({
+        where: { studentId: sessionUser.id },
+        select: { vacancyId: true },
+      }),
       getUnreadMessageCount(sessionUser.id, "STUDENT"),
       db.payment.findFirst({
         where: {
@@ -253,7 +287,6 @@ export default async function AccountPage() {
 
     if (!student) return redirect({ href: "/login", locale });
 
-    const now = new Date();
     const latestCv = student.cvs[0] ?? null;
     const cvData = (latestCv?.data as CvJsonSubset | null) ?? null;
 
@@ -330,6 +363,35 @@ export default async function AccountPage() {
         row.vacancy.company.name?.trim() || tStudent("unknownCompany"),
       companyHasLogo: row.vacancy.company.hasLogo,
     }));
+
+    const appliedVacancyIdSet = new Set(
+      allAppliedVacancyRows.map((a) => a.vacancyId),
+    );
+    const openVacancyRows: StudentOpenVacancyRow[] = openVacancyList.map(
+      (v) => {
+        const salaryLabel =
+          v.salaryFrom || v.salaryTo
+            ? [
+                v.salaryFrom ? v.salaryFrom.toLocaleString("en-US") : "",
+                v.salaryTo ? `– ${v.salaryTo.toLocaleString("en-US")}` : "",
+                v.currency,
+              ]
+                .filter(Boolean)
+                .join(" ")
+            : null;
+        return {
+          vacancyId: v.id,
+          title: v.title,
+          companyId: v.company.id,
+          companyName: v.company.name?.trim() || tStudent("unknownCompany"),
+          companyHasLogo: v.company.hasLogo,
+          location: v.location,
+          salaryLabel,
+          dateLabel: formatDate(v.createdAt),
+          alreadyApplied: appliedVacancyIdSet.has(v.id),
+        };
+      },
+    );
 
     // So'nggi xabarlar (Kompaniya suhbatlari + Qo'llab-quvvatlash suhbati)
     const todayLabel = tStudent("messagesCard.today");
@@ -435,6 +497,7 @@ export default async function AccountPage() {
             pendingPayment: Boolean(pendingPassRow),
           }}
           recentApplications={recentApplicationRows}
+          openVacancies={openVacancyRows}
           initialSavedVacancies={savedVacancyRows}
           recentMessages={recentMessageRows}
         />

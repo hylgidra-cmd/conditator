@@ -22,7 +22,10 @@ import {
 } from "@/frontend/components/cv-templates/cv-templates";
 import { PhotoCropperModal } from "./photo-cropper-modal";
 import { CvPaymentShield } from "./cv-payment-shield";
-import { ProfessionSkillPicker } from "./profession-skill-picker";
+import {
+  type ProfessionArea,
+  ProfessionSkillPicker,
+} from "./profession-skill-picker";
 import styles from "./cv-studio.module.css";
 
 const POPULAR_LANGUAGES = [
@@ -335,6 +338,7 @@ type Props = {
   savedAt?: string | null;
   isPaid?: boolean;
   isVisible: boolean;
+  initialProfessionAreas?: ProfessionArea[];
   onToggleVisibility: (visible: boolean) => void;
   onOpenPayment?: () => void;
   onChange: (draft: CvDraft) => void;
@@ -350,6 +354,7 @@ export function CvStepBuilder({
   savedAt,
   isPaid = false,
   isVisible,
+  initialProfessionAreas = [],
   onToggleVisibility,
   onOpenPayment,
   onChange,
@@ -1430,6 +1435,7 @@ export function CvStepBuilder({
                     cvTitle={draft.title}
                     currentSkillsText={draft.skillsText}
                     onAddSkill={addSkillChip}
+                    initialAreas={initialProfessionAreas}
                   />
 
                   {/* Makemycv Suggestion Chips */}

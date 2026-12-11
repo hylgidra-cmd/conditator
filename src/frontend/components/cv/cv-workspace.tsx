@@ -16,6 +16,7 @@ import { CvGenerator } from "./cv-generator";
 import { CvStarterChoice } from "./cv-starter-choice";
 import { CvImportScreen } from "./cv-import-screen";
 import { CvStepBuilder } from "./cv-step-builder";
+import type { ProfessionArea } from "./profession-skill-picker";
 import { useRouter } from "@/i18n/navigation";
 import type { MatchingVacancyPreview } from "@/backend/cv/service";
 import { CvCompleteScreen } from "./cv-complete-screen";
@@ -46,6 +47,7 @@ export function CvWorkspace({
   labelsMap,
   allCvs = [],
   matchingVacancies = [],
+  initialProfessionAreas = [],
   isNewCv = false,
   paymentSuccess = false,
 }: {
@@ -54,6 +56,7 @@ export function CvWorkspace({
   labelsMap: Record<CvDocumentLanguage, CvDocumentLabels>;
   allCvs?: StudentCvSummary[];
   matchingVacancies?: MatchingVacancyPreview[];
+  initialProfessionAreas?: ProfessionArea[];
   isNewCv?: boolean;
   paymentSuccess?: boolean;
 }) {
@@ -343,6 +346,7 @@ export function CvWorkspace({
           savedAt={meta.savedAt}
           isPaid={meta.isPaid}
           isVisible={meta.isVisible}
+          initialProfessionAreas={initialProfessionAreas}
           onToggleVisibility={toggleVisibility}
           onOpenPayment={() => setMode("complete")}
           onChange={(next) => {

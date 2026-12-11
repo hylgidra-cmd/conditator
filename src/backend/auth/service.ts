@@ -5,6 +5,7 @@ import { db } from "@/backend/db";
 import { sendLogin2faEmail, sendResetEmail } from "@/backend/email/auth-emails";
 import { emailConfigured, serverEnv } from "@/backend/env";
 import { ApiError } from "@/backend/http/errors";
+import { FREE_ACCESS_MODE } from "@/backend/payment/free-mode";
 import { CODE_TTL_MS, consumeCode, issueCode } from "./email-code";
 import { hashPassword, verifyPassword } from "./password";
 import type { loginSchema, registerSchema, resetSchema } from "./schemas";
@@ -39,7 +40,16 @@ export async function register(
       role: input.role,
       locale: input.locale,
       consentAt: new Date(),
-      ...(input.role === "COMPANY" ? { company: { create: {} } } : {}),
+      ...(input.role === "COMPANY"
+        ? {
+            company: {
+              create: {
+                approval: FREE_ACCESS_MODE ? "APPROVED" : "PENDING",
+                ...(FREE_ACCESS_MODE ? { approvedAt: new Date() } : {}),
+              },
+            },
+          }
+        : {}),
     },
   });
 }

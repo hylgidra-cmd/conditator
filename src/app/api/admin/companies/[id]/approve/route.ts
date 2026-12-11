@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { z } from "zod";
 import { setCompanyApproval } from "@/backend/admin/service";
 import { LIMITS, rateLimit } from "@/backend/auth/rate-limit";
@@ -21,11 +21,12 @@ export const PATCH = route<{ params: Promise<{ id: string }> }>(
       approved,
     );
     if (approved) {
-      await Promise.race([
-        sendLatestVacancyMatchesOnCompanyApproval(company.id),
-        new Promise((resolve) => setTimeout(resolve, 6000)),
-      ]).catch((err) => {
-        console.error("Company approval match email error:", err);
+      after(async () => {
+        await sendLatestVacancyMatchesOnCompanyApproval(company.id).catch(
+          (err) => {
+            console.error("Company approval match email error:", err);
+          },
+        );
       });
     }
     return NextResponse.json({ company });

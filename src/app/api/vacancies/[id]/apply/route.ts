@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { z } from "zod";
 import { LIMITS, rateLimit } from "@/backend/auth/rate-limit";
 import { requireRole } from "@/backend/auth/session";
@@ -26,11 +26,10 @@ export const POST = route<{ params: Promise<{ id: string }> }>(
       note,
     });
 
-    await Promise.race([
-      sendApplicationEmailToCompany(vacancyId, cvId),
-      new Promise((resolve) => setTimeout(resolve, 6000)),
-    ]).catch((err) => {
-      console.error("Application company email error:", err);
+    after(async () => {
+      await sendApplicationEmailToCompany(vacancyId, cvId).catch((err) => {
+        console.error("Application company email error:", err);
+      });
     });
 
     return NextResponse.json({ ok: true, application });

@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { LIMITS, rateLimit } from "@/backend/auth/rate-limit";
 import { requireRole } from "@/backend/auth/session";
 import {
@@ -24,16 +24,17 @@ export const PUT = route(async (request) => {
   rateLimit(`cv-write:${user.id}`, LIMITS.cvWrite);
   const input = await parseJson(request, cvSaveSchema, 700_000);
   const cv = await saveOwnCv(user.id, input);
-  await rebuildReadiness(user.id);
-  await recalculateCvSkillMatchesForCv(cv.id).catch(() => undefined);
-  if (cv.isVisible) {
-    await Promise.race([
-      notifyMatchingCompaniesForCv(cv.id),
-      new Promise((resolve) => setTimeout(resolve, 6000)),
-    ]).catch((err) => {
-      console.error("CV save match email notify error:", err);
+  after(async () => {
+    await rebuildReadiness(user.id).catch((err) => {
+      console.error("CV readiness rebuild error:", err);
     });
-  }
+    await recalculateCvSkillMatchesForCv(cv.id).catch(() => undefined);
+    if (cv.isVisible) {
+      await notifyMatchingCompaniesForCv(cv.id).catch((err) => {
+        console.error("CV save match email notify error:", err);
+      });
+    }
+  });
   return NextResponse.json({ cv });
 });
 

@@ -20,9 +20,12 @@ export async function requestJson<T = unknown>(
   path: string,
   body?: unknown,
 ): Promise<ApiResult<T>> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 25_000);
   try {
     const response = await fetch(path, {
       method,
+      signal: controller.signal,
       headers: {
         ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
       },
@@ -37,5 +40,7 @@ export async function requestJson<T = unknown>(
     };
   } catch {
     return { ok: false, error: "NETWORK" };
+  } finally {
+    clearTimeout(timer);
   }
 }

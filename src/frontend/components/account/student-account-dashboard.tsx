@@ -38,6 +38,18 @@ export type StudentSavedVacancyRow = {
   companyHasLogo: boolean;
 };
 
+export type StudentOpenVacancyRow = {
+  vacancyId: string;
+  title: string;
+  companyId: string;
+  companyName: string;
+  companyHasLogo: boolean;
+  location: string | null;
+  salaryLabel: string | null;
+  dateLabel: string;
+  alreadyApplied: boolean;
+};
+
 export type StudentRecentMessageRow = {
   id: string;
   href: string;
@@ -74,6 +86,7 @@ export type StudentAccountDashboardProps = {
     pendingPayment: boolean;
   };
   recentApplications: StudentApplicationRow[];
+  openVacancies?: StudentOpenVacancyRow[];
   initialSavedVacancies: StudentSavedVacancyRow[];
   recentMessages: StudentRecentMessageRow[];
 };
@@ -150,11 +163,38 @@ export function StudentAccountDashboard({
   stats,
   applyPass,
   recentApplications,
+  openVacancies = [],
   initialSavedVacancies,
   recentMessages,
 }: StudentAccountDashboardProps) {
   const t = useTranslations("StudentAccount");
   const locale = useLocale();
+  const openVacCopy = {
+    kk: {
+      title: "Ashıq vakansiyalar",
+      empty: "Házirshe ashıq vakansiyalar joq.",
+      applyBtn: "Kóriw",
+      appliedBadge: "Jiberilgen",
+    },
+    uz: {
+      title: "Ochiq vakansiyalar",
+      empty: "Hozircha ochiq vakansiyalar yo'q.",
+      applyBtn: "Ko'rish",
+      appliedBadge: "Yuborilgan",
+    },
+    ru: {
+      title: "Открытые вакансии",
+      empty: "Пока нет открытых вакансий.",
+      applyBtn: "Открыть",
+      appliedBadge: "Отправлено",
+    },
+    en: {
+      title: "Open vacancies",
+      empty: "No open vacancies right now.",
+      applyBtn: "View",
+      appliedBadge: "Applied",
+    },
+  }[locale === "kk" || locale === "ru" || locale === "en" ? locale : "uz"];
   const router = useRouter();
   const pathname = usePathname();
 
@@ -1375,6 +1415,91 @@ export function StudentAccountDashboard({
                               </svg>
                             </button>
                           </div>
+                        ))}
+                      </div>
+                    )}
+                  </section>
+                </Reveal>
+
+                {/* 3.5 Open Vacancies Card */}
+                <Reveal immediate delay={225}>
+                  <section className={`${styles.card} p-5 sm:p-6`}>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <span className={`${styles.iconBadge} size-9`}>
+                          <svg
+                            aria-hidden
+                            width="17"
+                            height="17"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                          </svg>
+                        </span>
+                        <h2 className="text-base font-extrabold tracking-tight">
+                          {openVacCopy.title}
+                        </h2>
+                      </div>
+
+                      <Link
+                        href="/vacancies"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[#d8520e] hover:underline dark:text-[#f28237]"
+                      >
+                        <span>{t("viewAll")}</span>
+                        <span aria-hidden>→</span>
+                      </Link>
+                    </div>
+
+                    {openVacancies.length === 0 ? (
+                      <div
+                        className={`${styles.subSurface} mt-4 px-4 py-6 text-center`}
+                      >
+                        <p className="text-xs font-medium text-[#6a6663] dark:text-[#a7a19c]">
+                          {openVacCopy.empty}
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="mt-4 space-y-2.5">
+                        {openVacancies.map((vac) => (
+                          <Link
+                            key={vac.vacancyId}
+                            href={`/vacancies/${vac.vacancyId}`}
+                            className={`${styles.subSurface} flex items-center justify-between gap-3 p-3.5 transition hover:border-[#d8530e]/45 dark:hover:border-[#f28237]/45`}
+                          >
+                            <div className="flex min-w-0 flex-1 items-center gap-3">
+                              <CompanyBadge
+                                companyId={vac.companyId}
+                                name={vac.companyName}
+                                hasLogo={vac.companyHasLogo}
+                              />
+                              <div className="min-w-0">
+                                <p className="truncate text-sm font-extrabold">
+                                  {vac.title}
+                                </p>
+                                <p className="mt-0.5 truncate text-xs text-[#6c6764] dark:text-[#a7a19c]">
+                                  {[vac.companyName, vac.location, vac.salaryLabel]
+                                    .filter(Boolean)
+                                    .join(" · ")}
+                                </p>
+                              </div>
+                            </div>
+
+                            {vac.alreadyApplied ? (
+                              <span className="shrink-0 rounded-full border border-emerald-500/30 bg-emerald-500/12 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                                ✓ {openVacCopy.appliedBadge}
+                              </span>
+                            ) : (
+                              <span className="shrink-0 rounded-xl bg-[#f05a12] px-3 py-1.5 text-xs font-bold text-white shadow-xs">
+                                {openVacCopy.applyBtn} →
+                              </span>
+                            )}
+                          </Link>
                         ))}
                       </div>
                     )}

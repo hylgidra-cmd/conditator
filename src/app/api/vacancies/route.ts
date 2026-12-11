@@ -1,4 +1,4 @@
-import { type NextRequest, NextResponse } from "next/server";
+import { after, type NextRequest, NextResponse } from "next/server";
 import { LIMITS, rateLimit } from "@/backend/auth/rate-limit";
 import { requireCompany } from "@/backend/company/access";
 import { sendVacancyMatchesEmail } from "@/backend/email/candidate-matches-email";
@@ -24,24 +24,14 @@ export const POST = route(async (request: NextRequest) => {
   const input = await parseJson(request, vacancyInputSchema);
   const vacancy = await createVacancy(company.id, input);
 
-  // Tasdiqlangan kompaniya yangi vakansiya ochganda mos CV egalari darhol emailga yuboriladi.
-  let emailedMatchesCount = 0;
+  // Tasdiqlangan kompaniya yangi vakansiya ochganda mos CV egalari orqa fonda darhol emailga yuboriladi.
   if (company.approval === "APPROVED") {
-    try {
-      const emailRes = await Promise.race([
-        sendVacancyMatchesEmail(vacancy.id, { limit: 6 }),
-        new Promise<{ sent: false; count: 0 }>((resolve) =>
-          setTimeout(() => resolve({ sent: false, count: 0 }), 7000),
-        ),
-      ]);
-      if (emailRes.sent) emailedMatchesCount = emailRes.count;
-    } catch (err) {
-      console.error("Vacancy creation match email error:", err);
-    }
+    after(async () => {
+      await sendVacancyMatchesEmail(vacancy.id, { limit: 6 }).catch((err) => {
+        console.error("Vacancy creation match email error:", err);
+      });
+    });
   }
 
-  return NextResponse.json(
-    { vacancy: vacancyView(vacancy), emailedMatchesCount },
-    { status: 201 },
-  );
+  return NextResponse.json({ vacancy: vacancyView(vacancy) }, { status: 201 });
 });

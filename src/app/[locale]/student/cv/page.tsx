@@ -13,6 +13,7 @@ import type {
   CvDocumentLanguage,
 } from "@/backend/cv-document/types";
 import { activeResult } from "@/backend/personality/service";
+import { loadProfessionAreas } from "@/backend/skill-templates/professions";
 import styles from "@/frontend/components/cv/cv-studio.module.css";
 import { CvWorkspace } from "@/frontend/components/cv/cv-workspace";
 import {
@@ -76,14 +77,21 @@ export default async function StudentCvPage({
     sourceText: cv?.sourceText ?? "",
   });
 
-  const [kkLabels, uzLabels, ruLabels, enLabels, matchingVacancies] =
-    await Promise.all([
-      getCvDocumentLabels("kk"),
-      getCvDocumentLabels("uz"),
-      getCvDocumentLabels("ru"),
-      getCvDocumentLabels("en"),
-      getMatchingVacanciesForCv(data, cv?.title ?? ""),
-    ]);
+  const [
+    kkLabels,
+    uzLabels,
+    ruLabels,
+    enLabels,
+    matchingVacancies,
+    professionAreas,
+  ] = await Promise.all([
+    getCvDocumentLabels("kk"),
+    getCvDocumentLabels("uz"),
+    getCvDocumentLabels("ru"),
+    getCvDocumentLabels("en"),
+    getMatchingVacanciesForCv(data, cv?.title ?? ""),
+    loadProfessionAreas(routeLang).catch(() => []),
+  ]);
   const allLabels: Record<CvDocumentLanguage, CvDocumentLabels> = {
     kk: kkLabels,
     uz: uzLabels,
@@ -133,6 +141,7 @@ export default async function StudentCvPage({
           labelsMap={allLabels}
           allCvs={allCvs}
           matchingVacancies={matchingVacancies}
+          initialProfessionAreas={professionAreas}
           isNewCv={isNew}
           paymentSuccess={payment === "success" || saved === "1"}
         />

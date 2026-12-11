@@ -1,9 +1,9 @@
 "use client";
 
 import { useLocale } from "next-intl";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-type ProfessionArea = {
+export type ProfessionArea = {
   id: string;
   name: string;
   professions: Array<{
@@ -21,11 +21,14 @@ type TemplateSkill = {
   synonyms: string[];
 };
 
+const cachedAreasByLocale = new Map<string, ProfessionArea[]>();
+
 const COPY = {
   uz: {
     heading: "Bu kasb uchun eng kerakli 6 ko'nikma",
     selectLabel: "Kasb papkasini tanlang",
     selectPlaceholder: "Kasb tanlang (125 ta shablon)...",
+    loadingAreas: "Kasblar yuklanmoqda...",
     loading: "Shablon yuklanmoqda...",
     added: "Qo'shilgan",
     hint: "Istalgan ko'nikmani bosing — CV ga qo'shiladi. O'zingiz ham qo'shimcha yozishingiz mumkin.",
@@ -34,6 +37,7 @@ const COPY = {
     heading: "Bul kásip ushın eń kerekli 6 kónlikpe",
     selectLabel: "Kásip papkasın tańlań",
     selectPlaceholder: "Kásip tańlań (125 shablon)...",
+    loadingAreas: "Kásipler júklenbekte...",
     loading: "Shablon júklenbekte...",
     added: "Qosılǵan",
     hint: "Qálegen kónlikpeni basıń — CV ǵa qosıladı. Ózińiz de qosımsha jaza alasız.",
@@ -42,6 +46,7 @@ const COPY = {
     heading: "6 самых нужных навыков для этой профессии",
     selectLabel: "Выберите профессию",
     selectPlaceholder: "Выберите профессию (125 шаблонов)...",
+    loadingAreas: "Загрузка профессий...",
     loading: "Загрузка шаблона...",
     added: "Добавлено",
     hint: "Нажмите на навык, чтобы добавить его в резюме, или введите свой.",
@@ -50,6 +55,7 @@ const COPY = {
     heading: "Top 6 essential skills for this profession",
     selectLabel: "Choose profession",
     selectPlaceholder: "Select a profession (125 templates)...",
+    loadingAreas: "Loading professions...",
     loading: "Loading template...",
     added: "Added",
     hint: "Click any skill chip to add it to your CV, or type your own.",
@@ -60,51 +66,94 @@ export function ProfessionSkillPicker({
   cvTitle,
   currentSkillsText,
   onAddSkill,
+  initialAreas = [],
 }: {
   cvTitle: string;
   currentSkillsText: string;
   onAddSkill: (skillName: string) => void;
+  initialAreas?: ProfessionArea[];
 }) {
   const locale = useLocale();
   const lang =
     locale === "kk" || locale === "ru" || locale === "en" ? locale : "uz";
   const t = COPY[lang];
 
-  const [areas, setAreas] = useState<ProfessionArea[]>([]);
+  const [areas, setAreas] = useState<ProfessionArea[]>(() => {
+    if (initialAreas.length > 0) {
+      cachedAreasByLocale.set(lang, initialAreas);
+      return initialAreas;
+    }
+    return cachedAreasByLocale.get(lang) ?? [];
+  });
+  const [loadingAreas, setLoadingAreas] = useState(areas.length === 0);
   const [selectedProfId, setSelectedProfId] = useState("");
   const [skills, setSkills] = useState<TemplateSkill[]>([]);
   const [loading, setLoading] = useState(false);
+  const fetchingRef = useRef(false);
 
-  useEffect(() => {
-    let active = true;
-    fetch(`/api/professions?locale=${lang}`)
-      .then((r) => r.json())
-      .then((data: { areas?: ProfessionArea[] }) => {
-        if (!active || !data.areas) return;
-        setAreas(data.areas);
-        // Auto-suggest matching profession from CV title if nothing chosen yet
-        if (!selectedProfId && cvTitle.trim().length >= 3) {
-          const lower = cvTitle.toLowerCase();
-          for (const a of data.areas) {
-            const hit = a.professions.find(
-              (p) =>
-                p.hasSkillTemplate &&
-                (lower.includes(p.name.toLowerCase()) ||
-                  p.name.toLowerCase().includes(lower)),
-            );
-            if (hit) {
-              setSelectedProfId(hit.id);
-              break;
-            }
+  const applyAreas = useCallback(
+    (nextAreas: ProfessionArea[]) => {
+      if (nextAreas.length === 0) return;
+      cachedAreasByLocale.set(lang, nextAreas);
+      setAreas(nextAreas);
+      setLoadingAreas(false);
+      if (!selectedProfId && cvTitle.trim().length >= 3) {
+        const lower = cvTitle.toLowerCase();
+        for (const a of nextAreas) {
+          const hit = a.professions.find(
+            (p) =>
+              p.hasSkillTemplate &&
+              (lower.includes(p.name.toLowerCase()) ||
+                p.name.toLowerCase().includes(lower)),
+          );
+          if (hit) {
+            setSelectedProfId(hit.id);
+            break;
           }
         }
-      })
-      .catch(() => undefined);
-    return () => {
-      active = false;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lang]);
+      }
+    },
+    [cvTitle, lang, selectedProfId],
+  );
+
+  const fetchAreas = useCallback(async () => {
+    if (fetchingRef.current) return;
+    fetchingRef.current = true;
+    setLoadingAreas(true);
+    try {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const res = await fetch(`/api/professions?locale=${lang}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = (await res.json()) as { areas?: ProfessionArea[] };
+          if (Array.isArray(data.areas) && data.areas.length > 0) {
+            applyAreas(data.areas);
+            return;
+          }
+        } catch {
+          if (attempt < 2) {
+            await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
+          }
+        }
+      }
+    } finally {
+      fetchingRef.current = false;
+      setLoadingAreas(false);
+    }
+  }, [applyAreas, lang]);
+
+  useEffect(() => {
+    if (initialAreas.length > 0) {
+      applyAreas(initialAreas);
+      return;
+    }
+    const cached = cachedAreasByLocale.get(lang);
+    if (cached && cached.length > 0) {
+      applyAreas(cached);
+      return;
+    }
+    void fetchAreas();
+  }, [applyAreas, fetchAreas, initialAreas, lang]);
 
   useEffect(() => {
     if (!selectedProfId) {
@@ -116,7 +165,10 @@ export function ProfessionSkillPicker({
     fetch(
       `/api/professions/${encodeURIComponent(selectedProfId)}/skill-template?locale=${lang}`,
     )
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
       .then((data: { skills?: TemplateSkill[] }) => {
         if (!active) return;
         setSkills(data.skills ?? []);
@@ -142,12 +194,17 @@ export function ProfessionSkillPicker({
   );
 
   function isSkillAlreadyAdded(sk: TemplateSkill): boolean {
-    const targets = [sk.name.toLowerCase(), ...sk.synonyms.map((s) => s.toLowerCase())];
+    const targets = [
+      sk.name.toLowerCase(),
+      ...sk.synonyms.map((s) => s.toLowerCase()),
+    ];
     return currentTokens.some((tok) =>
       targets.some(
         (trg) =>
           tok === trg ||
-          (tok.length >= 4 && trg.length >= 4 && (tok.includes(trg) || trg.includes(tok))),
+          (tok.length >= 4 &&
+            trg.length >= 4 &&
+            (tok.includes(trg) || trg.includes(tok))),
       ),
     );
   }
@@ -161,21 +218,33 @@ export function ProfessionSkillPicker({
         <select
           aria-label={t.selectLabel}
           value={selectedProfId}
+          onFocus={() => {
+            if (areas.length === 0) void fetchAreas();
+          }}
+          onPointerDown={() => {
+            if (areas.length === 0) void fetchAreas();
+          }}
           onChange={(e) => setSelectedProfId(e.target.value)}
           className="h-9 max-w-[260px] cursor-pointer rounded-xl border border-[#e4d8cf] bg-white px-2.5 text-xs font-bold text-[#1d1816] outline-none focus:border-[#d8530e] dark:border-[#d8500e] dark:bg-[#181210] dark:text-[#f9f4f0]"
         >
-          <option value="">{t.selectPlaceholder}</option>
-          {areas.map((area) => (
-            <optgroup key={area.id} label={area.name}>
-              {area.professions
-                .filter((p) => p.hasSkillTemplate)
-                .map((p) => (
+          <option value="">
+            {loadingAreas && areas.length === 0
+              ? t.loadingAreas
+              : t.selectPlaceholder}
+          </option>
+          {areas.map((area) => {
+            const profs = area.professions.filter((p) => p.hasSkillTemplate);
+            if (profs.length === 0) return null;
+            return (
+              <optgroup key={area.id} label={area.name}>
+                {profs.map((p) => (
                   <option key={p.id} value={p.id}>
                     {p.name}
                   </option>
                 ))}
-            </optgroup>
-          ))}
+              </optgroup>
+            );
+          })}
         </select>
       </div>
 

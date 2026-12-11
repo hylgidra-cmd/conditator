@@ -40,7 +40,11 @@ export async function requireCompany(
   if (existing) return { user, company: existing };
   const company = await db.company.upsert({
     where: { userId: user.id },
-    create: { userId: user.id },
+    create: {
+      userId: user.id,
+      approval: FREE_ACCESS_MODE ? "APPROVED" : "PENDING",
+      ...(FREE_ACCESS_MODE ? { approvedAt: new Date() } : {}),
+    },
     update: {},
   });
   return { user, company };

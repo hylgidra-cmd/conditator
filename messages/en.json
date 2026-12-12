@@ -2367,7 +2367,10 @@
     "skillTemplateHeading": "Profession skill template (6 skills)",
     "skillTemplateHint": "Add the 6 essential skills for the selected profession in one click.",
     "skillTemplateApplyBtn": "Apply template",
-    "skillTemplateApplyingBtn": "Applying..."
+    "skillTemplateApplyingBtn": "Applying...",
+    "companyNameLabel": "Company name",
+    "companyNamePlaceholder": "e.g. Ordo Education, TechSolutions",
+    "previewEmptyCompany": "Company name not set"
   },
   "CvStudio": {
     "heroTitle": "Build Your CV",

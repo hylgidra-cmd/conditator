@@ -2367,7 +2367,10 @@
     "skillTemplateHeading": "Kasb koʻnikmalari shabloni (6 ta)",
     "skillTemplateHint": "Tanlangan kasb uchun eng kerakli 6 ta koʻnikmani bir bosishda qoʻshing.",
     "skillTemplateApplyBtn": "Shablonni qoʻllash",
-    "skillTemplateApplyingBtn": "Qoʻshilmoqda..."
+    "skillTemplateApplyingBtn": "Qoʻshilmoqda...",
+    "companyNameLabel": "Firma nomi",
+    "companyNamePlaceholder": "Masalan: Ordo Education, TechSolutions",
+    "previewEmptyCompany": "Firma nomi kiritilmagan"
   },
   "CvStudio": {
     "heroTitle": "CV yaratish",

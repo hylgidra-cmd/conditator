@@ -77,11 +77,13 @@ function formatNum(raw: string): string {
 
 export function VacancyForm({
   initial,
+  initialCompanyName = "",
   vacancyId,
   matchesHref,
   matchesLabel,
 }: {
   initial: VacancyFormValues;
+  initialCompanyName?: string;
   /** Bo'lsa tahrirlash (PUT), bo'lmasa yangi talab (POST). */
   vacancyId?: string;
   matchesHref?: string;
@@ -95,6 +97,7 @@ export function VacancyForm({
   const router = useRouter();
 
   const [values, setValues] = useState<VacancyFormValues>(initial);
+  const [companyName, setCompanyName] = useState(initialCompanyName);
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [pending, setPending] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -207,15 +210,23 @@ export function VacancyForm({
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     if (pending || deleting) return;
-    setPending(true);
     setError(undefined);
     setFields({});
+
+    if (companyName.trim().length < 2) {
+      setFields({ companyName: "FIELD_REQUIRED" });
+      setStep(1);
+      return;
+    }
+
+    setPending(true);
 
     const years = values.minExperienceYears.trim();
     const salaryFromRaw = values.salaryFrom.trim();
     const salaryToRaw = values.salaryTo.trim();
 
     const body = {
+      companyName: companyName.trim(),
       title: values.title || null,
       rawText: values.rawText || null,
       skills: skillsList,
@@ -250,7 +261,12 @@ export function VacancyForm({
 
     setError(result.error);
     setFields(result.fields ?? {});
-    if (result.fields?.title || result.fields?.rawText || result.fields?.location) {
+    if (
+      result.fields?.companyName ||
+      result.fields?.title ||
+      result.fields?.rawText ||
+      result.fields?.location
+    ) {
       setStep(1);
     } else if (
       result.fields?.skills ||
@@ -412,6 +428,32 @@ export function VacancyForm({
           <div className={`${styles.panel} p-5 sm:p-6`}>
             {step === 1 ? (
               <div className="space-y-5">
+                {/* Firma nomi (majburiy) */}
+                <div>
+                  <label
+                    htmlFor="vac-companyName"
+                    className="mb-1.5 block text-xs font-extrabold text-[#1e1917] sm:text-[13px] dark:text-[#f7f0eb]"
+                  >
+                    {tStudio("companyNameLabel")}{" "}
+                    <span className="text-rose-500">*</span>
+                  </label>
+                  <input
+                    id="vac-companyName"
+                    type="text"
+                    required
+                    maxLength={120}
+                    value={companyName}
+                    onChange={(e) => setCompanyName(e.target.value)}
+                    placeholder={tStudio("companyNamePlaceholder")}
+                    className="h-11 w-full rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] px-3.5 text-sm font-medium outline-none transition focus:border-[#d8530e] focus:bg-white dark:border-[#d8500e] dark:bg-[#15100e] dark:text-white dark:placeholder:text-[#938d88] dark:focus:border-[#f28237] dark:focus:bg-[#1b1512]"
+                  />
+                  {fields.companyName ? (
+                    <p className="mt-1 text-xs font-semibold text-rose-500">
+                      {errorText(fields.companyName)}
+                    </p>
+                  ) : null}
+                </div>
+
                 {/* Vakansiya nomi */}
                 <div>
                   <label
@@ -1044,6 +1086,9 @@ export function VacancyForm({
                 <h3 className="text-base font-extrabold text-[#161210] dark:text-[#fbf7f4]">
                   {values.title.trim() || tStudio("previewEmptyTitle")}
                 </h3>
+                <p className="text-xs font-bold text-[#d8520e] dark:text-[#f28237]">
+                  {companyName.trim() || tStudio("previewEmptyCompany")}
+                </p>
 
                 <div className="space-y-1.5 text-xs font-medium text-[#5e5956] dark:text-[#b2aca7]">
                   <div className="flex items-center gap-2">

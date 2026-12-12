@@ -2367,7 +2367,10 @@
     "skillTemplateHeading": "Kásip kónlikpeleri shablonı (6 dana)",
     "skillTemplateHint": "Tańlanǵan kásip ushın eń kerekli 6 kónlikpeni bir basıwda qosıń.",
     "skillTemplateApplyBtn": "Shablondı qollanıw",
-    "skillTemplateApplyingBtn": "Qosılmaqta..."
+    "skillTemplateApplyingBtn": "Qosılmaqta...",
+    "companyNameLabel": "Firma atı",
+    "companyNamePlaceholder": "Mısalı: Ordo Education, TechSolutions",
+    "previewEmptyCompany": "Firma atı kiritilmegen"
   },
   "CvStudio": {
     "heroTitle": "CV jaratıw",

@@ -307,7 +307,7 @@ export async function getMatchingVacanciesForCv(
       id: v.id,
       title: v.title,
       companyName:
-        v.company.name?.trim() || v.company.industry?.trim() || "CANDIDATOR",
+        v.company.name?.trim() || v.company.industry?.trim() || "",
       workType: v.workType,
       salaryFrom: v.salaryFrom,
       salaryTo: v.salaryTo,

@@ -23,6 +23,7 @@ export default async function EditVacancyPage({
   return (
     <VacancyForm
       initial={formValuesFrom(vacancyView(vacancy))}
+      initialCompanyName={company.name ?? ""}
       vacancyId={vacancy.id}
       matchesHref={`/company/vacancies/${vacancy.id}/matches`}
       matchesLabel={t("list.candidates")}

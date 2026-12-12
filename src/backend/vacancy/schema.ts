@@ -49,6 +49,7 @@ const tags = (itemMax: number, count: number) =>
  */
 export const vacancyInputSchema = z
   .object({
+    companyName: optionalText(120).optional(),
     title: optionalText(120),
     rawText: z
       .string()

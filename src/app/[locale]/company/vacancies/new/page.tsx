@@ -22,6 +22,7 @@ export default async function NewVacancyPage({
   return (
     <VacancyForm
       initial={source ? formValuesFrom(vacancyView(source)) : EMPTY_VACANCY}
+      initialCompanyName={company.name ?? ""}
     />
   );
 }

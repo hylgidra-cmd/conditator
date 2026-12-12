@@ -2367,7 +2367,10 @@
     "skillTemplateHeading": "Шаблон навыков профессии (6 шт.)",
     "skillTemplateHint": "Добавьте 6 ключевых навыков выбранной профессии в один клик.",
     "skillTemplateApplyBtn": "Применить шаблон",
-    "skillTemplateApplyingBtn": "Добавление..."
+    "skillTemplateApplyingBtn": "Добавление...",
+    "companyNameLabel": "Название компании",
+    "companyNamePlaceholder": "Например: Ordo Education, TechSolutions",
+    "previewEmptyCompany": "Название компании не указано"
   },
   "CvStudio": {
     "heroTitle": "Создание резюме",

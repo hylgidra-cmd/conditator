@@ -202,7 +202,7 @@ export default async function PublicVacanciesPage({
       companyName:
         vacancy.company.name?.trim() ||
         vacancy.company.industry?.trim() ||
-        "Candidator",
+        "",
       companyHasLogo: vacancy.company.hasLogo,
       location: vacancy.location,
       regionKey: normalizeRegionKey(vacancy.location),

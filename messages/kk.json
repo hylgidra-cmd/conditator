@@ -8,7 +8,7 @@
     "description": "Candidator — Qaraqalpaqstan hám Ózbekstanda vakansiyalar, onlayn jumıs izlew, rezyume (CV) jaratıw hám sáykes kandidatlardı tabıw platforması."
   },
   "CompanyStudents": {
-    "title": "Studentler",
+    "title": "Candidatorlar",
     "subtitle": "Ashıq CV jaylastırǵan studentler hám kandidatlar ({count})",
     "newVacancy": "+ AI saralaw ushın vakansiya",
     "searchPlaceholder": "Kásip, kónlikpe yamasa qala boyınsha izlew...",
@@ -27,7 +27,7 @@
     "logout": "Shıǵıw",
     "myCv": "Meniń CV-ım",
     "company": "Kompaniya",
-    "students": "Studentler",
+    "students": "Candidatorlar",
     "vacancies": "Vakansiyalar",
     "admin": "Admin",
     "chat": "Xabarlar",

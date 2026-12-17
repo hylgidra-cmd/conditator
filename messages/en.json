@@ -8,7 +8,7 @@
     "description": "Candidator connects job seekers and employers in Uzbekistan with verified vacancies, online job search, CV builder, and smart candidate matching."
   },
   "CompanyStudents": {
-    "title": "Students",
+    "title": "Candidators",
     "subtitle": "Students and candidates with visible CVs ({count})",
     "newVacancy": "+ New vacancy for AI matching",
     "searchPlaceholder": "Search by role, skill, or city...",
@@ -27,7 +27,7 @@
     "logout": "Log out",
     "myCv": "My CV",
     "company": "Company",
-    "students": "Students",
+    "students": "Candidators",
     "vacancies": "Vacancies",
     "admin": "Admin",
     "chat": "Messages",

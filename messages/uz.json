@@ -8,7 +8,7 @@
     "description": "Candidator — Oʻzbekistonda vakansiyalar, online ish izlash, rezyume (CV va obyektivka) yaratish hamda mos nomzodlarni tez topish platformasi."
   },
   "CompanyStudents": {
-    "title": "Talabalar",
+    "title": "Candidatorlar",
     "subtitle": "Ochiq CV joylagan talabalar va nomzodlar ({count})",
     "newVacancy": "+ AI saralash uchun vakansiya",
     "searchPlaceholder": "Kasb, koʻnikma yoki shahar boʻyicha qidirish...",
@@ -27,7 +27,7 @@
     "logout": "Chiqish",
     "myCv": "Mening CV im",
     "company": "Kompaniya",
-    "students": "Talabalar",
+    "students": "Candidatorlar",
     "vacancies": "Vakansiyalar",
     "admin": "Admin",
     "chat": "Xabarlar",

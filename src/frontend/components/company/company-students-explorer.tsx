@@ -171,25 +171,25 @@ export function CompanyStudentsExplorer({
   const skillFilterCopy = {
     kk: {
       title: "Keminde N kónlikpe sáykes",
-      all: "Barlıǵı (0–6)",
+      all: "Barlıǵı",
       atLeast: (n: number) => `Keminde ${n} / 6`,
       badge: (n: number) => `Kónlikpeler: ${n} / 6`,
     },
     uz: {
       title: "Kamida N ta ko'nikma mos",
-      all: "Barchasi (0–6)",
+      all: "Barchasi",
       atLeast: (n: number) => `Kamida ${n} / 6`,
       badge: (n: number) => `Ko'nikmalar: ${n} / 6`,
     },
     ru: {
       title: "Минимум N совпадений навыков",
-      all: "Все (0–6)",
+      all: "Все",
       atLeast: (n: number) => `Минимум ${n} / 6`,
       badge: (n: number) => `Навыки: ${n} / 6`,
     },
     en: {
       title: "At least N skills matched",
-      all: "All (0–6)",
+      all: "All",
       atLeast: (n: number) => `At least ${n} / 6`,
       badge: (n: number) => `Skills: ${n} / 6`,
     },
@@ -1107,7 +1107,8 @@ export function CompanyStudentsExplorer({
 
                       {topSkills.length > 0 ? (
                         <div className="flex shrink-0 flex-col items-end gap-1.5">
-                          {cand.skillMatchCount !== null ? (
+                          {cand.skillMatchCount !== null &&
+                          cand.skillMatchCount > 0 ? (
                             <span className="rounded-full bg-[#f6ece4] px-2 py-0.5 text-[10px] font-extrabold text-[#da4e0c] dark:bg-[#35241b] dark:text-[#f2853b]">
                               {skillFilterCopy.badge(cand.skillMatchCount)}
                             </span>
@@ -1118,7 +1119,8 @@ export function CompanyStudentsExplorer({
                             </span>
                           ))}
                         </div>
-                      ) : cand.skillMatchCount !== null ? (
+                      ) : cand.skillMatchCount !== null &&
+                        cand.skillMatchCount > 0 ? (
                         <span className="shrink-0 rounded-full bg-[#f6ece4] px-2 py-0.5 text-[10px] font-extrabold text-[#da4e0c] dark:bg-[#35241b] dark:text-[#f2853b]">
                           {skillFilterCopy.badge(cand.skillMatchCount)}
                         </span>

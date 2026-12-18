@@ -175,9 +175,16 @@ export async function toggleCandidateLike(params: {
   const visibleCv = await db.cv.findFirst({
     where: {
       id: params.cvId,
-      isVisible: true,
       savedAt: { not: null },
       user: { status: "ACTIVE" },
+      OR: [
+        { isVisible: true },
+        {
+          applications: {
+            some: { vacancy: { companyId: params.companyId } },
+          },
+        },
+      ],
     },
     select: { id: true },
   });

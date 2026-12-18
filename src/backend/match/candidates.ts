@@ -251,6 +251,10 @@ export async function filterCandidates(
     `),
   ]);
 
+  const hasTerms = terms.length > 0;
+  const isRelevant = (row: CandidateRow) =>
+    !hasTerms || row.skillHits > 0 || row.matchedTerms.length > 0;
+
   let droppedWorkType = 0;
   let droppedLanguage = 0;
   let droppedLocation = 0;
@@ -268,6 +272,9 @@ export async function filterCandidates(
       skillHits: row.skillHits,
       matchedTerms: row.matchedTerms,
     };
+    if (!isRelevant(cleanRow)) {
+      continue;
+    }
     if (!row.workTypeMatches) {
       droppedWorkType++;
       softFallback.push(cleanRow);
@@ -282,8 +289,8 @@ export async function filterCandidates(
     }
   }
 
-  // Qat'iy filtrdan kam nomzod o'tsa, qolgan ochiq CV larni ham eng mos tartibda ko'rsatamiz
-  // (shunda bo'sh ro'yxat chiqib qolmaydi, lekin to'liq moslar doim birinchi turadi).
+  // Faqat talab ko'nikma yoki kalit so'zlariga mos kelgan nomzodlar qaytariladi
+  // (to'liq filtrdan o'tganlar birinchi, qolgan mos nomzodlar zaxira sifatida).
   const combined =
     passed.length >= MAX_CANDIDATES
       ? passed.slice(0, MAX_CANDIDATES)

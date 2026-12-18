@@ -196,6 +196,7 @@ function keywordResults(
         },
       };
     })
+    .filter(({ item }) => terms.length === 0 || item.baseScore > 0)
     .sort((a, b) => b.item.score - a.item.score || a.order - b.order);
 
   const strong = scored.filter(({ item }) => item.score >= 50);
@@ -377,7 +378,10 @@ function aiOutcome(state: State): MatchOutcome {
         ...displayInfo(row, isLocked, state.profilesMap.get(match.cvId)),
       };
     })
-    .filter((item): item is NonNullable<typeof item> => item !== null)
+    .filter(
+      (item): item is NonNullable<typeof item> =>
+        item !== null && item.baseScore >= 20,
+    )
     .sort((a, b) => b.score - a.score || a.cvId.localeCompare(b.cvId));
 
   const strong = scored.filter((item) => item.score >= 50);

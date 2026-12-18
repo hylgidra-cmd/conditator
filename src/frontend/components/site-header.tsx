@@ -9,16 +9,9 @@ import { AccountSwitcher } from "./auth/account-switcher";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileMenu } from "./mobile-menu";
 import { ActivePageBadge, NavLinks } from "./nav-links";
-import { ThemeToggle } from "./theme-toggle";
-
-const THEME_BUTTON = cn(
-  "border-line/90 text-text hover:border-primary/60 hover:bg-white inline-flex size-9 shrink-0 items-center justify-center rounded-full border bg-white/85 transition-colors dark:border-orange-400/28 dark:bg-white/10 dark:text-white dark:hover:border-orange-400/60 dark:hover:bg-white/15",
-  FOCUS_RING,
-);
 
 export async function SiteHeader() {
   const t = await getTranslations("Header");
-  const tTheme = await getTranslations("Theme");
   const user = await currentUser();
   const [unreadCount, accounts] = user
     ? await Promise.all([
@@ -62,14 +55,6 @@ export async function SiteHeader() {
       ]
     : [];
 
-  const themeToggle = (
-    <ThemeToggle
-      toDark={tTheme("toDark")}
-      toLight={tTheme("toLight")}
-      className={THEME_BUTTON}
-    />
-  );
-
   return (
     <header className="font-ui border-line/60 sticky top-0 z-40 w-full border-b bg-[#faf8f6]/92 backdrop-blur-xl dark:border-orange-500/16 dark:bg-[#0b0a0a]/88">
       <div className="relative flex h-16 w-full items-center gap-4 px-4 transition-all sm:px-8 lg:h-[74px] lg:px-14">
@@ -94,7 +79,6 @@ export async function SiteHeader() {
 
         <div className="ml-auto flex items-center gap-2 sm:gap-2.5 lg:ml-0">
           <LocaleSwitcher />
-          <span className="hidden sm:inline-flex">{themeToggle}</span>
           {user ? (
             <AccountSwitcher
               currentRole={user.role}
@@ -130,7 +114,6 @@ export async function SiteHeader() {
             closeLabel={t("menuClose")}
             footer={
               <>
-                <span className="sm:hidden">{themeToggle}</span>
                 {user ? (
                   <AccountSwitcher
                     currentRole={user.role}

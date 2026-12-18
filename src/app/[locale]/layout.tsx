@@ -4,7 +4,6 @@ import "@fontsource-variable/inter";
 import "../globals.css";
 
 import type { Metadata, Viewport } from "next";
-import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -22,7 +21,7 @@ import {
   SEO_KEYWORDS,
   buildAlternates,
 } from "@/backend/seo";
-import { THEME_COOKIE, THEME_INIT_SCRIPT, parseTheme } from "@/backend/theme";
+import { THEME_INIT_SCRIPT } from "@/backend/theme";
 import { type Locale, routing } from "@/i18n/routing";
 
 type Props = {
@@ -30,16 +29,15 @@ type Props = {
   params: Promise<{ locale: string }>;
 };
 
+export const dynamic = "force-dynamic";
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
 export const viewport: Viewport = {
-  colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf8f6" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0a0a" },
-  ],
+  colorScheme: "light",
+  themeColor: "#faf8f6",
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -124,15 +122,11 @@ export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  // Standart rejim Neo-Editorial Emerald ("light"); foydalanuvchi oʻzgartirsa cookie/localStorage ishlaydi.
-  const theme =
-    parseTheme((await cookies()).get(THEME_COOKIE)?.value) ?? "light";
 
   return (
-    // suppressHydrationWarning: <head> dagi skript data-theme ni React dan oldin oʻzgartirishi mumkin.
-    <html lang={locale} data-theme={theme} suppressHydrationWarning>
+    <html lang={locale} data-theme="light" suppressHydrationWarning>
       <head>
-        {/* Saqlangan rejim birinchi chizishdan oldin qoʻyiladi: miltillash yoʻq. */}
+        {/* Eski tungi rejim sozlamalarini tozalab, yorugʻ rejimni kafolatlaydi. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="flex min-h-screen flex-col overflow-x-clip font-sans antialiased">

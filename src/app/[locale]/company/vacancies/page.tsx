@@ -14,6 +14,7 @@ import { formatDate } from "@/backend/format-date";
 import { pageSchema } from "@/backend/vacancy/schema";
 import { listVacancies } from "@/backend/vacancy/service";
 import { db } from "@/backend/db";
+import { filterCandidates } from "@/backend/match/candidates";
 import { decisionCounts } from "@/backend/match/decision";
 
 const REVEAL_DELAYS = [0, 75, 150, 225] as const;
@@ -29,7 +30,7 @@ export default async function VacanciesPage({
   const page = pageSchema.parse((await searchParams).page);
   const { items, pageCount } = await listVacancies(company.id, page);
   const ids = items.map((item) => item.id);
-  const [counts, appRows, visibleCvCount] = await Promise.all([
+  const [counts, appRows, matchedCountsList] = await Promise.all([
     decisionCounts(ids),
     ids.length > 0
       ? db.vacancyApplication.groupBy({
@@ -38,15 +39,15 @@ export default async function VacanciesPage({
           _count: { _all: true },
         })
       : [],
-    db.cv.count({
-      where: {
-        isVisible: true,
-        savedAt: { not: null },
-        user: { status: "ACTIVE", role: "STUDENT" },
-      },
-    }),
+    Promise.all(
+      items.map(async (vacancy) => {
+        const { candidates } = await filterCandidates(vacancy);
+        return [vacancy.id, candidates.length] as const;
+      }),
+    ),
   ]);
   const appCounts = new Map(appRows.map((r) => [r.vacancyId, r._count._all]));
+  const matchedCounts = new Map(matchedCountsList);
 
   return (
     <div className="page-x font-ui max-w-4xl space-y-6 py-8 sm:py-12">
@@ -160,9 +161,9 @@ export default async function VacanciesPage({
                         className="bg-primary text-on-primary shadow-primary hover:bg-primary-hover inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold transition-all"
                       >
                         <span>{t("list.candidates")}</span>
-                        {visibleCvCount > 0 ? (
+                        {(matchedCounts.get(vacancy.id) ?? 0) > 0 ? (
                           <span className="rounded-full bg-white/20 px-1.5 py-0.2 text-[10px] font-black">
-                            {visibleCvCount}
+                            {matchedCounts.get(vacancy.id)}
                           </span>
                         ) : null}
                       </Link>

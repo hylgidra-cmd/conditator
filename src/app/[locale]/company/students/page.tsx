@@ -28,14 +28,26 @@ export async function generateMetadata(): Promise<Metadata> {
 
 function normalizeRegion(raw: string | null | undefined): string {
   if (!raw) return "";
-  const lower = raw.toLowerCase();
+  const lower = raw
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[‘’ʻʼ`´]/g, "'");
   if (lower.includes("toshkent") || lower.includes("tashkent"))
     return "Toshkent";
   if (lower.includes("samarqand") || lower.includes("samarkand"))
     return "Samarqand";
   if (lower.includes("buxoro") || lower.includes("bukhara")) return "Buxoro";
   if (lower.includes("andijon") || lower.includes("andijan")) return "Andijon";
-  if (lower.includes("nukus") || lower.includes("no'kis") || lower.includes("nukis") || lower.includes("qoraqalpoq"))
+  if (
+    lower.includes("nukus") ||
+    lower.includes("nokis") ||
+    lower.includes("no'kis") ||
+    lower.includes("nukis") ||
+    lower.includes("нукус") ||
+    lower.includes("qoraqalpoq") ||
+    lower.includes("qaraqalpaq")
+  )
     return "Nukus";
   if (lower.includes("farg")) return "Farg'ona";
   if (lower.includes("namangan")) return "Namangan";
@@ -188,6 +200,7 @@ export default async function CompanyStudentsPage({
               OR: [
                 { title: { contains: q.trim(), mode: "insensitive" } },
                 { location: { contains: q.trim(), mode: "insensitive" } },
+                { searchText: { contains: q.trim().toLowerCase(), mode: "insensitive" } },
                 { user: { fullName: { contains: q.trim(), mode: "insensitive" } } },
               ],
             }

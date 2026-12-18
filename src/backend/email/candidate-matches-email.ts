@@ -330,6 +330,7 @@ async function buildEmailCardsForVacancy(
   locale: SummaryLocale,
   options?: {
     onlyCvIds?: string[];
+    allowDirectOnlyCvIds?: boolean;
     onlyUpdatedSince?: Date;
     limit?: number;
   },
@@ -347,11 +348,16 @@ async function buildEmailCardsForVacancy(
     filtered = filtered.filter((row) => row.savedAt.getTime() >= cutoff);
   }
 
-  if (filtered.length === 0) return [];
-
   const picked = filtered.slice(0, limit);
-  const pickedIds = picked.map((r) => r.id);
   const rowMap = new Map(picked.map((r) => [r.id, r]));
+  const pickedIds =
+    picked.length > 0
+      ? picked.map((r) => r.id)
+      : options?.allowDirectOnlyCvIds && options.onlyCvIds?.length
+        ? options.onlyCvIds.slice(0, limit)
+        : [];
+
+  if (pickedIds.length === 0) return [];
 
   const [cvs, unlocked] = await Promise.all([
     db.cv.findMany({
@@ -390,7 +396,8 @@ async function buildEmailCardsForVacancy(
   for (const id of pickedIds) {
     const cv = cvMap.get(id);
     const row = rowMap.get(id);
-    if (!cv || !row) continue;
+    if (!cv) continue;
+    if (!row && !options?.allowDirectOnlyCvIds) continue;
 
     const parsed = cvDataSchema.safeParse(cv.data);
     const privacy = parsePrivacy(cv.privacy);
@@ -420,7 +427,9 @@ async function buildEmailCardsForVacancy(
       locale,
     });
 
-    const isStrongMatch = row.skillHits > 0 || row.matchedTerms.length > 0;
+    const isStrongMatch = row
+      ? row.skillHits > 0 || row.matchedTerms.length > 0
+      : true;
     const firstWorkType = cv.workTypes[0] ?? null;
     const badgeText = firstWorkType
       ? workLabels[firstWorkType]
@@ -758,6 +767,7 @@ export async function sendApplicationEmailToCompany(
   const locale = getLocaleKey(vacancy.company.user.locale);
   const cards = await buildEmailCardsForVacancy(vacancy, locale, {
     onlyCvIds: [cvId],
+    allowDirectOnlyCvIds: true,
     limit: 1,
   });
   if (cards.length === 0) return false;

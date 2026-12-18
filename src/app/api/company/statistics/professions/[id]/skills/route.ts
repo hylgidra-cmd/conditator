@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireRole } from "@/backend/auth/session";
 import { requireApprovedCompany } from "@/backend/company/access";
 import { route } from "@/backend/http/route";
 import {
@@ -16,7 +17,10 @@ function parseLocale(raw: string | null): SupportedLocale {
  */
 export const GET = route<{ params: Promise<{ id: string }> }>(
   async (request, context) => {
-    await requireApprovedCompany(request);
+    const user = await requireRole(request, "COMPANY", "ADMIN");
+    if (user.role === "COMPANY") {
+      await requireApprovedCompany(request);
+    }
     const { id } = await context.params;
     const locale = parseLocale(request.nextUrl.searchParams.get("locale"));
     const stats = await getCompanyProfessionSkillStats(id, locale);

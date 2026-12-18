@@ -193,15 +193,15 @@ export function CvWorkspace({
         onImportSuccess={({ cv, text }) => {
           const personal = {
             fullName: draft.data.fullName,
-            contact: {
-              email: draft.data.contact.email,
-              phone: draft.data.contact.phone,
-            },
+            contact: { ...draft.data.contact },
           };
           change(
             draftFromData(
               { ...cv, ...personal },
               {
+                title: draft.title,
+                templateId: draft.templateId,
+                privacy: draft.privacy,
                 language: draft.language,
                 workTypes: draft.workTypes,
                 sourceText: text,
@@ -385,16 +385,20 @@ export function CvWorkspace({
         onGenerated={({ cv, text, language }) => {
           setHandEdited(false);
           const personal = {
-            fullName: cv.fullName ?? draft.data.fullName,
+            fullName: cv.fullName || draft.data.fullName,
             contact: {
-              email: cv.contact.email ?? draft.data.contact.email,
-              phone: cv.contact.phone ?? draft.data.contact.phone,
+              ...cv.contact,
+              email: cv.contact.email || draft.data.contact.email,
+              phone: cv.contact.phone || draft.data.contact.phone,
             },
           };
           change(
             draftFromData(
               { ...cv, ...personal },
               {
+                title: draft.title,
+                templateId: draft.templateId,
+                privacy: draft.privacy,
                 language,
                 workTypes: draft.workTypes,
                 sourceText: text,

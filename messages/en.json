@@ -204,7 +204,7 @@
     "companySub": "Subscription",
     "companySubActive": "Active until {date}",
     "companySubInactive": "Inactive",
-    "studentsLink": "Students",
+    "studentsLink": "Candidators",
     "billingLink": "Billing",
     "chatLink": "Messages"
   },
@@ -2225,7 +2225,7 @@
     }
   },
   "CompanyTalentExplorer": {
-    "heroTitle": "Students & CVs",
+    "heroTitle": "Candidators & CVs",
     "heroSubtitle": "Find the right candidates for your team.",
     "searchPlaceholder": "Profession or skill",
     "searchBtn": "Search",

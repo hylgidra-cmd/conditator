@@ -34,7 +34,8 @@ export function parseCompanyFilters(
       ([key, value]) => value && key in companyFiltersSchema.shape,
     ),
   );
-  return companyFiltersSchema.parse(fields);
+  const parsed = companyFiltersSchema.safeParse(fields);
+  return parsed.success ? parsed.data : {};
 }
 
 export async function attachCompanyPersonality(

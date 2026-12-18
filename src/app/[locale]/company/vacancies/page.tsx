@@ -35,7 +35,10 @@ export default async function VacanciesPage({
     ids.length > 0
       ? db.vacancyApplication.groupBy({
           by: ["vacancyId"],
-          where: { vacancyId: { in: ids } },
+          where: {
+            vacancyId: { in: ids },
+            cv: { savedAt: { not: null }, user: { status: "ACTIVE" } },
+          },
           _count: { _all: true },
         })
       : [],

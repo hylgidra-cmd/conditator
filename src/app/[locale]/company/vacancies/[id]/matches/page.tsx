@@ -9,6 +9,7 @@ import { FormAlert } from "@/frontend/components/ui/form";
 import { Link } from "@/i18n/navigation";
 import { companyAccess } from "@/backend/company/access";
 import { requireCompanyPage } from "@/backend/company/page";
+import { parsePrivacy, sanitizeCvData } from "@/backend/cv/privacy";
 import { cvDataSchema } from "@/backend/cv/schema";
 import { buildCandidateSummary } from "@/backend/cv/summary";
 import { db } from "@/backend/db";
@@ -238,52 +239,49 @@ export default async function MatchesPage({
           db.vacancyApplication.findMany({
             where: {
               vacancyId: vacancy.id,
-              ...(hasProfileFilter || filters.language
-                ? {
-                    cv: {
-                      user: {
-                        ...(hasProfileFilter
-                          ? {
-                              readinessProfiles: {
-                                some: {
-                                  ...(filters.professionId
-                                    ? { professionId: filters.professionId }
-                                    : {}),
-                                  ...(filters.personalityGroup
-                                    ? {
-                                        personalityGroup:
-                                          filters.personalityGroup,
-                                      }
-                                    : {}),
-                                  ...(filters.typeCode
-                                    ? { typeCode: filters.typeCode }
-                                    : {}),
-                                  ...(filters.languageBand
-                                    ? { languageBand: filters.languageBand }
-                                    : {}),
-                                  ...(filters.experienceBand
-                                    ? { experienceBand: filters.experienceBand }
-                                    : {}),
-                                },
-                              },
-                            }
-                          : {}),
-                        ...(filters.language
-                          ? {
-                              userLanguages: {
-                                some: {
-                                  language: {
-                                    contains: filters.language.toLowerCase(),
-                                    mode: "insensitive" as const,
-                                  },
-                                },
-                              },
-                            }
-                          : {}),
-                      },
-                    },
-                  }
-                : {}),
+              cv: {
+                savedAt: { not: null },
+                user: {
+                  status: "ACTIVE",
+                  ...(hasProfileFilter
+                    ? {
+                        readinessProfiles: {
+                          some: {
+                            ...(filters.professionId
+                              ? { professionId: filters.professionId }
+                              : {}),
+                            ...(filters.personalityGroup
+                              ? {
+                                  personalityGroup: filters.personalityGroup,
+                                }
+                              : {}),
+                            ...(filters.typeCode
+                              ? { typeCode: filters.typeCode }
+                              : {}),
+                            ...(filters.languageBand
+                              ? { languageBand: filters.languageBand }
+                              : {}),
+                            ...(filters.experienceBand
+                              ? { experienceBand: filters.experienceBand }
+                              : {}),
+                          },
+                        },
+                      }
+                    : {}),
+                  ...(filters.language
+                    ? {
+                        userLanguages: {
+                          some: {
+                            language: {
+                              contains: filters.language.toLowerCase(),
+                              mode: "insensitive" as const,
+                            },
+                          },
+                        },
+                      }
+                    : {}),
+                },
+              },
             },
             select: {
               id: true,
@@ -293,6 +291,7 @@ export default async function MatchesPage({
               cv: {
                 select: {
                   id: true,
+                  privacy: true,
                   title: true,
                   savedAt: true,
                   skills: true,
@@ -341,8 +340,13 @@ export default async function MatchesPage({
         ? PERSONALITY_TYPE_CATALOG.find((item) => item.code === code)
         : null;
       const parsedCv = cvDataSchema.safeParse(app.cv.data);
+      const privacy = parsePrivacy(app.cv.privacy);
+      const isUnlocked = Boolean(initial?.isVacancyUnlocked);
+      const safeCv = parsedCv.success
+        ? sanitizeCvData(parsedCv.data, { privacy, isLocked: !isUnlocked })
+        : null;
       const summary = buildCandidateSummary({
-        data: parsedCv.success ? parsedCv.data : null,
+        data: safeCv,
         title: app.cv.title,
         skills: app.cv.skills,
         languages: app.cv.languages,
@@ -351,9 +355,9 @@ export default async function MatchesPage({
         locale: langKey,
       });
       const candidateName =
-        (parsedCv.success ? parsedCv.data.fullName : null) ||
-        app.cv.user.fullName ||
-        app.cv.title;
+        isUnlocked && !privacy.hideName
+          ? safeCv?.fullName || app.cv.user.fullName || app.cv.title
+          : safeCv?.fullName || app.cv.title;
       return {
         ...app,
         candidateName,
@@ -414,7 +418,7 @@ export default async function MatchesPage({
                 : "text-subtle hover:text-text"
             }`}
           >
-            {t("tabs.applications", { count: applications.length })}
+            {t("tabs.applications", { count: enrichedApplications.length })}
           </Link>
         </div>
       </Reveal>
@@ -595,6 +599,7 @@ export default async function MatchesPage({
                 vacancyId={vacancy.id}
                 initial={initial}
                 filters={filters}
+                onlyPersonalityMatch={onlyPersonalityMatch}
               />
             ) : (
               <FormAlert>

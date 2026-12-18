@@ -439,8 +439,11 @@ export default async function AccountPage() {
           senderName: supportName,
           initials: "CS",
           subject: tStudent("messagesCard.supportSubject"),
-          snippet: lastSupportMsg.text.replace(/^\[IMG:[^\]]+\]\s*/, "").trim() ||
-            tStudent("messagesCard.attachment"),
+          snippet:
+            lastSupportMsg.text
+              .replace(/\[(?:IMG|SUPPORT_IMAGE|PAYMENT_RECEIPT):[^\]]+\]\s*/g, "")
+              .trim()
+              .slice(0, 140) || tStudent("messagesCard.attachment"),
           timeLabel: formatMessageTime(
             lastSupportMsg.createdAt,
             now,
@@ -747,18 +750,20 @@ export default async function AccountPage() {
       )?.stage;
 
       let stageBadge: EmployerApplicantRow["stageBadge"] = "NEW";
-      if (matchedStage === "INTERVIEW" || app.status === "INTERESTED") {
-        stageBadge = "INTERVIEW";
-      } else if (matchedStage === "ACCEPTED" || app.status === "ACCEPTED") {
+      if (matchedStage === "ACCEPTED" || app.status === "ACCEPTED") {
         stageBadge = "ACCEPTED";
       } else if (matchedStage === "REJECTED" || app.status === "REJECTED") {
         stageBadge = "REJECTED";
+      } else if (matchedStage === "INTERVIEW") {
+        stageBadge = "INTERVIEW";
       } else if (
         matchedStage === "REVIEWING" ||
         matchedStage === "LIKED" ||
         app.status === "VIEWED"
       ) {
         stageBadge = "IN_REVIEW";
+      } else if (app.status === "INTERESTED") {
+        stageBadge = "INTERVIEW";
       }
 
       const rawSkills =
@@ -850,8 +855,10 @@ export default async function AccountPage() {
           initials: "CN",
           subject: tEmployer("messagesCard.supportSubject"),
           snippet:
-            lastSupport.text.replace(/^\[IMG:[^\]]+\]\s*/, "").trim() ||
-            tEmployer("messagesCard.attachment"),
+            lastSupport.text
+              .replace(/\[(?:IMG|SUPPORT_IMAGE|PAYMENT_RECEIPT):[^\]]+\]\s*/g, "")
+              .trim()
+              .slice(0, 140) || tEmployer("messagesCard.attachment"),
           timeLabel: formatMessageTime(
             lastSupport.createdAt,
             now,
@@ -878,7 +885,7 @@ export default async function AccountPage() {
       txDetails?.planName?.trim() || tEmployer("subscriptionCard.defaultPlan");
 
     return (
-      <ClientMessages namespaces={["StudentAccount", "EmployerAccount"]}>
+      <ClientMessages namespaces={["StudentAccount", "EmployerAccount", "Company"]}>
         <EmployerAccountDashboard
           accountEmail={employerUser.email}
           initialCompany={{

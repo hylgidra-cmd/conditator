@@ -22,7 +22,7 @@ export async function setDecision(
   decision: MatchDecision,
 ) {
   const vacancy = await getOwnVacancy(companyId, vacancyId);
-  if (!(await loadVisibleCvDocument(cvId)))
+  if (!(await loadVisibleCvDocument(cvId, { appliedCompanyId: companyId })))
     throw new ApiError(404, "NOT_FOUND");
   const match = await db.match.upsert({
     where: { vacancyId_cvId: { vacancyId: vacancy.id, cvId } },
@@ -63,9 +63,12 @@ export async function decisionCounts(
       vacancyId: { in: vacancyIds },
       decision: { not: "NONE" },
       cv: {
-        isVisible: true,
         savedAt: { not: null },
         user: { status: "ACTIVE" },
+        OR: [
+          { isVisible: true },
+          { applications: { some: { vacancyId: { in: vacancyIds } } } },
+        ],
       },
     },
     _count: { _all: true },
@@ -98,9 +101,12 @@ export async function listDecided(
       vacancyId,
       decision: { not: "NONE" },
       cv: {
-        isVisible: true,
         savedAt: { not: null },
         user: { status: "ACTIVE" },
+        OR: [
+          { isVisible: true },
+          { applications: { some: { vacancyId } } },
+        ],
       },
     },
     orderBy: [{ decision: "asc" }, { updatedAt: "desc" }],

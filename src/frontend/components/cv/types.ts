@@ -133,13 +133,10 @@ export function dataFromDraft(draft: CvDraft): CvData {
     .map((item) => item.trim())
     .filter(Boolean);
 
-  const certificates =
-    draft.data.certificates && draft.data.certificates.length > 0
-      ? draft.data.certificates
-      : draft.certificatesText
-          .split("\n")
-          .map((item) => item.trim())
-          .filter(Boolean);
+  const certificates = draft.certificatesText
+    .split("\n")
+    .map((item) => item.trim())
+    .filter(Boolean);
 
   return {
     ...draft.data,

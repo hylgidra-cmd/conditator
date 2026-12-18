@@ -204,7 +204,7 @@
     "companySub": "Подписка",
     "companySubActive": "Активна до {date}",
     "companySubInactive": "Не активна",
-    "studentsLink": "Студенты",
+    "studentsLink": "Кандидаты",
     "billingLink": "Оплата",
     "chatLink": "Сообщения"
   },
@@ -2225,7 +2225,7 @@
     }
   },
   "CompanyTalentExplorer": {
-    "heroTitle": "Студенты и резюме",
+    "heroTitle": "Кандидаты и резюме",
     "heroSubtitle": "Найдите подходящих кандидатов для вашей команды.",
     "searchPlaceholder": "Профессия или навык",
     "searchBtn": "Найти",

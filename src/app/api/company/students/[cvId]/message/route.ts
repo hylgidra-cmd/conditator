@@ -38,9 +38,16 @@ export const POST = route<{ params: Promise<{ cvId: string }> }>(
       db.cv.findFirst({
         where: {
           id: cvId,
-          isVisible: true,
           savedAt: { not: null },
           user: { status: "ACTIVE" },
+          OR: [
+            { isVisible: true },
+            {
+              applications: {
+                some: { vacancy: { companyId: company.id } },
+              },
+            },
+          ],
         },
         select: { id: true, userId: true },
       }),

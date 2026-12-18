@@ -204,7 +204,7 @@
     "companySub": "Jazılıw",
     "companySubActive": "{date} shekem aktiv",
     "companySubInactive": "Aktiv emes",
-    "studentsLink": "Studentler",
+    "studentsLink": "Candidatorlar",
     "billingLink": "Tólemler",
     "chatLink": "Xabarlar"
   },
@@ -379,7 +379,7 @@
       "hobbyPlaceholder": "Qızıǵıwshılıǵıńız (mısalı, Shaxmat)...",
       "socialLinksTitle": "Sociallıq tarmaqlar hám baylanıslar",
       "photoUrlPlaceholder": "Súwret URL (https://...)",
-      "fullscreenPreview": "To'lıq kólemde kóriw",
+      "fullscreenPreview": "Tolıq kólemde kóriw",
       "close": "Jabıw"
     },
     "generator": {
@@ -1337,7 +1337,7 @@
       "statHired": "Arza tapsırǵannan soń jumısqa kirgenler",
       "joinTitle": "Ózbekstannıń qábiletliler ekosistemasına qosılıń",
       "joinSubtitle": "Akkaunt jaratıń hám karyerańızda keyingi qádemdi taslań.",
-      "joinStudent": "Men talabaman",
+      "joinStudent": "Men studentpen",
       "joinEmployer": "Men jumıs beriwshimen"
     },
     "vacanciesSection": {
@@ -2225,7 +2225,7 @@
     }
   },
   "CompanyTalentExplorer": {
-    "heroTitle": "Studentler hám CVlar",
+    "heroTitle": "Candidatorlar hám CVlar",
     "heroSubtitle": "Komandańızǵa sáykes talabanlardı tabıń.",
     "searchPlaceholder": "Kásip yamasa kónlikpe",
     "searchBtn": "Izlew",
@@ -2253,7 +2253,7 @@
       "REMOTE": "Aralıqtan",
       "INTERNSHIP": "Ámeliyat"
     },
-    "selectedStudentsTitle": "Tańlanǵan studentler ({count})",
+    "selectedStudentsTitle": "Tańlanǵan candidatorlar ({count})",
     "savedOnlyAria": "Tek saqlanǵan talabanlar",
     "listSearchPlaceholder": "Dizim ishinen izlew...",
     "emptyListTitle": "Sáykes talabanlar tabılmadı",

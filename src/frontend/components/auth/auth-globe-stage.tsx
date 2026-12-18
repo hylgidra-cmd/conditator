@@ -215,13 +215,6 @@ export function AuthBackgroundRibbons() {
         className={styles.studioBgLight}
         draggable={false}
       />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/auth/auth-bg-dark.webp"
-        alt=""
-        className={styles.studioBgDark}
-        draggable={false}
-      />
     </div>
   );
 }

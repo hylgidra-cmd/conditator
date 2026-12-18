@@ -204,7 +204,7 @@
     "companySub": "Obuna",
     "companySubActive": "{date} gacha faol",
     "companySubInactive": "Faol emas",
-    "studentsLink": "Talabalar",
+    "studentsLink": "Candidatorlar",
     "billingLink": "Toʻlovlar",
     "chatLink": "Xabarlar"
   },
@@ -2225,7 +2225,7 @@
     }
   },
   "CompanyTalentExplorer": {
-    "heroTitle": "Talabalar va CVlar",
+    "heroTitle": "Candidatorlar va CVlar",
     "heroSubtitle": "Jamoangizga mos nomzodlarni toping.",
     "searchPlaceholder": "Kasb yoki koʻnikma",
     "searchBtn": "Qidirish",
@@ -2253,7 +2253,7 @@
       "REMOTE": "Masofaviy",
       "INTERNSHIP": "Amaliyot"
     },
-    "selectedStudentsTitle": "Tanlangan talabalar ({count})",
+    "selectedStudentsTitle": "Tanlangan candidatorlar ({count})",
     "savedOnlyAria": "Faqat saqlangan nomzodlar",
     "listSearchPlaceholder": "Roʻyxat ichidan qidirish...",
     "emptyListTitle": "Mos nomzodlar topilmadi",

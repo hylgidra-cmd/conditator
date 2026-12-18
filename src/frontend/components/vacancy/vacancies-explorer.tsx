@@ -462,7 +462,20 @@ export function VacanciesExplorer({
     setSubmittingApply(false);
 
     if (!res.ok) {
-      setApplyError(t(`applyErrors.${res.error}` as "applyErrors.DEFAULT") || t("applyErrors.DEFAULT"));
+      const KNOWN_APPLY_ERRORS = new Set([
+        "ALREADY_APPLIED",
+        "CV_NOT_FOUND",
+        "CV_NOT_SAVED",
+        "CV_PAYMENT_REQUIRED",
+        "APPLY_PASS_REQUIRED",
+        "VACANCY_NOT_FOUND",
+        "VACANCY_EXPIRED",
+      ]);
+      setApplyError(
+        KNOWN_APPLY_ERRORS.has(res.error)
+          ? t(`applyErrors.${res.error}` as "applyErrors.DEFAULT")
+          : t("applyErrors.DEFAULT"),
+      );
       return;
     }
 

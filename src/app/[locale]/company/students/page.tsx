@@ -33,12 +33,12 @@ function normalizeRegion(raw: string | null | undefined): string {
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[‘’ʻʼ`´]/g, "'");
-  if (lower.includes("toshkent") || lower.includes("tashkent"))
+  if (lower.includes("toshkent") || lower.includes("tashkent") || lower.includes("ташкент"))
     return "Toshkent";
-  if (lower.includes("samarqand") || lower.includes("samarkand"))
+  if (lower.includes("samarqand") || lower.includes("samarkand") || lower.includes("самарканд"))
     return "Samarqand";
-  if (lower.includes("buxoro") || lower.includes("bukhara")) return "Buxoro";
-  if (lower.includes("andijon") || lower.includes("andijan")) return "Andijon";
+  if (lower.includes("buxoro") || lower.includes("bukhara") || lower.includes("бухара")) return "Buxoro";
+  if (lower.includes("andijon") || lower.includes("andijan") || lower.includes("андижан")) return "Andijon";
   if (
     lower.includes("nukus") ||
     lower.includes("nokis") ||
@@ -49,12 +49,12 @@ function normalizeRegion(raw: string | null | undefined): string {
     lower.includes("qaraqalpaq")
   )
     return "Nukus";
-  if (lower.includes("farg")) return "Farg'ona";
-  if (lower.includes("namangan")) return "Namangan";
-  if (lower.includes("xorazm") || lower.includes("urganch")) return "Xorazm";
-  if (lower.includes("qashqadaryo") || lower.includes("qarshi"))
+  if (lower.includes("farg") || lower.includes("fergana") || lower.includes("ферган")) return "Farg'ona";
+  if (lower.includes("namangan") || lower.includes("наманган")) return "Namangan";
+  if (lower.includes("xorazm") || lower.includes("khorezm") || lower.includes("urganch") || lower.includes("urgench") || lower.includes("хорезм") || lower.includes("ургенч")) return "Xorazm";
+  if (lower.includes("qashqadaryo") || lower.includes("qarshi") || lower.includes("karshi") || lower.includes("карши"))
     return "Qashqadaryo";
-  if (lower.includes("navoiy")) return "Navoiy";
+  if (lower.includes("navoiy") || lower.includes("navoi") || lower.includes("навои")) return "Navoiy";
   return raw.split(",")[0]?.trim() || "";
 }
 
@@ -93,7 +93,6 @@ function detectDirections(haystack: string): DirectionKey[] {
     dirs.push("finance");
   }
 
-  if (dirs.length === 0) dirs.push("dev");
   return dirs;
 }
 
@@ -195,24 +194,43 @@ export default async function CompanyStudentsPage({
       where: {
         isVisible: true,
         savedAt: { not: null },
-        ...(q?.trim()
-          ? {
-              OR: [
-                { title: { contains: q.trim(), mode: "insensitive" } },
-                { location: { contains: q.trim(), mode: "insensitive" } },
-                { searchText: { contains: q.trim().toLowerCase(), mode: "insensitive" } },
-                { user: { fullName: { contains: q.trim(), mode: "insensitive" } } },
-              ],
-            }
-          : {}),
-        ...(location?.trim()
-          ? {
-              OR: [
-                { location: { contains: location.trim(), mode: "insensitive" } },
-                { user: { city: { contains: location.trim(), mode: "insensitive" } } },
-              ],
-            }
-          : {}),
+        AND: [
+          ...(q?.trim()
+            ? [
+                {
+                  OR: [
+                    { title: { contains: q.trim(), mode: "insensitive" as const } },
+                    { location: { contains: q.trim(), mode: "insensitive" as const } },
+                    {
+                      searchText: {
+                        contains: q.trim().toLowerCase(),
+                        mode: "insensitive" as const,
+                      },
+                    },
+                    {
+                      user: {
+                        fullName: { contains: q.trim(), mode: "insensitive" as const },
+                      },
+                    },
+                  ],
+                },
+              ]
+            : []),
+          ...(location?.trim()
+            ? [
+                {
+                  OR: [
+                    { location: { contains: location.trim(), mode: "insensitive" as const } },
+                    {
+                      user: {
+                        city: { contains: location.trim(), mode: "insensitive" as const },
+                      },
+                    },
+                  ],
+                },
+              ]
+            : []),
+        ],
         user: {
           status: "ACTIVE",
           ...(hasReadinessFilter
@@ -424,8 +442,7 @@ export default async function CompanyStudentsPage({
         about: candidateSummary,
         location: displayLocation,
         regionKey: normalizeRegion(displayLocation),
-        workTypes:
-          cv.workTypes.length > 0 ? cv.workTypes : ["FULL_TIME" as const],
+        workTypes: cv.workTypes,
         skills: mergedSkills,
         languages: langList,
         education: educationList,

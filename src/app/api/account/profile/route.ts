@@ -25,7 +25,7 @@ const profilePatchSchema = z.object({
   avatarUrl: z
     .string()
     .trim()
-    .max(260_000, { error: "FILE_TOO_LARGE" })
+    .max(550_000, { error: "FILE_TOO_LARGE" })
     .nullable()
     .optional()
     .refine((v) => !v || isValidImageDataUrl(v), {
@@ -41,7 +41,7 @@ export const PATCH = route(async (request) => {
     windowMs: 10 * 60_000,
   });
 
-  const input = await parseJson(request, profilePatchSchema, 400_000);
+  const input = await parseJson(request, profilePatchSchema, 650_000);
 
   const userData: Prisma.UserUpdateInput = {};
   if (input.fullName !== undefined) userData.fullName = input.fullName;

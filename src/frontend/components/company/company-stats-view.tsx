@@ -69,7 +69,7 @@ const copy = {
     loading: "Yuklanmoqda...",
     privacyNote:
       "Faqat umumiy sonlar ko'rsatiladi (ism va kontaktlar yo'q). Raqamni bossangiz, mos talabalar ro'yxati ochiladi.",
-    studentsLink: "Talabalar ro'yxati",
+    studentsLink: "Candidatorlar ro'yxati",
   },
   kk: {
     title: "Kásip hám kónlikpeler statistikası",
@@ -95,7 +95,7 @@ const copy = {
     loading: "Júklenbekte...",
     privacyNote:
       "Tek ulıwma sanlar kórsetiledi (at hám baylanıslar joq). Sandı bassańız, sáykes studentler dizimi ashıladı.",
-    studentsLink: "Studentler dizimi",
+    studentsLink: "Candidatorlar dizimi",
   },
   ru: {
     title: "Статистика профессий и навыков",
@@ -121,7 +121,7 @@ const copy = {
     loading: "Загрузка...",
     privacyNote:
       "Показываются только числа без имён и контактов. Нажмите на число, чтобы перейти к списку студентов.",
-    studentsLink: "Список студентов",
+    studentsLink: "Список кандидатов",
   },
   en: {
     title: "Professions & Skills Statistics",
@@ -147,7 +147,7 @@ const copy = {
     loading: "Loading...",
     privacyNote:
       "Only aggregate counts are shown (no names or contacts). Click any count to open the filtered student list.",
-    studentsLink: "Student directory",
+    studentsLink: "Candidator directory",
   },
 } as const;
 

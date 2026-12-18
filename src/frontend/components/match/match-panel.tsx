@@ -82,10 +82,12 @@ export function MatchPanel({
   vacancyId,
   initial,
   filters,
+  onlyPersonalityMatch = false,
 }: {
   vacancyId: string;
   initial: MatchOutcome;
   filters?: CandidateReadinessFilter;
+  onlyPersonalityMatch?: boolean;
 }) {
   const t = useTranslations("Matches");
   const locale = useLocale();
@@ -105,7 +107,7 @@ export function MatchPanel({
     setError(undefined);
     const result = await postJson<MatchOutcome>(
       `/api/vacancies/${vacancyId}/match`,
-      { locale, filters },
+      { locale, filters, onlyPersonalityMatch },
     );
     setRunning(false);
     if (result.ok) setOutcome(result.data);

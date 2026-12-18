@@ -55,6 +55,7 @@ export async function refreshCompanyStatsSnapshot(): Promise<SnapshotPayload> {
         },
       }),
       db.readinessProfile.findMany({
+        where: { user: { role: "STUDENT", status: "ACTIVE" } },
         select: {
           userId: true,
           professionId: true,
@@ -133,7 +134,8 @@ export async function refreshCompanyStatsSnapshot(): Promise<SnapshotPayload> {
   }
 
   for (const rp of readinessRows) {
-    const row = ensureUser(rp.userId);
+    const row = byUser.get(rp.userId);
+    if (!row) continue;
     if (!row.experienceBand) row.experienceBand = rp.experienceBand;
     if (!row.personalityGroup) row.personalityGroup = rp.personalityGroup;
     if (!row.typeCode) row.typeCode = rp.typeCode;

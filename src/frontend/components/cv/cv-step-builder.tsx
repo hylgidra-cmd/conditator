@@ -9,7 +9,7 @@ import type {
 import { CvDocument } from "@/frontend/components/cv-document/cv-document";
 import { postJson } from "@/backend/client/api";
 import type { WorkType } from "@prisma/client";
-import type { CvDraft, CvTemplateId } from "./types";
+import { dataFromDraft, type CvDraft, type CvTemplateId } from "./types";
 import { getSuggestedSkillsForTitle } from "./profession-skills";
 import {
   CV_TEMPLATE_CATEGORIES,
@@ -501,6 +501,7 @@ export function CvStepBuilder({
   }
 
   const data = draft.data;
+  const previewData = dataFromDraft(draft);
 
   // Split full name into first and last without eating trailing spaces in lastName
   const rawFullName = data.fullName || "";
@@ -2636,7 +2637,7 @@ export function CvStepBuilder({
                   >
                     <CvDocument
                       cv={{
-                        data,
+                        data: previewData,
                         language: draft.language as CvDocumentLanguage,
                         workTypes: draft.workTypes as WorkType[],
                         templateId: draft.templateId,
@@ -2743,7 +2744,7 @@ export function CvStepBuilder({
               >
                 <CvDocument
                   cv={{
-                    data,
+                    data: previewData,
                     language: draft.language as CvDocumentLanguage,
                     workTypes: draft.workTypes as WorkType[],
                     templateId: draft.templateId,

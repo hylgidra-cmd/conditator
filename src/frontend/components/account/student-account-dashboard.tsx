@@ -954,26 +954,49 @@ export function StudentAccountDashboard({
                             </svg>
                           </Link>
 
-                          <a
-                            href={`/api/cv/me/pdf?cvId=${encodeURIComponent(cvInfo.id)}`}
-                            aria-label={t("cvCard.downloadPdf")}
-                            className="inline-flex size-9 items-center justify-center rounded-xl border border-[#e9ddd5] bg-white text-[#494440] transition hover:border-[#d8530e] hover:text-[#d8520e] dark:border-[#d8500e] dark:bg-[#15110f] dark:text-[#e1cdbf] dark:hover:border-[#f28237]"
-                          >
-                            <svg
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
+                          {cvInfo.hasSavedCv && initialPrivacy.isPaidCv ? (
+                            <a
+                              href={`/api/cv/me/pdf?cvId=${encodeURIComponent(cvInfo.id)}`}
+                              aria-label={t("cvCard.downloadPdf")}
+                              className="inline-flex size-9 items-center justify-center rounded-xl border border-[#e9ddd5] bg-white text-[#494440] transition hover:border-[#d8530e] hover:text-[#d8520e]"
                             >
-                              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                              <polyline points="7 10 12 15 17 10" />
-                              <line x1="12" x2="12" y1="15" y2="3" />
-                            </svg>
-                          </a>
+                              <svg
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              >
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" x2="12" y1="15" y2="3" />
+                              </svg>
+                            </a>
+                          ) : (
+                            <Link
+                              href="/student/cv"
+                              aria-label={t("cvCard.downloadPdf")}
+                              className="inline-flex size-9 items-center justify-center rounded-xl border border-[#e9ddd5] bg-white text-[#494440] transition hover:border-[#d8530e] hover:text-[#d8520e]"
+                            >
+                              <svg
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              >
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" x2="12" y1="15" y2="3" />
+                              </svg>
+                            </Link>
+                          )}
                         </div>
                       ) : null}
                     </div>

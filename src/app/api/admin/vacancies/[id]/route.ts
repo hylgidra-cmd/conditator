@@ -10,7 +10,7 @@ import { ApiError, parseJson } from "@/backend/http/errors";
 import { route } from "@/backend/http/route";
 
 const patchSchema = z.object({
-  status: z.enum(["ACTIVE", "CLOSED", "CANCELLED"]),
+  status: z.enum(["ACTIVE", "PAUSED", "CLOSED", "CANCELLED"]),
 });
 
 type Context = { params: Promise<{ id: string }> };

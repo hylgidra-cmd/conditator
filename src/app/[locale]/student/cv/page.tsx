@@ -133,7 +133,7 @@ export default async function StudentCvPage({
             id: cv?.id,
             savedAt: cv?.savedAt?.toISOString() ?? null,
             isVisible: cv?.isVisible ?? false,
-            isPaid: cv?.isPaid ?? false,
+            isPaid: true,
           }}
           labelsMap={allLabels}
           allCvs={allCvs}

@@ -831,7 +831,8 @@
       "statuses": {
         "ACTIVE": "Aktiv",
         "CLOSED": "Jabılǵan",
-        "CANCELLED": "Biykar etilgen"
+        "CANCELLED": "Biykar etilgen",
+        "PAUSED": "Toqtatılǵan"
       }
     },
     "complaints": {

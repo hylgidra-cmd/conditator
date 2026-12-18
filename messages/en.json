@@ -831,7 +831,8 @@
       "statuses": {
         "ACTIVE": "Active",
         "CLOSED": "Closed",
-        "CANCELLED": "Cancelled"
+        "CANCELLED": "Cancelled",
+        "PAUSED": "Paused"
       }
     },
     "complaints": {

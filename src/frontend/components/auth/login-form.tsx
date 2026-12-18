@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 import { FormAlert, useErrorText } from "@/frontend/components/ui/form";
 import { Link, useRouter } from "@/i18n/navigation";
-import { getJson, postJson } from "@/backend/client/api";
+import { postJson } from "@/backend/client/api";
 
 function safeNextTarget(raw?: string): string | null {
   if (!raw) return null;
@@ -51,17 +51,12 @@ export function LoginForm({
       return;
     }
 
-    let target = role === "ADMIN" ? "/admin" : "/account";
-
-    if (role === "STUDENT") {
-      const statusRes = await getJson<{ testComplete: boolean }>(
-        "/api/onboarding/status",
-      );
-      target =
-        statusRes.ok && !statusRes.data.testComplete
-          ? "/student/personality"
-          : "/student/cv";
-    }
+    const target =
+      role === "ADMIN"
+        ? "/admin"
+        : role === "STUDENT"
+          ? "/student/cv"
+          : "/account";
 
     setPending(false);
     router.replace(target);

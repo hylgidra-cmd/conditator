@@ -322,7 +322,7 @@ export function HrVacanciesBoard({
                         {c.btnActivate}
                       </button>
                     )}
-                    {row.status !== "CLOSED" ? (
+                    {row.status !== "CLOSED" && row.status !== "CANCELLED" ? (
                       <button
                         type="button"
                         disabled={busyId === row.id}

@@ -831,7 +831,8 @@
       "statuses": {
         "ACTIVE": "Faol",
         "CLOSED": "Yopilgan",
-        "CANCELLED": "Bekor qilingan"
+        "CANCELLED": "Bekor qilingan",
+        "PAUSED": "To'xtatilgan"
       }
     },
     "complaints": {

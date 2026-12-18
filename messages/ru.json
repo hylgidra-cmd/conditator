@@ -831,7 +831,8 @@
       "statuses": {
         "ACTIVE": "Активна",
         "CLOSED": "Закрыта",
-        "CANCELLED": "Отменена"
+        "CANCELLED": "Отменена",
+        "PAUSED": "Приостановлена"
       }
     },
     "complaints": {

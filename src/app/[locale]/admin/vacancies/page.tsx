@@ -11,6 +11,7 @@ const PAGE_SIZE = 50;
 
 const STATUS_BADGE: Record<string, string> = {
   ACTIVE: "bg-success-soft text-success border border-emerald-500/30",
+  PAUSED: "bg-amber-50 text-amber-700 border border-amber-300/60",
   CLOSED: "bg-primary-soft text-primary-text border border-primary/30",
   CANCELLED: "bg-danger-soft text-danger border border-red-500/30",
 };

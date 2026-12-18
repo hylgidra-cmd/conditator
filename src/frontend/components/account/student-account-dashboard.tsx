@@ -204,7 +204,7 @@ export function StudentAccountDashboard({
     initialSavedVacancies,
   );
   const [removingBookmarkId, setRemovingBookmarkId] = useState<string | null>(null);
-  const [pendingPass, setPendingPass] = useState(applyPass.pendingPayment);
+  const [, setPendingPass] = useState(applyPass.pendingPayment);
   const [activeModal, setActiveModal] = useState<ActiveModalType>(null);
   const [signingOut, setSigningOut] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);

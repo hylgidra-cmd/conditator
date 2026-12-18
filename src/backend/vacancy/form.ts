@@ -18,9 +18,16 @@ export function formValuesFrom(vacancy: VacancyView): VacancyFormValues {
       vacancy.salaryFrom === null ? "" : String(vacancy.salaryFrom),
     salaryTo: vacancy.salaryTo === null ? "" : String(vacancy.salaryTo),
     currency: vacancy.currency === "USD" ? "USD" : "UZS",
-    status: vacancy.status === "CLOSED" ? "CLOSED" : "ACTIVE",
+    status:
+      vacancy.status === "CLOSED"
+        ? "CLOSED"
+        : vacancy.status === "PAUSED"
+          ? "PAUSED"
+          : "ACTIVE",
     professionId: vacancy.professionId ?? null,
     wantedTypes: vacancy.wantedTypes ?? [],
     wantedGroups: vacancy.wantedGroups ?? [],
+    candidatesNeeded: vacancy.candidatesNeeded ?? 5,
+    minMatchPct: vacancy.minMatchPct ?? 50,
   };
 }

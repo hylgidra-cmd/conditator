@@ -564,20 +564,24 @@ export default async function AccountPage() {
     const langKey: SkillTestLocale =
       locale === "kk" || locale === "ru" || locale === "en" ? locale : "uz";
 
-    const [activeVacancies, totalAppsCount, pilotUntilRaw] = await Promise.all([
-      db.vacancy.findMany({
-        where: { companyId: company.id, status: "ACTIVE" },
-        orderBy: { createdAt: "desc" },
-        take: 10,
-      }),
-      db.vacancyApplication.count({
-        where: {
-          vacancy: { companyId: company.id },
-          cv: { savedAt: { not: null }, user: { status: "ACTIVE" } },
-        },
-      }),
-      getFreePilotUntil(),
-    ]);
+    const [activeVacancies, activeVacanciesCount, totalAppsCount, pilotUntilRaw] =
+      await Promise.all([
+        db.vacancy.findMany({
+          where: { companyId: company.id, status: "ACTIVE" },
+          orderBy: { createdAt: "desc" },
+          take: 10,
+        }),
+        db.vacancy.count({
+          where: { companyId: company.id, status: "ACTIVE" },
+        }),
+        db.vacancyApplication.count({
+          where: {
+            vacancy: { companyId: company.id },
+            cv: { savedAt: { not: null }, user: { status: "ACTIVE" } },
+          },
+        }),
+        getFreePilotUntil(),
+      ]);
 
     const perVacancyResults = await Promise.all(
       activeVacancies.slice(0, 5).map(async (v) => {
@@ -604,7 +608,7 @@ export default async function AccountPage() {
         locale={langKey}
         companyName={company.name?.trim() || "Candidator"}
         pilotUntilFormatted={formatPilotDate(pilotUntilRaw)}
-        activeVacanciesCount={activeVacancies.length}
+        activeVacanciesCount={activeVacanciesCount}
         applicationsCount={totalAppsCount}
         primaryVacancyId={primary?.vacancy.id ?? null}
         primaryVacancyTitle={primary?.vacancy.title ?? null}

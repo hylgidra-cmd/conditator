@@ -6,6 +6,7 @@ import { publicCompany } from "@/backend/company/profile";
 import { formatDate } from "@/backend/format-date";
 import { FREE_ACCESS_MODE } from "@/backend/payment/free-mode";
 import { isCompanySubscribedOrUnlocked } from "@/backend/payment/service";
+import { formatPilotDate, getFreePilotUntil } from "@/backend/settings/pilot";
 import { CompanyLogo } from "@/frontend/components/company/company-logo";
 import { CompanyProfileForm } from "@/frontend/components/company/company-profile-form";
 import { CompanySubscribeButton } from "@/frontend/components/company/company-subscription-plans";
@@ -29,9 +30,13 @@ export default async function CompanyPage() {
   const t = await getTranslations("Company");
   const access = companyAccess(company);
   const view = publicCompany(company);
-  const hasActiveAbuna =
-    access.subscriptionActive ||
-    (await isCompanySubscribedOrUnlocked(company.id));
+  const [hasActiveAbuna, pilotDateRaw] = await Promise.all([
+    access.subscriptionActive
+      ? Promise.resolve(true)
+      : isCompanySubscribedOrUnlocked(company.id),
+    getFreePilotUntil(),
+  ]);
+  const pilotDate = formatPilotDate(pilotDateRaw);
 
   const studentsLinkLabel = t("studentsLink");
   const statsLinkLabel = t("statsLink");
@@ -132,7 +137,9 @@ export default async function CompanyPage() {
           >
             <span>
               {FREE_ACCESS_MODE
-                ? t("freeAccessBanner")
+                ? pilotDate
+                  ? t("freeAccessBanner", { date: pilotDate })
+                  : t("freeAccessShort")
                 : hasActiveAbuna
                   ? company.subscriptionUntil &&
                     company.subscriptionUntil > new Date()

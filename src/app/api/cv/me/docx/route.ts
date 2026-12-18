@@ -11,7 +11,6 @@ import {
 } from "@/backend/cv-document/obyektivka-docx";
 import { ApiError } from "@/backend/http/errors";
 import { route } from "@/backend/http/route";
-import { FREE_ACCESS_MODE } from "@/backend/payment/free-mode";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -22,7 +21,6 @@ export const GET = route(async (request) => {
   const cvId = request.nextUrl.searchParams.get("cvId") || undefined;
   const cv = await loadSavedCvDocument(user.id, cvId);
   if (!cv) throw new ApiError(409, "CV_NOT_SAVED");
-  if (!FREE_ACCESS_MODE && !cv.isPaid) throw new ApiError(402, "CV_PAYMENT_REQUIRED");
   rateLimit(`cv-pdf:${user.id}`, LIMITS.cvPdf);
 
   const buffer = await generateObyektivkaDocx(mapCvDataToObyektivka(cv.data));

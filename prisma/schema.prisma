@@ -64,8 +64,15 @@ enum AiTask {
 
 enum VacancyStatus {
   ACTIVE
+  PAUSED
   CLOSED
   CANCELLED
+}
+
+enum SkillTestLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
 }
 
 enum ApplicationStatus {
@@ -167,6 +174,7 @@ model User {
   userLanguages          UserLanguage[]
   savedVacancies         SavedVacancy[]
   updatedSkillTemplates  ProfessionSkillTemplate[] @relation("SkillTemplateUpdatedBy")
+  skillTestResults       SkillTestResult[]
 
   @@index([role, status])
 }
@@ -563,6 +571,8 @@ model Vacancy {
   professionId       String?
   wantedTypes        String[]      @default([])
   wantedGroups       String[]      @default([])
+  candidatesNeeded   Int           @default(5)
+  minMatchPct        Int           @default(50)
   status             VacancyStatus @default(ACTIVE)
   closeReason        String?
   expiresAt          DateTime?
@@ -925,4 +935,30 @@ model RateLimitBucket {
   resetAt DateTime
 
   @@index([resetAt])
+}
+
+/// Admin paneldan boshqariladigan tizim sozlamalari (masalan: free_pilot_until).
+model PlatformSetting {
+  key       String   @id
+  value     String?
+  updatedAt DateTime @updatedAt
+}
+
+/// Talabalarning kasbiy ko'nikma testlari natijalari (Excel, Kompyuter savodxonligi, Canva, Target va h.k.).
+model SkillTestResult {
+  id        String         @id @default(cuid())
+  userId    String
+  skillKey  String
+  skillName String
+  score     Int
+  total     Int            @default(10)
+  level     SkillTestLevel
+  testedAt  DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, skillKey])
+  @@index([userId])
+  @@index([skillKey, level])
 }

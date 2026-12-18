@@ -569,8 +569,8 @@
     },
     "studentsLink": "База кандидатов (CV)",
     "statsLink": "Статистика",
-    "freeAccessBanner": "Все функции временно БЕСПЛАТНЫ (открытый доступ)",
-    "freeAccessShort": "Все функции временно БЕСПЛАТНЫ",
+    "freeAccessBanner": "Бесплатный пилотный период: все функции бесплатны до {date}",
+    "freeAccessShort": "Бесплатный пилотный доступ",
     "subscriptionActiveSimple": "Подписка компании активна",
     "subscribeCtaTitle": "Оформите подписку, чтобы открыть контакты и PDF-резюме кандидатов",
     "subscribeCtaDesc": "Без подписки видны специализация, навыки и AI-оценка (%) кандидатов. С подпиской (от 14 900 сум) полностью открываются телефон, Telegram, email, скачивание PDF и чат.",
@@ -602,7 +602,8 @@
       "status": {
         "ACTIVE": "Активна",
         "CLOSED": "Закрыта",
-        "CANCELLED": "Отменена"
+        "CANCELLED": "Отменена",
+        "PAUSED": "Приостановлена"
       }
     },
     "pagination": {
@@ -1914,7 +1915,8 @@
       "updateCv": "Обновить моё CV",
       "myApplications": "Мои отклики",
       "messages": "Сообщения",
-      "personalityTest": "Тест личности"
+      "personalityTest": "Тест личности",
+      "skillTests": "Тесты навыков (Excel, Canva...)"
     },
     "privacyCard": {
       "title": "Приватность и безопасность",

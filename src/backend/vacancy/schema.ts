@@ -10,7 +10,7 @@ export const VACANCY_WORK_TYPES = [
   "INTERNSHIP",
 ] as const;
 export const VACANCY_CURRENCIES = ["UZS", "USD"] as const;
-export const VACANCY_EDITABLE_STATUSES = ["ACTIVE", "CLOSED"] as const;
+export const VACANCY_EDITABLE_STATUSES = ["ACTIVE", "PAUSED", "CLOSED"] as const;
 
 const optionalText = (max: number) =>
   z
@@ -85,6 +85,8 @@ export const vacancyInputSchema = z
       .array(z.enum(["NT", "NF", "SJ", "SP"]))
       .max(4)
       .optional(),
+    candidatesNeeded: z.coerce.number().int().min(1).max(50).optional(),
+    minMatchPct: z.coerce.number().int().min(0).max(100).optional(),
   })
   .superRefine((value, ctx) => {
     if (!value.title && !value.rawText) {

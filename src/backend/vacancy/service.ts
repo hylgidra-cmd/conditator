@@ -32,6 +32,8 @@ export function vacancyView(vacancy: Vacancy) {
     professionId: vacancy.professionId,
     wantedTypes: vacancy.wantedTypes,
     wantedGroups: vacancy.wantedGroups,
+    candidatesNeeded: vacancy.candidatesNeeded,
+    minMatchPct: vacancy.minMatchPct,
     expiresAt: vacancy.expiresAt?.toISOString() ?? null,
     createdAt: vacancy.createdAt.toISOString(),
     updatedAt: vacancy.updatedAt.toISOString(),
@@ -69,6 +71,12 @@ function toData(input: VacancyInput) {
       : {}),
     ...(input.wantedGroups !== undefined
       ? { wantedGroups: [...new Set(input.wantedGroups)] }
+      : {}),
+    ...(input.candidatesNeeded !== undefined
+      ? { candidatesNeeded: input.candidatesNeeded }
+      : {}),
+    ...(input.minMatchPct !== undefined
+      ? { minMatchPct: input.minMatchPct }
       : {}),
   };
 }

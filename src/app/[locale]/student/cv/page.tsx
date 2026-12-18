@@ -12,7 +12,6 @@ import type {
   CvDocumentLabels,
   CvDocumentLanguage,
 } from "@/backend/cv-document/types";
-import { activeResult } from "@/backend/personality/service";
 import { loadProfessionAreas } from "@/backend/skill-templates/professions";
 import styles from "@/frontend/components/cv/cv-studio.module.css";
 import { CvWorkspace } from "@/frontend/components/cv/cv-workspace";
@@ -45,8 +44,6 @@ export default async function StudentCvPage({
   const locale = await getLocale();
   if (!user) return redirect({ href: "/login", locale });
   if (user.role !== "STUDENT") return redirect({ href: "/account", locale });
-  if (!(await activeResult(user.id)))
-    return redirect({ href: "/student/personality", locale });
 
   const { cvId, new: newParam, payment, saved } = await searchParams;
   const isNew = newParam === "1";

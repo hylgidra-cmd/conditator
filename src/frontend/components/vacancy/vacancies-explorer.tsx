@@ -1,8 +1,10 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useMemo, useState } from "react";
 import { postJson, requestJson } from "@/backend/client/api";
+import { matchSkillToTestKey } from "@/backend/skill-tests/catalog";
+import type { SkillTestBadge } from "@/backend/skill-tests/service";
 import { ManualCardPaymentBox } from "@/frontend/components/payment/manual-card-payment";
 import { Link, useRouter } from "@/i18n/navigation";
 import styles from "./vacancies-explorer.module.css";
@@ -31,6 +33,10 @@ export type ExplorerVacancyItem = {
   createdDateLabel: string;
   expiresDateLabel: string | null;
   matchScore: number;
+  skillsMatched?: number | null;
+  skillsTotal?: number | null;
+  matchedSkills?: string[];
+  missingSkills?: string[];
   isAudienceMatch: boolean;
 };
 
@@ -38,12 +44,14 @@ export type StudentApplyContext = {
   isAuthenticated: boolean;
   isStudent: boolean;
   canApply: boolean;
+  hasCv?: boolean;
   studentCvs: Array<{
     id: string;
     title: string;
     isPaid: boolean;
   }>;
   appliedVacancyIds: string[];
+  skillTests?: SkillTestBadge[];
 };
 
 export type VacanciesExplorerProps = {
@@ -169,6 +177,36 @@ export function VacanciesExplorer({
     }
     return Math.ceil(highest / 5_000_000) * 5_000_000;
   }, [vacancies]);
+
+  const locale = useLocale();
+  const langKey =
+    locale === "kk" || locale === "ru" || locale === "en" ? locale : "uz";
+  const fitCopy = {
+    uz: {
+      matchBadge: (pct: number, m: number, tot: number) =>
+        `Sizga mos: ${pct}% · ${m}/${tot} ko'nikma`,
+      createCvPrompt: "Moslikni ko'rish uchun CV yarating →",
+    },
+    kk: {
+      matchBadge: (pct: number, m: number, tot: number) =>
+        `Sizge sáykes: ${pct}% · ${m}/${tot} kónlikpe`,
+      createCvPrompt: "Sáykeslikti kóriw ushın CV jaratıń →",
+    },
+    ru: {
+      matchBadge: (pct: number, m: number, tot: number) =>
+        `Подходит вам: ${pct}% · ${m}/${tot} навыков`,
+      createCvPrompt: "Создайте CV, чтобы видеть совпадение →",
+    },
+    en: {
+      matchBadge: (pct: number, m: number, tot: number) =>
+        `Match: ${pct}% · ${m}/${tot} skills`,
+      createCvPrompt: "Create a CV to see your match % →",
+    },
+  }[langKey];
+  const skillTestByKey = useMemo(
+    () => new Map((applyContext.skillTests ?? []).map((b) => [b.skillKey, b])),
+    [applyContext.skillTests],
+  );
 
   // Search & Filter States
   const [searchInput, setSearchInput] = useState(initialQuery);
@@ -1098,7 +1136,7 @@ export function VacanciesExplorer({
                             </span>
                           </div>
 
-                          <div className="flex items-center gap-1.5 font-extrabold text-[#191513] dark:text-[#f9f4f0]">
+                          <div className="flex items-center gap-1.5 font-extrabold text-[#191513]">
                             <svg
                               aria-hidden
                               width="13"
@@ -1107,7 +1145,7 @@ export function VacanciesExplorer({
                               fill="none"
                               stroke="currentColor"
                               strokeWidth="2"
-                              className="shrink-0 text-[#d8520e] dark:text-[#f28237]"
+                              className="shrink-0 text-[#d8520e]"
                             >
                               <rect width="20" height="12" x="2" y="6" rx="2" />
                               <circle cx="12" cy="12" r="2" />
@@ -1116,6 +1154,40 @@ export function VacanciesExplorer({
                               {formatSalary(v)}
                             </span>
                           </div>
+
+                          {applyContext.isStudent ? (
+                            applyContext.hasCv &&
+                            v.skillsTotal !== null &&
+                            v.skillsTotal !== undefined ? (
+                              <div className="pt-1">
+                                <span
+                                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
+                                    v.matchScore >= 80
+                                      ? "bg-emerald-50 text-emerald-700"
+                                      : v.matchScore >= 50
+                                        ? "bg-amber-50 text-amber-700"
+                                        : "bg-red-50 text-red-700"
+                                  }`}
+                                >
+                                  {fitCopy.matchBadge(
+                                    v.matchScore,
+                                    v.skillsMatched ?? 0,
+                                    v.skillsTotal,
+                                  )}
+                                </span>
+                              </div>
+                            ) : !applyContext.hasCv ? (
+                              <div className="pt-1">
+                                <Link
+                                  href="/student/cv"
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="inline-flex text-[11px] font-bold text-[#d8520e] hover:underline"
+                                >
+                                  {fitCopy.createCvPrompt}
+                                </Link>
+                              </div>
+                            ) : null
+                          ) : null}
                         </div>
                       </div>
 
@@ -1297,12 +1369,49 @@ export function VacanciesExplorer({
                   </p>
                 ) : null}
 
-                {selectedVacancy.skills.length > 0 ? (
+                {applyContext.isStudent &&
+                applyContext.hasCv &&
+                ((selectedVacancy.matchedSkills?.length ?? 0) > 0 ||
+                  (selectedVacancy.missingSkills?.length ?? 0) > 0) ? (
+                  <div className="mt-3 space-y-2">
+                    {(selectedVacancy.matchedSkills?.length ?? 0) > 0 ? (
+                      <div className="flex flex-wrap gap-1.5">
+                        {selectedVacancy.matchedSkills!.map((sk) => {
+                          const testKey = matchSkillToTestKey(sk);
+                          const badge = testKey
+                            ? skillTestByKey.get(testKey)
+                            : undefined;
+                          return (
+                            <span
+                              key={`m-${sk}`}
+                              className="rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700"
+                            >
+                              ✓ {sk}
+                              {badge ? ` · ${badge.levelLabel}` : ""}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    ) : null}
+                    {(selectedVacancy.missingSkills?.length ?? 0) > 0 ? (
+                      <div className="flex flex-wrap gap-1.5">
+                        {selectedVacancy.missingSkills!.map((sk) => (
+                          <span
+                            key={`x-${sk}`}
+                            className="rounded-lg border border-red-200 bg-red-50 px-2 py-0.5 text-[11px] font-bold text-red-700"
+                          >
+                            ✕ {sk}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                ) : selectedVacancy.skills.length > 0 ? (
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {selectedVacancy.skills.slice(0, 5).map((sk) => (
                       <span
                         key={sk}
-                        className="rounded-lg border border-[#e4d8cf] bg-[#fbf6f3] px-2 py-0.5 text-[11px] font-bold text-[#382b25] dark:border-[#d84f0e] dark:bg-[#1b1613] dark:text-[#e6d0c1]"
+                        className="rounded-lg border border-[#e4d8cf] bg-[#fbf6f3] px-2 py-0.5 text-[11px] font-bold text-[#382b25]"
                       >
                         {sk}
                       </span>

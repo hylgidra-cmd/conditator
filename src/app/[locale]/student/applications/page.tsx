@@ -134,15 +134,6 @@ export default async function StudentApplicationsPage() {
                       <h3 className="text-text text-base font-extrabold">
                         {cv.title || `CV #${idx + 1}`}
                       </h3>
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
-                          cv.isPaid
-                            ? "bg-success-soft text-success"
-                            : "bg-warning-soft text-warning"
-                        }`}
-                      >
-                        {cv.isPaid ? t("paid") : t("unpaid")}
-                      </span>
                     </div>
 
                     <div className="text-subtle flex flex-wrap items-center gap-2 text-xs">
@@ -176,21 +167,12 @@ export default async function StudentApplicationsPage() {
                     >
                       {t("editCv")}
                     </Link>
-                    {cv.isPaid ? (
-                      <a
-                        href={`/api/cv/me/pdf?cvId=${encodeURIComponent(cv.id)}`}
-                        className="bg-primary-soft text-primary-text hover:bg-primary hover:text-on-primary rounded-xl px-4 py-2 text-xs font-bold transition-colors"
-                      >
-                        {t("downloadPdf")}
-                      </a>
-                    ) : (
-                      <Link
-                        href={`/student/cv?cvId=${cv.id}`}
-                        className="border-amber-500/35 bg-warning-soft text-warning hover:bg-amber-500/20 rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors"
-                      >
-                        {payCvLabel}
-                      </Link>
-                    )}
+                    <a
+                      href={`/api/cv/me/pdf?cvId=${encodeURIComponent(cv.id)}`}
+                      className="bg-primary-soft text-primary-text hover:bg-primary hover:text-on-primary rounded-xl px-4 py-2 text-xs font-bold transition-colors"
+                    >
+                      {t("downloadPdf")}
+                    </a>
                   </div>
                 </div>
               </Reveal>

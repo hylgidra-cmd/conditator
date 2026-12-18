@@ -5,8 +5,9 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { currentUser } from "@/backend/auth/current-user";
 import { db } from "@/backend/db";
 import { formatDate } from "@/backend/format-date";
-import { FREE_ACCESS_MODE } from "@/backend/payment/free-mode";
-import { getApplyPassStatus } from "@/backend/payment/service";
+import { computeVacancyCvFit } from "@/backend/match/vacancy-fit";
+import type { SkillTestLocale } from "@/backend/skill-tests/catalog";
+import { getUserSkillTests } from "@/backend/skill-tests/service";
 import {
   CANONICAL_SITE_URL,
   OG_LOCALE,
@@ -104,6 +105,9 @@ export default async function PublicVacanciesPage({
     return redirect({ href: "/company/students", locale });
   }
 
+  const locale = await getLocale();
+  const langKey: SkillTestLocale =
+    locale === "kk" || locale === "ru" || locale === "en" ? locale : "uz";
   const sp = await searchParams;
   const now = new Date();
 
@@ -112,7 +116,7 @@ export default async function PublicVacanciesPage({
     savedIds,
     studentCvs,
     appliedRows,
-    passStatus,
+    studentSkillTests,
   ] = await Promise.all([
     db.vacancy.findMany({
       where: {
@@ -162,13 +166,8 @@ export default async function PublicVacanciesPage({
         })
       : Promise.resolve([]),
     user?.role === "STUDENT"
-      ? getApplyPassStatus(user.id)
-      : Promise.resolve({
-          canApply: false,
-          hasActivePass: false,
-          freeTrialAvailable: false,
-          applyPassUntil: null,
-        }),
+      ? getUserSkillTests(user.id, langKey)
+      : Promise.resolve([]),
   ]);
 
   const explicitAudience = isValidAudienceKey(sp.audience) ? sp.audience : null;
@@ -192,34 +191,58 @@ export default async function PublicVacanciesPage({
     };
   }
 
+  const primaryCv = studentCvs[0] ?? null;
+  const verifiedSkillKeys = new Set(studentSkillTests.map((t) => t.skillKey));
   const ranked = rankVacanciesForAudience(vacancies, audienceProfile, "match");
 
   const items: ExplorerVacancyItem[] = ranked.map(
-    ({ vacancy, matchScore, isAudienceMatch }) => ({
-      id: vacancy.id,
-      title: vacancy.title,
-      companyId: vacancy.company.id,
-      companyName:
-        vacancy.company.name?.trim() ||
-        vacancy.company.industry?.trim() ||
-        "",
-      companyHasLogo: vacancy.company.hasLogo,
-      location: vacancy.location,
-      regionKey: normalizeRegionKey(vacancy.location),
-      workType: vacancy.workType,
-      salaryFrom: vacancy.salaryFrom,
-      salaryTo: vacancy.salaryTo,
-      currency: vacancy.currency,
-      rawText: vacancy.rawText,
-      skills: vacancy.skills,
-      createdAtMs: vacancy.createdAt.getTime(),
-      createdDateLabel: formatDate(vacancy.createdAt),
-      expiresDateLabel: vacancy.expiresAt
-        ? formatDate(vacancy.expiresAt)
-        : null,
-      matchScore,
-      isAudienceMatch,
-    }),
+    ({ vacancy, matchScore: fallbackScore, isAudienceMatch }) => {
+      const fit = primaryCv
+        ? computeVacancyCvFit(
+            vacancy,
+            {
+              id: primaryCv.id,
+              userId: user!.id,
+              title: primaryCv.title,
+              skills: primaryCv.skills,
+              searchText: primaryCv.searchText,
+              location: primaryCv.location,
+              workTypes: primaryCv.workTypes,
+            },
+            verifiedSkillKeys,
+          )
+        : null;
+
+      return {
+        id: vacancy.id,
+        title: vacancy.title,
+        companyId: vacancy.company.id,
+        companyName:
+          vacancy.company.name?.trim() ||
+          vacancy.company.industry?.trim() ||
+          "",
+        companyHasLogo: vacancy.company.hasLogo,
+        location: vacancy.location,
+        regionKey: normalizeRegionKey(vacancy.location),
+        workType: vacancy.workType,
+        salaryFrom: vacancy.salaryFrom,
+        salaryTo: vacancy.salaryTo,
+        currency: vacancy.currency,
+        rawText: vacancy.rawText,
+        skills: vacancy.skills,
+        createdAtMs: vacancy.createdAt.getTime(),
+        createdDateLabel: formatDate(vacancy.createdAt),
+        expiresDateLabel: vacancy.expiresAt
+          ? formatDate(vacancy.expiresAt)
+          : null,
+        matchScore: fit ? fit.matchScore : fallbackScore,
+        skillsMatched: fit ? fit.skillsMatched : null,
+        skillsTotal: fit ? fit.skillsTotal : null,
+        matchedSkills: fit ? fit.matchedSkills : [],
+        missingSkills: fit ? fit.missingSkills : [],
+        isAudienceMatch,
+      };
+    },
   );
 
   return (
@@ -235,13 +258,15 @@ export default async function PublicVacanciesPage({
         applyContext={{
           isAuthenticated: Boolean(user),
           isStudent: user?.role === "STUDENT",
-          canApply: passStatus.canApply,
+          canApply: true,
+          hasCv: Boolean(primaryCv),
           studentCvs: studentCvs.map((c) => ({
             id: c.id,
             title: c.title || "CV",
-            isPaid: FREE_ACCESS_MODE ? true : c.isPaid,
+            isPaid: true,
           })),
           appliedVacancyIds: appliedRows.map((r) => r.vacancyId),
+          skillTests: studentSkillTests,
         }}
       />
     </ClientMessages>

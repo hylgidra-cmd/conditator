@@ -25,10 +25,12 @@ export type VacancyFormValues = {
   salaryFrom: string;
   salaryTo: string;
   currency: "UZS" | "USD";
-  status: "ACTIVE" | "CLOSED";
+  status: "ACTIVE" | "PAUSED" | "CLOSED";
   professionId?: string | null;
   wantedTypes?: string[];
   wantedGroups?: string[];
+  candidatesNeeded?: number;
+  minMatchPct?: number;
 };
 
 export const EMPTY_VACANCY: VacancyFormValues = {
@@ -46,6 +48,8 @@ export const EMPTY_VACANCY: VacancyFormValues = {
   professionId: null,
   wantedTypes: [],
   wantedGroups: [],
+  candidatesNeeded: 5,
+  minMatchPct: 50,
 };
 
 const DRAFT_STORAGE_KEY = "candidator_vacancy_draft_v1";
@@ -240,6 +244,8 @@ export function VacancyForm({
       professionId: values.professionId ?? null,
       wantedTypes: values.wantedTypes ?? [],
       wantedGroups: values.wantedGroups ?? [],
+      candidatesNeeded: Number(values.candidatesNeeded) || 5,
+      minMatchPct: Number(values.minMatchPct) || 50,
       ...(vacancyId ? { status: values.status } : {}),
     };
 
@@ -856,12 +862,77 @@ export function VacancyForm({
                   </div>
                 ) : null}
 
+                {/* TZ-4: Nechta nomzod kerak & Minimal moslik */}
+                <div className="grid gap-3 border-t border-[#f0eae5] pt-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="vac-candidates-needed"
+                      className="mb-1.5 block text-xs font-extrabold text-[#1e1917]"
+                    >
+                      {locale === "kk"
+                        ? "Neshe kandidat kerek?"
+                        : locale === "ru"
+                          ? "Сколько кандидатов нужно?"
+                          : locale === "en"
+                            ? "Candidates needed"
+                            : "Nechta nomzod kerak?"}
+                    </label>
+                    <input
+                      id="vac-candidates-needed"
+                      type="number"
+                      min={1}
+                      max={50}
+                      value={values.candidatesNeeded ?? 5}
+                      onChange={(e) =>
+                        setValues((prev) => ({
+                          ...prev,
+                          candidatesNeeded: Math.max(
+                            1,
+                            Math.min(50, Number(e.target.value) || 5),
+                          ),
+                        }))
+                      }
+                      className="h-10 w-full rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] px-3 text-xs font-bold outline-none focus:border-[#d8530e]"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="vac-min-match"
+                      className="mb-1.5 block text-xs font-extrabold text-[#1e1917]"
+                    >
+                      {locale === "kk"
+                        ? "Minimal sáykeslik"
+                        : locale === "ru"
+                          ? "Минимальное совпадение"
+                          : locale === "en"
+                            ? "Minimum match %"
+                            : "Minimal moslik"}
+                    </label>
+                    <select
+                      id="vac-min-match"
+                      value={values.minMatchPct ?? 50}
+                      onChange={(e) =>
+                        setValues((prev) => ({
+                          ...prev,
+                          minMatchPct: Number(e.target.value) || 50,
+                        }))
+                      }
+                      className="h-10 w-full rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] px-3 text-xs font-bold outline-none focus:border-[#d8530e]"
+                    >
+                      <option value={50}>50%</option>
+                      <option value={60}>60%</option>
+                      <option value={70}>70%</option>
+                      <option value={80}>80%</option>
+                    </select>
+                  </div>
+                </div>
+
                 {vacancyId ? (
-                  <div className="flex flex-wrap items-end justify-between gap-4 border-t border-[#f0eae5] pt-4 dark:border-[#37271f]">
+                  <div className="flex flex-wrap items-end justify-between gap-4 border-t border-[#f0eae5] pt-4">
                     <div className="min-w-[220px] flex-1">
                       <label
                         htmlFor="vac-status"
-                        className="mb-1.5 block text-xs font-extrabold text-[#1e1917] dark:text-[#f7f0eb]"
+                        className="mb-1.5 block text-xs font-extrabold text-[#1e1917]"
                       >
                         {tStudio("statusLabel")}
                       </label>
@@ -869,9 +940,18 @@ export function VacancyForm({
                         id="vac-status"
                         value={values.status}
                         onChange={setField("status")}
-                        className="h-10 w-full rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] px-3 text-xs font-bold outline-none dark:border-[#d8500e] dark:bg-[#15100e] dark:text-white"
+                        className="h-10 w-full rounded-xl border border-[#e4d8cf] bg-[#f8fcfa] px-3 text-xs font-bold outline-none"
                       >
                         <option value="ACTIVE">{tStudio("statusActive")}</option>
+                        <option value="PAUSED">
+                          {locale === "kk"
+                            ? "Toqtatılǵan"
+                            : locale === "ru"
+                              ? "Приостановлена"
+                              : locale === "en"
+                                ? "Paused"
+                                : "To'xtatilgan"}
+                        </option>
                         <option value="CLOSED">{tStudio("statusClosed")}</option>
                       </select>
                     </div>

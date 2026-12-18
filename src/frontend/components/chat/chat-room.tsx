@@ -875,7 +875,7 @@ export function ChatRoom({
             </div>
           </div>
 
-          {isSupportActive && currentUserRole !== "ADMIN" ? (
+          {isSupportActive && currentUserRole === "COMPANY" ? (
             <button
               type="button"
               onClick={() => setShowReceiptModal(true)}
@@ -904,7 +904,7 @@ export function ChatRoom({
                   ? ct.emptySupportPrompt
                   : ct.emptyDirectPrompt}
               </p>
-              {isSupportActive && currentUserRole !== "ADMIN" ? (
+              {isSupportActive && currentUserRole === "COMPANY" ? (
                 <button
                   type="button"
                   onClick={() => setShowReceiptModal(true)}

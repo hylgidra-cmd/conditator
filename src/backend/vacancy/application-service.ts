@@ -1,7 +1,5 @@
 import { db } from "@/backend/db";
 import { ApiError } from "@/backend/http/errors";
-import { FREE_ACCESS_MODE } from "@/backend/payment/free-mode";
-import { getApplyPassStatus } from "@/backend/payment/service";
 import { ApplicationStatus, CandidateStageType } from "@prisma/client";
 
 export async function applyToVacancy(params: {
@@ -45,14 +43,7 @@ export async function applyToVacancy(params: {
     throw new ApiError(400, "INVALID_OR_UNSAVED_CV");
   }
 
-  if (!FREE_ACCESS_MODE && !cv.isPaid) {
-    throw new ApiError(402, "CV_PAYMENT_REQUIRED");
-  }
-
-  const passStatus = await getApplyPassStatus(params.studentId);
-  if (!FREE_ACCESS_MODE && !passStatus.canApply) {
-    throw new ApiError(402, "APPLY_PASS_REQUIRED");
-  }
+  // TZ-4 6-band: talabalar uchun ariza berish to'liq bepul (to'lov tekshiruvi o'chirilgan).
 
   // Check if already applied
   const existingApp = await db.vacancyApplication.findUnique({

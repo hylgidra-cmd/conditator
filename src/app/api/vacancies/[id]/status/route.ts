@@ -10,7 +10,7 @@ import { route } from "@/backend/http/route";
 const FIFTEEN_DAYS_MS = 15 * 24 * 60 * 60 * 1000;
 
 const statusSchema = z.object({
-  status: z.enum(["ACTIVE", "CLOSED"]),
+  status: z.enum(["ACTIVE", "PAUSED", "CLOSED"]),
 });
 
 type Context = { params: Promise<{ id: string }> };

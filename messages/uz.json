@@ -569,8 +569,8 @@
     },
     "studentsLink": "Nomzodlar bazasi (CV lar)",
     "statsLink": "Statistika",
-    "freeAccessBanner": "Barcha imkoniyatlar vaqtincha BEPUL (ochiq kirish)",
-    "freeAccessShort": "Barcha imkoniyatlar vaqtincha BEPUL",
+    "freeAccessBanner": "Bepul pilot davri: {date} gacha barcha imkoniyatlar bepul",
+    "freeAccessShort": "Bepul pilot rejimi",
     "subscriptionActiveSimple": "Kompaniya Obunasi faol",
     "subscribeCtaTitle": "Nomzodlarning kontaktlari va PDF rezyumelarini koʻrish uchun Obuna oling",
     "subscribeCtaDesc": "Obunasiz barcha nomzodlarning mutaxassisligi, koʻnikmalari va AI bahosini (%) koʻrasiz. Obuna sotib olishingiz bilan (14 900 soʻm) telefon, Telegram, email, PDF yuklash va chat toʻliq ochiladi.",
@@ -602,7 +602,8 @@
       "status": {
         "ACTIVE": "Faol",
         "CLOSED": "Yopilgan",
-        "CANCELLED": "Bekor qilingan"
+        "CANCELLED": "Bekor qilingan",
+        "PAUSED": "To'xtatilgan"
       }
     },
     "pagination": {
@@ -1914,7 +1915,8 @@
       "updateCv": "CV imni yangilash",
       "myApplications": "Mening arizalarim",
       "messages": "Xabarlar",
-      "personalityTest": "Shaxsiyat testi"
+      "personalityTest": "Shaxsiyat testi",
+      "skillTests": "Ko'nikma testlari (Excel, Canva...)"
     },
     "privacyCard": {
       "title": "Maxfiylik va xavfsizlik",

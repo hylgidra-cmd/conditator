@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { currentUser } from "@/backend/auth/current-user";
 import { getUnreadMessageCount } from "@/backend/chat/unread";
-import { maskName, parsePrivacy } from "@/backend/cv/privacy";
+import { parsePrivacy } from "@/backend/cv/privacy";
 import { db } from "@/backend/db";
 import { formatDate } from "@/backend/format-date";
+import { getVacancyRankedCandidates } from "@/backend/match/vacancy-fit";
 import { FREE_ACCESS_MODE } from "@/backend/payment/free-mode";
-import { isCompanySubscribedOrUnlocked } from "@/backend/payment/service";
+import { formatPilotDate, getFreePilotUntil } from "@/backend/settings/pilot";
+import type { SkillTestLocale } from "@/backend/skill-tests/catalog";
 import {
-  EmployerAccountDashboard,
-  type EmployerApplicantRow,
-  type EmployerMessageRow,
-  type EmployerVacancyRow,
-} from "@/frontend/components/account/employer-account-dashboard";
+  HrDashboardView,
+  type HrDashboardVacancyStats,
+} from "@/frontend/components/company/hr-dashboard-view";
 import {
   StudentAccountDashboard,
   type StudentApplicationRow,
@@ -561,375 +561,60 @@ export default async function AccountPage() {
         },
       }));
 
-    const [
-      employerUser,
-      vacancies,
-      totalActiveVacancies,
-      appGroups,
-      stageGroups,
-      recentApps,
-      unreadMessages,
-      pendingSubRow,
-      latestCompletedSub,
-      isUnlockedOrSub,
-      conversations,
-      supportThread,
-      tEmployer,
-    ] = await Promise.all([
-      db.user.findUnique({
-        where: { id: sessionUser.id },
-        select: { email: true, twoFactorEnabled: true },
-      }),
+    const langKey: SkillTestLocale =
+      locale === "kk" || locale === "ru" || locale === "en" ? locale : "uz";
+
+    const [activeVacancies, totalAppsCount, pilotUntilRaw] = await Promise.all([
       db.vacancy.findMany({
-        where: {
-          companyId: company.id,
-          status: { in: ["ACTIVE", "CLOSED"] },
-        },
-        orderBy: { createdAt: "desc" },
-        take: 5,
-        select: {
-          id: true,
-          title: true,
-          location: true,
-          workType: true,
-          status: true,
-        },
-      }),
-      db.vacancy.count({
         where: { companyId: company.id, status: "ACTIVE" },
-      }),
-      db.vacancyApplication.groupBy({
-        by: ["status"],
-        where: { vacancy: { companyId: company.id } },
-        _count: { _all: true },
-      }),
-      db.candidateStage.groupBy({
-        by: ["stage"],
-        where: { companyId: company.id },
-        _count: { _all: true },
-      }),
-      db.vacancyApplication.findMany({
-        where: { vacancy: { companyId: company.id } },
         orderBy: { createdAt: "desc" },
-        take: 5,
-        select: {
-          id: true,
-          vacancyId: true,
-          cvId: true,
-          status: true,
-          createdAt: true,
-          vacancy: {
-            select: {
-              title: true,
-              stages: {
-                select: { cvId: true, stage: true },
-              },
-            },
-          },
-          cv: {
-            select: {
-              skills: true,
-              privacy: true,
-              data: true,
-            },
-          },
-        },
+        take: 10,
       }),
-      getUnreadMessageCount(sessionUser.id, "COMPANY"),
-      db.payment.findFirst({
+      db.vacancyApplication.count({
         where: {
-          companyId: company.id,
-          purpose: "VACANCY_UNLOCK",
-          status: "PENDING",
-        },
-        select: { id: true },
-      }),
-      db.payment.findFirst({
-        where: {
-          companyId: company.id,
-          purpose: "VACANCY_UNLOCK",
-          status: "COMPLETED",
-        },
-        orderBy: { createdAt: "desc" },
-        select: { transactionDetails: true },
-      }),
-      isCompanySubscribedOrUnlocked(company.id),
-      db.conversation.findMany({
-        where: { companyId: company.id },
-        orderBy: { updatedAt: "desc" },
-        take: 3,
-        select: {
-          id: true,
-          studentId: true,
-          updatedAt: true,
-          vacancy: { select: { title: true } },
-          messages: {
-            orderBy: { createdAt: "desc" },
-            take: 1,
-            select: {
-              text: true,
-              fileName: true,
-              senderId: true,
-              readAt: true,
-              createdAt: true,
-            },
-          },
+          vacancy: { companyId: company.id },
+          cv: { savedAt: { not: null }, user: { status: "ACTIVE" } },
         },
       }),
-      db.supportThread.findUnique({
-        where: { userId: sessionUser.id },
-        select: {
-          id: true,
-          updatedAt: true,
-          messages: {
-            orderBy: { createdAt: "desc" },
-            take: 1,
-            select: {
-              text: true,
-              senderId: true,
-              readAt: true,
-              createdAt: true,
-            },
-          },
-        },
-      }),
-      getTranslations("EmployerAccount"),
+      getFreePilotUntil(),
     ]);
 
-    if (!employerUser) return redirect({ href: "/login", locale });
-
-    const now = new Date();
-    const subActive = Boolean(
-      (company.subscriptionUntil && company.subscriptionUntil > now) ||
-        isUnlockedOrSub,
+    const perVacancyResults = await Promise.all(
+      activeVacancies.slice(0, 5).map(async (v) => {
+        const res = await getVacancyRankedCandidates(v, {
+          limit: v.candidatesNeeded ?? 5,
+          minScore: Math.max(50, v.minMatchPct ?? 50),
+          locale: langKey,
+        });
+        return { vacancy: v, result: res };
+      }),
     );
 
-    // Pipeline hisoblagichlari
-    let newCount = 0;
-    let inReviewCount = 0;
-    let interviewCount = 0;
-    let decisionCount = 0;
-
-    for (const g of appGroups) {
-      const c = g._count._all;
-      if (g.status === "SUBMITTED") newCount += c;
-      else if (g.status === "VIEWED") inReviewCount += c;
-      else if (g.status === "INTERESTED") interviewCount += c;
-      else decisionCount += c;
-    }
-
-    // Agar CandidateStage orqali INTERVIEW/ACCEPTED/REJECTED belgilangan bo'lsa, ularni ham hisobga olamiz
-    let stageInterview = 0;
-    let stageDecision = 0;
-    for (const sg of stageGroups) {
-      if (sg.stage === "INTERVIEW") stageInterview += sg._count._all;
-      else if (sg.stage === "ACCEPTED" || sg.stage === "REJECTED") {
-        stageDecision += sg._count._all;
-      }
-    }
-    interviewCount = Math.max(interviewCount, stageInterview);
-    decisionCount = Math.max(decisionCount, stageDecision);
-
-    const vacancyRows: EmployerVacancyRow[] = vacancies.map((v) => ({
-      id: v.id,
-      title: v.title,
-      location: v.location,
-      workType: v.workType,
-      status: v.status,
-    }));
-
-    const applicantRows: EmployerApplicantRow[] = recentApps.map((app) => {
-      const cvJson = (app.cv.data as CvJsonSubset | null) ?? null;
-      const priv = parsePrivacy(app.cv.privacy);
-      const rawName = cvJson?.fullName?.trim() || "";
-      const visibleName =
-        subActive && !priv.hideName && rawName ? rawName : maskName(rawName);
-
-      const matchedStage = app.vacancy.stages.find(
-        (s) => s.cvId === app.cvId,
-      )?.stage;
-
-      let stageBadge: EmployerApplicantRow["stageBadge"] = "NEW";
-      if (matchedStage === "ACCEPTED" || app.status === "ACCEPTED") {
-        stageBadge = "ACCEPTED";
-      } else if (matchedStage === "REJECTED" || app.status === "REJECTED") {
-        stageBadge = "REJECTED";
-      } else if (matchedStage === "INTERVIEW") {
-        stageBadge = "INTERVIEW";
-      } else if (
-        matchedStage === "REVIEWING" ||
-        matchedStage === "LIKED" ||
-        app.status === "VIEWED"
-      ) {
-        stageBadge = "IN_REVIEW";
-      } else if (app.status === "INTERESTED") {
-        stageBadge = "INTERVIEW";
-      }
-
-      const rawSkills =
-        app.cv.skills && app.cv.skills.length > 0
-          ? app.cv.skills
-          : (cvJson?.skills ?? []);
-
-      return {
-        id: app.id,
-        vacancyId: app.vacancyId,
-        cvId: app.cvId,
-        applicantName: visibleName,
-        initials: makeInitials(visibleName),
-        roleTitle: app.vacancy.title,
-        skills: rawSkills.slice(0, 2),
-        appliedDateLabel: formatDate(app.createdAt),
-        stageBadge,
-      };
-    });
-
-    // Suhbatdagi nomzod ismlarini xavfsiz (maskName) olish
-    const studentIds = [...new Set(conversations.map((c) => c.studentId))];
-    const studentUsers =
-      studentIds.length > 0
-        ? await db.user.findMany({
-            where: { id: { in: studentIds } },
-            select: {
-              id: true,
-              fullName: true,
-              cvs: {
-                orderBy: { updatedAt: "desc" },
-                take: 1,
-                select: { data: true },
-              },
-            },
-          })
-        : [];
-    const studentNameMap = new Map<string, string>();
-    for (const su of studentUsers) {
-      const suCv = (su.cvs[0]?.data as CvJsonSubset | null) ?? null;
-      const raw = su.fullName?.trim() || suCv?.fullName?.trim() || "";
-      studentNameMap.set(su.id, maskName(raw));
-    }
-
-    const todayLabel = tEmployer("messagesCard.today");
-    const yesterdayLabel = tEmployer("messagesCard.yesterday");
-    const rawMsgList: Array<{ sortAt: number; row: EmployerMessageRow }> = [];
-
-    for (const conv of conversations) {
-      const lastMsg = conv.messages[0];
-      if (!lastMsg) continue;
-      const candName =
-        studentNameMap.get(conv.studentId) ?? tEmployer("candidateFallback");
-      const snippetText =
-        lastMsg.text.trim() ||
-        lastMsg.fileName ||
-        tEmployer("messagesCard.attachment");
-      rawMsgList.push({
-        sortAt: lastMsg.createdAt.getTime(),
-        row: {
-          id: conv.id,
-          href: `/chat?id=${encodeURIComponent(conv.id)}`,
-          senderName: candName,
-          initials: makeInitials(candName),
-          subject:
-            conv.vacancy?.title || tEmployer("messagesCard.directSubject"),
-          snippet: snippetText,
-          timeLabel: formatMessageTime(
-            lastMsg.createdAt,
-            now,
-            todayLabel,
-            yesterdayLabel,
-          ),
-          unread:
-            lastMsg.senderId !== sessionUser.id && lastMsg.readAt === null,
-        },
-      });
-    }
-
-    const lastSupport = supportThread?.messages[0];
-    if (supportThread && lastSupport) {
-      const supportName = tEmployer("messagesCard.supportSender");
-      rawMsgList.push({
-        sortAt: lastSupport.createdAt.getTime(),
-        row: {
-          id: `support-${supportThread.id}`,
-          href: "/support",
-          senderName: supportName,
-          initials: "CN",
-          subject: tEmployer("messagesCard.supportSubject"),
-          snippet:
-            lastSupport.text
-              .replace(/\[(?:IMG|SUPPORT_IMAGE|PAYMENT_RECEIPT):[^\]]+\]\s*/g, "")
-              .trim()
-              .slice(0, 140) || tEmployer("messagesCard.attachment"),
-          timeLabel: formatMessageTime(
-            lastSupport.createdAt,
-            now,
-            todayLabel,
-            yesterdayLabel,
-          ),
-          unread:
-            lastSupport.senderId !== sessionUser.id &&
-            lastSupport.readAt === null,
-        },
-      });
-    }
-
-    rawMsgList.sort((a, b) => b.sortAt - a.sortAt);
-    const recentMessageRows = rawMsgList.slice(0, 3).map((x) => x.row);
-
-    const txDetails =
-      latestCompletedSub &&
-      typeof latestCompletedSub.transactionDetails === "object" &&
-      latestCompletedSub.transactionDetails !== null
-        ? (latestCompletedSub.transactionDetails as { planName?: string })
-        : null;
-    const activePlanName =
-      txDetails?.planName?.trim() || tEmployer("subscriptionCard.defaultPlan");
+    const primary = perVacancyResults[0] ?? null;
+    const activeVacancyStats: HrDashboardVacancyStats[] = perVacancyResults.map(
+      ({ vacancy, result }) => ({
+        vacancyId: vacancy.id,
+        vacancyTitle: vacancy.title,
+        stats: result.stats,
+      }),
+    );
 
     return (
-      <ClientMessages namespaces={["StudentAccount", "EmployerAccount", "Company"]}>
-        <EmployerAccountDashboard
-          accountEmail={employerUser.email}
-          initialCompany={{
-            id: company.id,
-            name: company.name ?? "",
-            industry: company.industry ?? "",
-            city: company.city ?? "",
-            country: company.country ?? "",
-            website: company.website ?? "",
-            contactEmail: company.contactEmail ?? "",
-            contactPerson: company.contactPerson ?? "",
-            size: company.size ?? "",
-            description: company.description ?? "",
-            hasLogo: company.hasLogo,
-            logoVersion: company.updatedAt.getTime(),
-          }}
-          approval={company.approval}
-          approvedAtLabel={
-            company.approvedAt ? formatDate(company.approvedAt) : null
-          }
-          initialTwoFactorEnabled={employerUser.twoFactorEnabled}
-          stats={{
-            unreadMessages,
-            newCount,
-            inReviewCount,
-            interviewCount,
-            decisionCount,
-          }}
-          subscription={{
-            active: subActive,
-            planName: activePlanName,
-            expiresLabel: company.subscriptionUntil
-              ? formatDate(company.subscriptionUntil)
-              : null,
-            pendingPayment: Boolean(pendingSubRow),
-          }}
-          initialVacancies={vacancyRows}
-          totalActiveVacancies={totalActiveVacancies}
-          recentApplicants={applicantRows}
-          recentMessages={recentMessageRows}
-        />
-      </ClientMessages>
+      <HrDashboardView
+        locale={langKey}
+        companyName={company.name?.trim() || "Candidator"}
+        pilotUntilFormatted={formatPilotDate(pilotUntilRaw)}
+        activeVacanciesCount={activeVacancies.length}
+        applicationsCount={totalAppsCount}
+        primaryVacancyId={primary?.vacancy.id ?? null}
+        primaryVacancyTitle={primary?.vacancy.title ?? null}
+        primaryFieldStats={primary?.result.stats ?? null}
+        activeVacancyStats={activeVacancyStats}
+        topCandidates={primary?.result.candidates ?? []}
+      />
     );
   }
+
 
   // ================= ADMIN CABINET (UNCHANGED) =================
   const [account, t, tCompany] = await Promise.all([

@@ -1,37 +1,41 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { requireCompanyPage } from "@/backend/company/page";
+import { db } from "@/backend/db";
+import { formatDate } from "@/backend/format-date";
+import { getVacancyRankedCandidates } from "@/backend/match/vacancy-fit";
+import { formatPilotDate, getFreePilotUntil } from "@/backend/settings/pilot";
+import type { SkillTestLocale } from "@/backend/skill-tests/catalog";
+import { HrShell } from "@/frontend/components/company/hr-shell";
+import {
+  HrVacanciesBoard,
+  type HrVacancyTableRow,
+} from "@/frontend/components/company/hr-vacancies-board";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Header");
   return { title: t("vacancies") };
 }
-import { Reveal } from "@/frontend/components/ds/motion";
-import { PlusIcon } from "@/frontend/components/icons";
-import { Pagination } from "@/frontend/components/ui/pagination";
-import { Link } from "@/i18n/navigation";
-import { requireCompanyPage } from "@/backend/company/page";
-import { formatDate } from "@/backend/format-date";
-import { pageSchema } from "@/backend/vacancy/schema";
-import { listVacancies } from "@/backend/vacancy/service";
-import { db } from "@/backend/db";
-import { filterCandidates } from "@/backend/match/candidates";
-import { decisionCounts } from "@/backend/match/decision";
 
-const REVEAL_DELAYS = [0, 75, 150, 225] as const;
-
-export default async function VacanciesPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: string }>;
-}) {
+export default async function VacanciesPage() {
   const { company } = await requireCompanyPage();
+  const locale = await getLocale();
+  const langKey: SkillTestLocale =
+    locale === "kk" || locale === "ru" || locale === "en" ? locale : "uz";
   const t = await getTranslations("Vacancies");
   const tWork = await getTranslations("StudentCv.workTypes");
-  const page = pageSchema.parse((await searchParams).page);
-  const { items, pageCount } = await listVacancies(company.id, page);
-  const ids = items.map((item) => item.id);
-  const [counts, appRows, matchedCountsList] = await Promise.all([
-    decisionCounts(ids),
+
+  const [vacancies, pilotUntilRaw] = await Promise.all([
+    db.vacancy.findMany({
+      where: { companyId: company.id },
+      orderBy: { createdAt: "desc" },
+      take: 100,
+    }),
+    getFreePilotUntil(),
+  ]);
+
+  const ids = vacancies.map((v) => v.id);
+  const [appRows, matchedPairs] = await Promise.all([
     ids.length > 0
       ? db.vacancyApplication.groupBy({
           by: ["vacancyId"],
@@ -43,170 +47,70 @@ export default async function VacanciesPage({
         })
       : [],
     Promise.all(
-      items.map(async (vacancy) => {
-        const { candidates } = await filterCandidates(vacancy);
-        return [vacancy.id, candidates.length] as const;
+      vacancies.map(async (v) => {
+        if (v.status === "CLOSED" || v.status === "CANCELLED") {
+          return [v.id, 0] as const;
+        }
+        const { candidates } = await getVacancyRankedCandidates(v, {
+          limit: v.candidatesNeeded ?? 5,
+          minScore: Math.max(50, v.minMatchPct ?? 50),
+          locale: langKey,
+        });
+        return [v.id, candidates.length] as const;
       }),
     ),
   ]);
-  const appCounts = new Map(appRows.map((r) => [r.vacancyId, r._count._all]));
-  const matchedCounts = new Map(matchedCountsList);
+
+  const appMap = new Map(appRows.map((r) => [r.vacancyId, r._count._all]));
+  const matchMap = new Map(matchedPairs);
+
+  const tableRows: HrVacancyTableRow[] = vacancies.map((v) => {
+    const salaryLabel =
+      v.salaryFrom || v.salaryTo
+        ? [
+            v.salaryFrom ? v.salaryFrom.toLocaleString("en-US") : "",
+            v.salaryTo ? `– ${v.salaryTo.toLocaleString("en-US")}` : "",
+            v.currency,
+          ]
+            .filter(Boolean)
+            .join(" ")
+        : null;
+    const subParts = [
+      v.location,
+      v.workType ? tWork(v.workType) : null,
+      salaryLabel,
+    ].filter(Boolean);
+
+    return {
+      id: v.id,
+      title: v.title,
+      subtitle: subParts.join(" · "),
+      status: v.status,
+      applicationsCount: appMap.get(v.id) ?? 0,
+      matchedCount: matchMap.get(v.id) ?? 0,
+      candidatesNeeded: v.candidatesNeeded ?? 5,
+      createdDate: formatDate(v.createdAt),
+    };
+  });
+
+  const activeCount = vacancies.filter((v) => v.status === "ACTIVE").length;
+  const subSummary: Record<SkillTestLocale, string> = {
+    uz: `${vacancies.length} ta vakansiya · ${activeCount} tasi faol`,
+    kk: `${vacancies.length} vakansiya · ${activeCount} aktiv`,
+    ru: `${vacancies.length} вакансий · ${activeCount} активных`,
+    en: `${vacancies.length} vacancies · ${activeCount} active`,
+  };
 
   return (
-    <div className="page-x font-ui max-w-4xl space-y-6 py-8 sm:py-12">
-      <Reveal>
-        <div className="border-line bg-card/85 shadow-float flex flex-wrap items-center justify-between gap-4 rounded-3xl border p-6 backdrop-blur-xl sm:p-7">
-          <h1 className="text-h2 text-text font-extrabold tracking-tight">
-            {t("title")}
-          </h1>
-          <Link
-            href="/company/vacancies/new"
-            className="bg-primary text-on-primary shadow-primary hover:bg-primary-hover inline-flex items-center gap-2 rounded-2xl px-5 py-2.5 text-xs font-bold transition-all active:scale-[0.98]"
-          >
-            <PlusIcon size={15} />
-            {t("list.new")}
-          </Link>
-        </div>
-      </Reveal>
-
-      {items.length === 0 ? (
-        <Reveal>
-          <div className="border-line bg-card/85 shadow-soft rounded-3xl border p-10 text-center backdrop-blur-md">
-            <p className="text-subtle text-sm font-medium">{t("list.empty")}</p>
-          </div>
-        </Reveal>
-      ) : (
-        <ul className="space-y-3.5">
-          {items.map((vacancy, idx) => {
-            const salaryLabel =
-              vacancy.salaryFrom || vacancy.salaryTo
-                ? [
-                    vacancy.salaryFrom
-                      ? vacancy.salaryFrom.toLocaleString("en-US")
-                      : "",
-                    vacancy.salaryTo
-                      ? `– ${vacancy.salaryTo.toLocaleString("en-US")}`
-                      : "",
-                    vacancy.currency,
-                  ]
-                    .filter(Boolean)
-                    .join(" ")
-                : null;
-            const statusText = t(`list.status.${vacancy.status}`);
-            const statusClass =
-              vacancy.status === "ACTIVE"
-                ? "border-emerald-500/30 bg-success-soft text-success"
-                : vacancy.status === "CLOSED"
-                  ? "border-line bg-card-cool text-subtle"
-                  : "border-red-500/30 bg-danger-soft text-danger";
-            const details = [
-              salaryLabel,
-              vacancy.location,
-              vacancy.workType ? tWork(vacancy.workType) : null,
-              vacancy.minExperienceYears === null
-                ? null
-                : t("list.experience", { years: vacancy.minExperienceYears }),
-            ].filter(Boolean);
-            return (
-              <li key={vacancy.id}>
-                <Reveal delay={REVEAL_DELAYS[idx % 4]}>
-                  <div className="border-line bg-card/90 shadow-soft hover:shadow-float hover:border-primary/40 space-y-3 rounded-3xl border p-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5">
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div className="flex min-w-0 flex-wrap items-center gap-2">
-                        <h2 className="text-text min-w-0 text-lg font-extrabold break-words">
-                          {vacancy.title}
-                        </h2>
-                        <span
-                          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${statusClass}`}
-                        >
-                          {statusText}
-                        </span>
-                      </div>
-                      <span className="text-subtle shrink-0 text-xs font-medium">
-                        {t("list.created", {
-                          date: formatDate(vacancy.createdAt),
-                        })}
-                      </span>
-                    </div>
-                    {counts.has(vacancy.id) ? (
-                      <p className="text-text text-sm font-medium">
-                        {t("list.decisions", {
-                          selected: counts.get(vacancy.id)!.selected,
-                          rejected: counts.get(vacancy.id)!.rejected,
-                        })}
-                      </p>
-                    ) : null}
-                    {details.length > 0 ? (
-                      <p className="text-subtle text-sm">
-                        {details.join(" · ")}
-                      </p>
-                    ) : null}
-                    {vacancy.skills.length > 0 ? (
-                      <ul className="flex flex-wrap gap-1.5">
-                        {vacancy.skills.map((skill) => (
-                          <li
-                            key={skill}
-                            className="border-line bg-card-cool text-text rounded-lg border px-2.5 py-0.5 text-xs font-semibold"
-                          >
-                            {skill}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                    {vacancy.rawText ? (
-                      <p className="text-subtle line-clamp-2 text-sm whitespace-pre-line">
-                        {vacancy.rawText}
-                      </p>
-                    ) : null}
-                    <div className="border-line/70 flex flex-wrap items-center gap-3 border-t pt-3 text-sm font-semibold">
-                      <Link
-                        href={`/company/vacancies/${vacancy.id}/matches`}
-                        className="bg-primary text-on-primary shadow-primary hover:bg-primary-hover inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold transition-all"
-                      >
-                        <span>{t("list.candidates")}</span>
-                        {(matchedCounts.get(vacancy.id) ?? 0) > 0 ? (
-                          <span className="rounded-full bg-white/20 px-1.5 py-0.2 text-[10px] font-black">
-                            {matchedCounts.get(vacancy.id)}
-                          </span>
-                        ) : null}
-                      </Link>
-                      <Link
-                        href={`/company/vacancies/${vacancy.id}/matches?tab=applications`}
-                        className="bg-primary-soft text-primary-text rounded-xl px-3 py-1.5 text-xs font-bold hover:underline"
-                      >
-                        {t("list.applicationsCount", {
-                          count: appCounts.get(vacancy.id) ?? 0,
-                        })}
-                      </Link>
-                      <Link
-                        href={`/company/vacancies/${vacancy.id}`}
-                        className="text-text hover:text-primary-text text-xs font-bold hover:underline"
-                      >
-                        {t("list.edit")}
-                      </Link>
-                      <Link
-                        href={{
-                          pathname: "/company/vacancies/new",
-                          query: { from: vacancy.id },
-                        }}
-                        className="text-subtle hover:text-text text-xs font-bold hover:underline"
-                      >
-                        {t("list.copy")}
-                      </Link>
-                    </div>
-                  </div>
-                </Reveal>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-
-      <Pagination
-        page={page}
-        pageCount={pageCount}
-        pathname="/company/vacancies"
-      />
-    </div>
+    <HrShell
+      locale={langKey}
+      active="vacancies"
+      companyName={company.name?.trim() || "Candidator"}
+      title={t("title")}
+      subtitle={subSummary[langKey]}
+      pilotUntilFormatted={formatPilotDate(pilotUntilRaw)}
+    >
+      <HrVacanciesBoard locale={langKey} initialRows={tableRows} />
+    </HrShell>
   );
 }

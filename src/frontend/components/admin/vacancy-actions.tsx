@@ -6,7 +6,7 @@ import { useRouter } from "@/i18n/navigation";
 
 type Props = {
   vacancyId: string;
-  initialStatus: "ACTIVE" | "CLOSED" | "CANCELLED";
+  initialStatus: "ACTIVE" | "PAUSED" | "CLOSED" | "CANCELLED";
 };
 
 export function AdminVacancyActions({ vacancyId, initialStatus }: Props) {

@@ -569,8 +569,8 @@
     },
     "studentsLink": "Candidate Database (CVs)",
     "statsLink": "Statistics",
-    "freeAccessBanner": "All features are temporarily FREE (open access)",
-    "freeAccessShort": "All features temporarily FREE",
+    "freeAccessBanner": "Free pilot period: all features are free until {date}",
+    "freeAccessShort": "Free pilot access",
     "subscriptionActiveSimple": "Company subscription is active",
     "subscribeCtaTitle": "Subscribe to unlock candidate contacts and PDF resumes",
     "subscribeCtaDesc": "Without a subscription you can view specialties, skills, and AI scores (%). With a plan (from 14,900 UZS), phone, Telegram, email, PDF download, and chat unlock fully.",
@@ -602,7 +602,8 @@
       "status": {
         "ACTIVE": "Active",
         "CLOSED": "Closed",
-        "CANCELLED": "Cancelled"
+        "CANCELLED": "Cancelled",
+        "PAUSED": "Paused"
       }
     },
     "pagination": {
@@ -1914,7 +1915,8 @@
       "updateCv": "Update my CV",
       "myApplications": "My applications",
       "messages": "Messages",
-      "personalityTest": "Personality test"
+      "personalityTest": "Personality test",
+      "skillTests": "Skill tests (Excel, Canva...)"
     },
     "privacyCard": {
       "title": "Privacy & security",

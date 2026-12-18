@@ -569,8 +569,8 @@
     },
     "studentsLink": "Talabanlar bazası (CVlar)",
     "statsLink": "Statistika",
-    "freeAccessBanner": "Barlıq imkaniyatlar waqtınsha BIYPUL (ashıq kiriw)",
-    "freeAccessShort": "Barlıq imkaniyatlar waqtınsha BIYPUL",
+    "freeAccessBanner": "Biypul pilot dáwiri: {date} ge shekem barlıq múmkinshilikler biypul",
+    "freeAccessShort": "Biypul pilot rejimi",
     "subscriptionActiveSimple": "Kompaniya abunası belsendi",
     "subscribeCtaTitle": "Talabanlardıń kontaktleri hám PDF rezyumelerin kóriw ushın abuna alıń",
     "subscribeCtaDesc": "Abunasız barlıq talabanlardıń qánigeligi, kónlikpeleri hám AI bahasın (%) kóresiz. Abuna satıp alıwıńız benen (14 900 sum) telefon, Telegram, email, PDF júklew hám chat tolıq ashıladı.",
@@ -602,7 +602,8 @@
       "status": {
         "ACTIVE": "Belsendi",
         "CLOSED": "Jabılǵan",
-        "CANCELLED": "Biykar etilgen"
+        "CANCELLED": "Biykar etilgen",
+        "PAUSED": "Toqtatılǵan"
       }
     },
     "pagination": {
@@ -1914,7 +1915,8 @@
       "updateCv": "CV imdi jańalaw",
       "myApplications": "Meniń arzalarım",
       "messages": "Xabarlar",
-      "personalityTest": "Minezi testi"
+      "personalityTest": "Minezi testi",
+      "skillTests": "Kónlikpe testleri (Excel, Canva...)"
     },
     "privacyCard": {
       "title": "Kupiyalılıq hám qáwipsizlik",

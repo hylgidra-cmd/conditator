@@ -5,8 +5,10 @@ import { requireAdminPage } from "@/backend/admin/page";
 import { aiStats, platformStats } from "@/backend/admin/service";
 import { db } from "@/backend/db";
 import { formatDate, formatDateTime } from "@/backend/format-date";
+import { getFreePilotUntil } from "@/backend/settings/pilot";
 import styles from "@/frontend/components/admin/admin-studio.module.css";
 import { AiLimitModalButton } from "@/frontend/components/admin/ai-limit-modal-button";
+import { PilotDateCard } from "@/frontend/components/admin/pilot-date-card";
 import { Link } from "@/i18n/navigation";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,12 +26,13 @@ function usdFixed(value: number): string {
 
 export default async function AdminDashboardPage() {
   await requireAdminPage();
-  const [t, tStudio, stats, ai, logs] = await Promise.all([
+  const [t, tStudio, stats, ai, logs, freePilotUntil] = await Promise.all([
     getTranslations("Admin.dashboard"),
     getTranslations("AdminStudio"),
     platformStats(),
     aiStats(),
     recentAdminLogs(10),
+    getFreePilotUntil(),
   ]);
 
   const companyIds = Array.from(
@@ -184,10 +187,13 @@ export default async function AdminDashboardPage() {
     <div className="space-y-6">
       {/* Page Heading */}
       <div>
-        <h1 className="text-[26px] leading-tight font-extrabold tracking-tight text-[#161210] sm:text-[30px] dark:text-[#fbf7f4]">
+        <h1 className="text-[26px] leading-tight font-extrabold tracking-tight text-[#161210] sm:text-[30px]">
           {tStudio("platformStatus")}
         </h1>
       </div>
+
+      {/* TZ-4: Admin Free Pilot End Date Setting */}
+      <PilotDateCard initialDate={freePilotUntil} />
 
       {/* Row 1: 4 Primary Emerald KPI Cards */}
       <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">

@@ -14,7 +14,10 @@ import {
 import { listSupportThreadsForUser } from "@/backend/chat/support-service";
 import { db } from "@/backend/db";
 import { ApiError } from "@/backend/http/errors";
+import { formatPilotDate, getFreePilotUntil } from "@/backend/settings/pilot";
+import type { SkillTestLocale } from "@/backend/skill-tests/catalog";
 import { ChatRoom } from "@/frontend/components/chat/chat-room";
+import { HrShell } from "@/frontend/components/company/hr-shell";
 
 export const dynamic = "force-dynamic";
 
@@ -97,6 +100,38 @@ export default async function ChatPage({
     updatedAt: st.updatedAt.toISOString(),
   }));
 
+  if (user.role === "COMPANY") {
+    const langKey: SkillTestLocale =
+      locale === "kk" || locale === "ru" || locale === "en" ? locale : "uz";
+    const [companyRow, pilotDateRaw] = await Promise.all([
+      db.company.findUnique({
+        where: { userId: user.id },
+        select: { name: true },
+      }),
+      getFreePilotUntil(),
+    ]);
+    return (
+      <HrShell
+        locale={langKey}
+        active="messages"
+        companyName={companyRow?.name?.trim() || "Candidator"}
+        title={t("title")}
+        subtitle={t("subtitleCompany")}
+        pilotUntilFormatted={formatPilotDate(pilotDateRaw)}
+        showNewVacancyBtn={false}
+      >
+        <ChatRoom
+          initialConversations={conversations}
+          initialSupportThreads={supportThreads}
+          currentUserId={user.id}
+          currentUserRole={user.role}
+          selectedConversationId={selectedId}
+          studentCvs={studentCvs}
+        />
+      </HrShell>
+    );
+  }
+
   return (
     <div className="mx-auto max-w-5xl space-y-4 px-2.5 py-4 sm:space-y-6 sm:px-4 sm:py-8">
       <div className="px-1">
@@ -104,11 +139,7 @@ export default async function ChatPage({
           {t("title")}
         </h1>
         <p className="text-muted mt-1 text-xs sm:text-sm">
-          {user.role === "STUDENT"
-            ? t("subtitleStudent")
-            : user.role === "COMPANY"
-              ? t("subtitleCompany")
-              : t("subtitleAdmin")}
+          {user.role === "STUDENT" ? t("subtitleStudent") : t("subtitleAdmin")}
         </p>
       </div>
 

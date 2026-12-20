@@ -234,8 +234,8 @@ export function HrVacanciesBoard({
               onClick={() => setTab(key)}
               className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                 tab === key
-                  ? "bg-[#1c1917] text-white"
-                  : "border border-[#e5ddd6] bg-white text-[#57504a] hover:bg-[#f5f0eb]"
+                  ? "bg-[#A5A6F6] text-[#18181B]"
+                  : "border border-[#E5E7F0] bg-white text-[#52525B] hover:bg-[#F2F3F9]"
               }`}
             >
               {label}
@@ -252,9 +252,9 @@ export function HrVacanciesBoard({
         />
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-[#ece6e0] bg-white shadow-xs">
+      <div className="overflow-x-auto rounded-2xl border border-[#ECEEF5] bg-white">
         <table className="w-full min-w-[720px] text-left text-xs">
-          <thead className="border-b border-[#f0eae4] bg-[#fcfaf8] text-[11px] font-bold text-[#8c847e]">
+          <thead className="border-b border-[#ECEEF5] bg-[#F7F8FC] text-[11px] font-semibold text-[#8E92A4]">
             <tr>
               <th className="px-4 py-3">{c.colVacancy}</th>
               <th className="px-3 py-3">{c.colStatus}</th>

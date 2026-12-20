@@ -84,6 +84,76 @@ const NAV_COPY: Record<
   },
 };
 
+function NavIcon({ name, active }: { name: HrNavKey; active: boolean }) {
+  const cls = active ? "text-[#18181B]" : "text-[#71717A]";
+  const common = {
+    width: 17,
+    height: 17,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.9,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    className: `shrink-0 ${cls}`,
+  };
+
+  if (name === "dashboard") {
+    return (
+      <svg {...common}>
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </svg>
+    );
+  }
+  if (name === "vacancies") {
+    return (
+      <svg {...common}>
+        <rect x="2" y="7" width="20" height="14" rx="2" />
+        <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+      </svg>
+    );
+  }
+  if (name === "candidates") {
+    return (
+      <svg {...common}>
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </svg>
+    );
+  }
+  if (name === "messages") {
+    return (
+      <svg {...common}>
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+    );
+  }
+  if (name === "company") {
+    return (
+      <svg {...common}>
+        <path d="M3 21h18" />
+        <path d="M5 21V7l8-4v18" />
+        <path d="M19 21V11l-6-4" />
+        <path d="M9 9h.01" />
+        <path d="M9 13h.01" />
+        <path d="M9 17h.01" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+      <path d="M12 17h.01" />
+    </svg>
+  );
+}
+
 export function HrShell({
   locale,
   active,
@@ -91,6 +161,7 @@ export function HrShell({
   title,
   subtitle,
   pilotUntilFormatted,
+  showNewVacancyBtn = true,
   headerActions,
   children,
 }: {
@@ -100,6 +171,7 @@ export function HrShell({
   title: string;
   subtitle?: string;
   pilotUntilFormatted?: string | null;
+  showNewVacancyBtn?: boolean;
   headerActions?: ReactNode;
   children: ReactNode;
 }) {
@@ -122,10 +194,10 @@ export function HrShell({
   ];
 
   return (
-    <div className="min-h-[calc(100vh-74px)] bg-[#faf8f6] text-[#1c1917]">
+    <div className="min-h-[calc(100vh-74px)] bg-[#F7F8FC] text-[#18181B]">
       <div className="mx-auto flex max-w-[1440px] flex-col lg:flex-row">
-        {/* Left Sidebar (PDF design) */}
-        <aside className="flex shrink-0 flex-col justify-between border-b border-[#ece6e0] bg-[#fcfaf8] px-4 py-4 lg:min-h-[calc(100vh-74px)] lg:w-60 lg:border-r lg:border-b-0 lg:px-4 lg:py-6">
+        {/* Left Sidebar — Clean White + Soft Lavender-Gray Active State */}
+        <aside className="flex shrink-0 flex-col justify-between border-b border-[#ECEEF5] bg-white px-4 py-4 lg:min-h-[calc(100vh-74px)] lg:w-60 lg:border-r lg:border-b-0 lg:px-4 lg:py-6">
           <div className="space-y-4">
             <nav className="flex flex-wrap gap-1 lg:flex-col">
               {mainItems.map((item) => {
@@ -134,37 +206,53 @@ export function HrShell({
                   <Link
                     key={item.key}
                     href={item.href}
-                    className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-bold transition-colors ${
+                    className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold transition-colors ${
                       isActive
-                        ? "bg-[#efeae5] text-[#1c1917]"
-                        : "text-[#6b635c] hover:bg-[#f4efe9] hover:text-[#1c1917]"
+                        ? "bg-[#F2F3F9] font-bold text-[#18181B]"
+                        : "text-[#636675] hover:bg-[#F7F8FC] hover:text-[#18181B]"
                     }`}
                   >
+                    <NavIcon name={item.key} active={isActive} />
                     <span>{item.label}</span>
                   </Link>
                 );
               })}
 
-              <div className="my-2 hidden border-t border-[#ece6e0] lg:block" />
+              <div className="my-2.5 hidden border-t border-[#ECEEF5] lg:block" />
 
               <Link
                 href="/support"
-                className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-bold transition-colors ${
+                className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold transition-colors ${
                   active === "support"
-                    ? "bg-[#efeae5] text-[#1c1917]"
-                    : "text-[#6b635c] hover:bg-[#f4efe9] hover:text-[#1c1917]"
+                    ? "bg-[#F2F3F9] font-bold text-[#18181B]"
+                    : "text-[#636675] hover:bg-[#F7F8FC] hover:text-[#18181B]"
                 }`}
               >
+                <NavIcon name="support" active={active === "support"} />
                 <span>{c.support}</span>
               </Link>
             </nav>
           </div>
 
-          <div className="mt-4 hidden rounded-2xl border border-[#ece6e0] bg-white p-3.5 lg:block">
-            <p className="text-xs font-extrabold text-[#1c1917]">
-              {c.pilotShort}
-            </p>
-            <p className="mt-1 text-[11px] leading-snug text-[#6b635c]">
+          <div className="mt-4 hidden rounded-2xl border border-[#ECEEF5] bg-[#F7F8FC] p-3.5 lg:block">
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-xs font-extrabold text-[#18181B]">
+                {c.pilotShort}
+              </p>
+              <svg
+                aria-hidden
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#71717A"
+                strokeWidth="2"
+                className="shrink-0"
+              >
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </div>
+            <p className="mt-1 text-[11px] leading-snug text-[#71717A]">
               {pilotUntilFormatted ? c.pilotBanner(pilotUntilFormatted) : c.pilotSub}
             </p>
           </div>
@@ -173,13 +261,13 @@ export function HrShell({
         {/* Main Content */}
         <div className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-7">
           {/* Top Header */}
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#ECEEF5] pb-5">
             <div>
-              <h1 className="text-xl font-extrabold tracking-tight text-[#1c1917] sm:text-2xl">
+              <h1 className="text-xl font-extrabold tracking-tight text-[#18181B] sm:text-2xl">
                 {title}
               </h1>
               {subtitle ? (
-                <p className="mt-0.5 text-xs font-medium text-[#787069]">
+                <p className="mt-0.5 text-xs font-medium text-[#71717A]">
                   {subtitle}
                 </p>
               ) : null}
@@ -187,20 +275,22 @@ export function HrShell({
 
             <div className="flex flex-wrap items-center gap-2.5">
               {headerActions}
-              <Link
-                href="/company/vacancies/new"
-                className="inline-flex h-10 items-center justify-center rounded-xl bg-[#1c1917] px-4 text-xs font-extrabold text-white transition hover:bg-[#332e2b]"
-              >
-                {c.newVacancy}
-              </Link>
-              <div className="hidden items-center gap-2 rounded-full border border-[#ece6e0] bg-white px-3 py-1.5 sm:inline-flex">
-                <span className="inline-flex size-6 items-center justify-center rounded-full bg-[#fbece3] text-[10px] font-extrabold text-[#d8530e]">
+              {showNewVacancyBtn ? (
+                <Link
+                  href="/company/vacancies/new"
+                  className="inline-flex h-10 items-center justify-center rounded-xl bg-[#A5A6F6] px-4 text-xs font-extrabold text-[#18181B] shadow-[0_2px_10px_-2px_rgba(165,166,246,0.65)] transition hover:bg-[#9495F2]"
+                >
+                  {c.newVacancy}
+                </Link>
+              ) : null}
+              <div className="hidden items-center gap-2 rounded-full border border-[#ECEEF5] bg-white px-3 py-1.5 sm:inline-flex">
+                <span className="inline-flex size-6 items-center justify-center rounded-full bg-[#FDECE4] text-[10px] font-extrabold text-[#D85A28]">
                   {initials}
                 </span>
-                <span className="text-xs font-bold text-[#1c1917]">
+                <span className="text-xs font-bold text-[#18181B]">
                   {companyName}
                 </span>
-                <span className="text-[11px] text-[#8c847e]">
+                <span className="text-[11px] text-[#71717A]">
                   · {c.employerBadge}
                 </span>
               </div>

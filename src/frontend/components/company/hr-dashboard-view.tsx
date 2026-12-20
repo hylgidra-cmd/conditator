@@ -19,6 +19,7 @@ const COPY: Record<
   {
     welcome: (name: string) => string;
     subtitle: string;
+    exportBtn: string;
     kpiActive: string;
     kpiActiveSub: string;
     kpiApps: string;
@@ -44,6 +45,7 @@ const COPY: Record<
   uz: {
     welcome: (n) => `Xush kelibsiz, ${n}`,
     subtitle: "Vakansiyalar va eng mos nomzodlar bo'yicha umumiy ko'rinish",
+    exportBtn: "Hisobot yuklash",
     kpiActive: "Faol vakansiyalar",
     kpiActiveSub: "hozir ochiq",
     kpiApps: "Yangi arizalar",
@@ -69,6 +71,7 @@ const COPY: Record<
   kk: {
     welcome: (n) => `Xosh keldińiz, ${n}`,
     subtitle: "Vakansiyalar hám eń sáykes candidatorlar boyınsha ulıwma kórinis",
+    exportBtn: "Esabat júklew",
     kpiActive: "Aktiv vakansiyalar",
     kpiActiveSub: "házir ashıq",
     kpiApps: "Jańa arzalar",
@@ -94,6 +97,7 @@ const COPY: Record<
   ru: {
     welcome: (n) => `Добро пожаловать, ${n}`,
     subtitle: "Сводка по активным вакансиям и лучшим кандидатам",
+    exportBtn: "Скачать отчёт",
     kpiActive: "Активные вакансии",
     kpiActiveSub: "открыты сейчас",
     kpiApps: "Новые отклики",
@@ -119,6 +123,7 @@ const COPY: Record<
   en: {
     welcome: (n) => `Welcome, ${n}`,
     subtitle: "Overview of your active vacancies and top matching candidates",
+    exportBtn: "Download report",
     kpiActive: "Active vacancies",
     kpiActiveSub: "currently open",
     kpiApps: "New applications",
@@ -183,62 +188,130 @@ export function HrDashboardView({
       title={c.welcome(companyName)}
       subtitle={c.subtitle}
       pilotUntilFormatted={pilotUntilFormatted}
+      headerActions={
+        <Link
+          href="/company/stats"
+          className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#E5E7F0] bg-white px-3.5 text-xs font-bold text-[#18181B] transition hover:bg-[#F7F8FC]"
+        >
+          <svg
+            aria-hidden
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>{c.exportBtn}</span>
+        </Link>
+      }
     >
-      {/* 4 KPI Cards (PDF Page 1 — without crossed-out middle charts) */}
+      {/* 4 KPI Cards — Periwinkle Lavender Hero Card + 3 Crisp White Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-2xl border border-[#ece6e0] bg-white p-5 shadow-xs">
-          <p className="text-xs font-bold text-[#787069]">{c.kpiActive}</p>
-          <p className="mt-2 text-3xl font-extrabold text-[#1c1917] tabular-nums">
-            {activeVacanciesCount}
-          </p>
-          <p className="mt-1 text-xs text-[#8c847e]">{c.kpiActiveSub}</p>
+        <div className="relative overflow-hidden rounded-2xl bg-[#A5A6F6] p-5 text-[#18181B] shadow-[0_6px_20px_-6px_rgba(165,166,246,0.65)]">
+          <div className="flex items-start justify-between">
+            <span className="inline-flex size-9 items-center justify-center rounded-xl bg-white/90 text-[#18181B] shadow-xs">
+              <svg
+                aria-hidden
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <rect x="2" y="7" width="20" height="14" rx="2" />
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+              </svg>
+            </span>
+            <svg
+              aria-hidden
+              width="52"
+              height="44"
+              viewBox="0 0 64 54"
+              fill="none"
+              className="opacity-90"
+            >
+              <rect x="14" y="6" width="32" height="38" rx="5" fill="#FFF7F2" stroke="#18181B" strokeWidth="1.8" />
+              <path d="M22 18h16M22 25h12M22 32h14" stroke="#18181B" strokeWidth="1.8" strokeLinecap="round" />
+              <circle cx="48" cy="36" r="10" fill="#F08A5D" stroke="#18181B" strokeWidth="1.8" />
+              <path d="M44 36l3 3 5-6" stroke="#18181B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <p className="mt-4 text-xs font-bold text-[#18181B]/80">{c.kpiActive}</p>
+          <div className="mt-1 flex items-baseline gap-2.5">
+            <span className="text-3xl font-black tracking-tight tabular-nums">
+              {activeVacanciesCount}
+            </span>
+            <span className="rounded-full bg-white/40 px-2 py-0.5 text-[11px] font-bold text-[#18181B]">
+              {c.kpiActiveSub}
+            </span>
+          </div>
         </div>
 
-        <div className="rounded-2xl border border-[#ece6e0] bg-white p-5 shadow-xs">
-          <p className="text-xs font-bold text-[#787069]">{c.kpiApps}</p>
-          <p className="mt-2 text-3xl font-extrabold text-[#1c1917] tabular-nums">
-            {applicationsCount}
-          </p>
-          <p className="mt-1 text-xs text-[#8c847e]">{c.kpiAppsSub}</p>
+        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-5">
+          <p className="text-xs font-bold text-[#71717A]">{c.kpiApps}</p>
+          <div className="mt-3 flex items-end justify-between gap-2">
+            <div>
+              <p className="text-3xl font-extrabold text-[#18181B] tabular-nums">
+                {applicationsCount}
+              </p>
+              <p className="mt-1 text-xs text-[#8E92A4]">{c.kpiAppsSub}</p>
+            </div>
+            <span className="rounded-full bg-[#F2F3F9] px-2.5 py-0.5 text-[11px] font-bold text-[#5A5CE6]">
+              ↗
+            </span>
+          </div>
         </div>
 
-        <div className="rounded-2xl border border-[#ece6e0] bg-white p-5 shadow-xs">
-          <p className="text-xs font-bold text-[#787069]">{c.kpiField}</p>
-          <p className="mt-2 text-3xl font-extrabold text-[#1c1917] tabular-nums">
+        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-5">
+          <p className="text-xs font-bold text-[#71717A]">{c.kpiField}</p>
+          <p className="mt-3 text-3xl font-extrabold text-[#18181B] tabular-nums">
             {primaryFieldStats?.total ?? 0}
           </p>
-          <p className="mt-1 text-[11px] font-medium text-[#787069]">
+          <p className="mt-1 text-[11px] font-medium text-[#71717A]">
             {primaryFieldStats
               ? `80%+: ${primaryFieldStats.buckets["80-100"]} · 50–79%: ${primaryFieldStats.buckets["50-79"]} · <50%: ${primaryFieldStats.buckets["0-49"]}`
               : "—"}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#ece6e0] bg-white p-5 shadow-xs">
-          <p className="text-xs font-bold text-[#787069]">{c.kpiAvg}</p>
-          <p className="mt-2 text-3xl font-extrabold text-[#1c1917] tabular-nums">
-            {avgMatch}%
-          </p>
-          <p className="mt-1 text-xs text-[#8c847e]">{c.kpiAvgSub}</p>
+        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-5">
+          <p className="text-xs font-bold text-[#71717A]">{c.kpiAvg}</p>
+          <div className="mt-3 flex items-end justify-between gap-2">
+            <div>
+              <p className="text-3xl font-extrabold text-[#18181B] tabular-nums">
+                {avgMatch}%
+              </p>
+              <p className="mt-1 text-xs text-[#8E92A4]">{c.kpiAvgSub}</p>
+            </div>
+            <span className="rounded-full bg-[#FDECE4] px-2.5 py-0.5 text-[11px] font-bold text-[#D85A28]">
+              {avgMatch >= 80 ? "80%+" : "50%+"}
+            </span>
+          </div>
         </div>
       </div>
 
       {/* Per-Active-Vacancy Field Stats (TZ-4 #1 — numbers only, no CVs) */}
       {activeVacancyStats.length > 0 ? (
-        <div className="mt-5 rounded-2xl border border-[#ece6e0] bg-white p-5 shadow-xs">
-          <h2 className="text-sm font-extrabold text-[#1c1917]">
+        <div className="mt-5 rounded-2xl border border-[#ECEEF5] bg-white p-5">
+          <h2 className="text-sm font-extrabold text-[#18181B]">
             {c.fieldBlockTitle}
           </h2>
           <ul className="mt-3 space-y-2">
             {activeVacancyStats.map((item) => (
               <li
                 key={item.vacancyId}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#fcfaf8] px-3.5 py-2.5 text-xs"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F7F8FC] px-3.5 py-2.5 text-xs"
               >
-                <span className="font-bold text-[#1c1917]">
+                <span className="font-bold text-[#18181B]">
                   {item.vacancyTitle}
                 </span>
-                <span className="font-medium text-[#57504a]">
+                <span className="font-medium text-[#52525B]">
                   {c.fieldLine(
                     item.stats.field,
                     item.stats.total,
@@ -253,17 +326,17 @@ export function HrDashboardView({
         </div>
       ) : null}
 
-      {/* Top Matching Candidates Table (PDF Page 1) */}
-      <div className="mt-5 rounded-2xl border border-[#ece6e0] bg-white p-5 shadow-xs">
+      {/* Top Matching Candidates Table (Mockup #2) */}
+      <div className="mt-5 rounded-2xl border border-[#ECEEF5] bg-white p-5">
         {!primaryVacancyId ? (
           <div className="py-8 text-center">
-            <h2 className="text-base font-extrabold text-[#1c1917]">
+            <h2 className="text-base font-extrabold text-[#18181B]">
               {c.emptyTitle}
             </h2>
-            <p className="mt-1 text-xs text-[#6b635c]">{c.emptyDesc}</p>
+            <p className="mt-1 text-xs text-[#71717A]">{c.emptyDesc}</p>
             <Link
               href="/company/vacancies/new"
-              className="mt-4 inline-flex h-10 items-center justify-center rounded-xl bg-[#1c1917] px-5 text-xs font-extrabold text-white hover:bg-[#332e2b]"
+              className="mt-4 inline-flex h-10 items-center justify-center rounded-xl bg-[#A5A6F6] px-5 text-xs font-extrabold text-[#18181B] hover:bg-[#9495F2]"
             >
               {c.postBtn}
             </Link>
@@ -271,81 +344,86 @@ export function HrDashboardView({
         ) : (
           <>
             <div className="mb-4 flex items-center justify-between gap-3">
-              <h2 className="text-base font-extrabold text-[#1c1917]">
+              <h2 className="text-base font-extrabold text-[#18181B]">
                 {c.topTitle(primaryVacancyTitle ?? "")}
               </h2>
               <Link
                 href={`/company/students?vacancyId=${primaryVacancyId}`}
-                className="text-xs font-bold text-[#d8530e] hover:underline"
+                className="text-xs font-bold text-[#6C6CE5] hover:underline"
               >
                 {c.viewAll}
               </Link>
             </div>
 
             {topCandidates.length === 0 ? (
-              <p className="py-6 text-center text-xs text-[#787069]">
+              <p className="py-6 text-center text-xs text-[#71717A]">
                 {c.emptyDesc}
               </p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[620px] text-left text-xs">
-                  <thead className="border-b border-[#f0eae4] text-[11px] font-bold text-[#8c847e]">
+                <table className="w-full min-w-[640px] text-left text-xs">
+                  <thead className="border-b border-[#ECEEF5] text-[11px] font-semibold text-[#8E92A4]">
                     <tr>
-                      <th className="py-2 pr-3">{c.colNum}</th>
-                      <th className="py-2 pr-3">{c.colCandidate}</th>
-                      <th className="py-2 pr-3">{c.colMatch}</th>
-                      <th className="py-2 pr-3">{c.colSkills}</th>
-                      <th className="py-2">{c.colTests}</th>
+                      <th className="py-2.5 pr-3">{c.colNum}</th>
+                      <th className="py-2.5 pr-3">{c.colCandidate}</th>
+                      <th className="py-2.5 pr-3">{c.colMatch}</th>
+                      <th className="py-2.5 pr-3">{c.colSkills}</th>
+                      <th className="py-2.5">{c.colTests}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#f2ece6]">
+                  <tbody className="divide-y divide-[#F2F3F9]">
                     {topCandidates.map((cand, idx) => (
-                      <tr key={cand.cvId} className="hover:bg-[#fcfaf8]">
-                        <td className="py-3 pr-3 font-bold text-[#8c847e]">
+                      <tr key={cand.cvId} className="hover:bg-[#F7F8FC]/80">
+                        <td className="py-3.5 pr-3 font-semibold text-[#8E92A4]">
                           {idx + 1}
                         </td>
-                        <td className="py-3 pr-3">
+                        <td className="py-3.5 pr-3">
                           <Link
                             href={`/company/vacancies/${primaryVacancyId}/candidates/${cand.cvId}`}
-                            className="font-extrabold text-[#1c1917] hover:text-[#d8530e]"
+                            className="inline-flex items-center gap-2.5 font-bold text-[#18181B] hover:text-[#5A5CE6]"
                           >
-                            {cand.fullName}
+                            <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[#FDECE4] text-[10px] font-extrabold text-[#D85A28]">
+                              {cand.initials}
+                            </span>
+                            <span>{cand.fullName}</span>
                           </Link>
                         </td>
-                        <td className="py-3 pr-3">
-                          <div className="flex items-center gap-2.5">
-                            <div className="h-2 w-28 overflow-hidden rounded-full bg-[#f0eae4]">
+                        <td className="py-3.5 pr-3">
+                          <div className="flex items-center gap-3">
+                            <div className="h-2 w-28 overflow-hidden rounded-full bg-[#ECEEF5]">
                               <div
                                 className={`h-full rounded-full ${
                                   cand.matchScore >= 80
-                                    ? "bg-emerald-600"
-                                    : "bg-amber-500"
+                                    ? "bg-[#A5A6F6]"
+                                    : "bg-[#F08A5D]"
                                 }`}
                                 style={{ width: `${cand.matchScore}%` }}
                               />
                             </div>
-                            <span className="font-extrabold text-[#1c1917] tabular-nums">
+                            <span className="font-extrabold text-[#18181B] tabular-nums">
                               {cand.matchScore}%
                             </span>
                           </div>
                         </td>
-                        <td className="py-3 pr-3 font-bold text-[#57504a] tabular-nums">
+                        <td className="py-3.5 pr-3 font-bold text-[#71717A] tabular-nums">
                           {cand.skillsMatched}/{cand.skillsTotal}
                         </td>
-                        <td className="py-3">
+                        <td className="py-3.5">
                           {cand.skillTests.length > 0 ? (
                             <div className="flex flex-wrap gap-1.5">
                               {cand.skillTests.map((t) => (
                                 <span
                                   key={t.skillKey}
-                                  className="rounded-lg bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700"
+                                  className="rounded-lg border border-[#ECEEF5] bg-[#F7F8FC] px-2.5 py-0.5 text-[11px] font-semibold text-[#18181B]"
                                 >
                                   ✓ {t.skillName} · {t.levelLabel}
                                 </span>
                               ))}
                             </div>
                           ) : (
-                            <span className="text-[#8c847e]">{c.noTests}</span>
+                            <span className="rounded-lg bg-[#FDECE4] px-2.5 py-0.5 text-[11px] font-semibold text-[#B85227]">
+                              {c.noTests}
+                            </span>
                           )}
                         </td>
                       </tr>

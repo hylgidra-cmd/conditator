@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { companyAccess } from "@/backend/company/access";
 import { requireCompanyPage } from "@/backend/company/page";
 import { publicCompany } from "@/backend/company/profile";
@@ -7,11 +7,12 @@ import { formatDate } from "@/backend/format-date";
 import { FREE_ACCESS_MODE } from "@/backend/payment/free-mode";
 import { isCompanySubscribedOrUnlocked } from "@/backend/payment/service";
 import { formatPilotDate, getFreePilotUntil } from "@/backend/settings/pilot";
+import type { SkillTestLocale } from "@/backend/skill-tests/catalog";
+import { LogoutButton } from "@/frontend/components/auth/logout-button";
 import { CompanyLogo } from "@/frontend/components/company/company-logo";
 import { CompanyProfileForm } from "@/frontend/components/company/company-profile-form";
 import { CompanySubscribeButton } from "@/frontend/components/company/company-subscription-plans";
-import { Reveal } from "@/frontend/components/ds/motion";
-import { UsersIcon } from "@/frontend/components/icons";
+import { HrShell } from "@/frontend/components/company/hr-shell";
 import { Link } from "@/i18n/navigation";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,17 +20,81 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title") };
 }
 
-const TONE = {
-  PENDING: "border-primary/30 bg-primary-soft text-primary-text",
-  APPROVED: "border-emerald-500/30 bg-success-soft text-success",
-  REJECTED: "border-red-500/30 bg-danger-soft text-danger",
-} as const;
+const COPY: Record<
+  SkillTestLocale,
+  {
+    subtitle: string;
+    completenessTitle: string;
+    logoItem: string;
+    descItem: string;
+    contactItem: string;
+    approvalItem: string;
+    approvalTitle: string;
+    securityTitle: string;
+    changePassword: string;
+    logout: string;
+  }
+> = {
+  uz: {
+    subtitle: "Profil, tasdiqlash va xavfsizlik",
+    completenessTitle: "Profil to'liqligi",
+    logoItem: "Logo",
+    descItem: "Tavsif",
+    contactItem: "Aloqa ma'lumotlari",
+    approvalItem: "Tasdiqlash",
+    approvalTitle: "Tasdiqlash holati",
+    securityTitle: "Xavfsizlik",
+    changePassword: "Parolni o'zgartirish",
+    logout: "Chiqish",
+  },
+  kk: {
+    subtitle: "Profil, tastıyıqlaw hám qáwipsizlik",
+    completenessTitle: "Profil tolıqlıǵı",
+    logoItem: "Logo",
+    descItem: "Sıpatlama",
+    contactItem: "Baylanıs maǵlıwmatları",
+    approvalItem: "Tastıyıqlaw",
+    approvalTitle: "Tastıyıqlaw jaǵdayı",
+    securityTitle: "Qáwipsizlik",
+    changePassword: "Paroldi ózgertiw",
+    logout: "Shıǵıw",
+  },
+  ru: {
+    subtitle: "Профиль, подтверждение и безопасность",
+    completenessTitle: "Заполненность профиля",
+    logoItem: "Логотип",
+    descItem: "Описание",
+    contactItem: "Контактные данные",
+    approvalItem: "Подтверждение",
+    approvalTitle: "Статус подтверждения",
+    securityTitle: "Безопасность",
+    changePassword: "Изменить пароль",
+    logout: "Выйти",
+  },
+  en: {
+    subtitle: "Profile, verification, and security",
+    completenessTitle: "Profile completeness",
+    logoItem: "Logo",
+    descItem: "Description",
+    contactItem: "Contact details",
+    approvalItem: "Verification",
+    approvalTitle: "Verification status",
+    securityTitle: "Security",
+    changePassword: "Change password",
+    logout: "Log out",
+  },
+};
 
 export default async function CompanyPage() {
   const { company } = await requireCompanyPage();
+  const locale = await getLocale();
+  const langKey: SkillTestLocale =
+    locale === "kk" || locale === "ru" || locale === "en" ? locale : "uz";
+  const c = COPY[langKey];
   const t = await getTranslations("Company");
   const access = companyAccess(company);
   const view = publicCompany(company);
+
   const [hasActiveAbuna, pilotDateRaw] = await Promise.all([
     access.subscriptionActive
       ? Promise.resolve(true)
@@ -38,167 +103,140 @@ export default async function CompanyPage() {
   ]);
   const pilotDate = formatPilotDate(pilotDateRaw);
 
-  const studentsLinkLabel = t("studentsLink");
-  const statsLinkLabel = t("statsLink");
-  const subscribeCtaTitle = t("subscribeCtaTitle");
-  const subscribeCtaDesc = t("subscribeCtaDesc");
-  const allPlansLinkLabel = t("allPlansLink");
   const buySubBtnLabel = t("buySubBtn");
   const extendSubBtnLabel = t("extendSubBtn");
 
+  const hasLogo = Boolean(view.hasLogo);
+  const hasDesc = Boolean(company.description?.trim() || company.industry?.trim());
+  const hasContact = Boolean(company.contactPerson?.trim() || company.contactEmail?.trim());
+  const isApproved = company.approval === "APPROVED";
+
+  const checklist = [
+    { key: "logo", done: hasLogo, label: `${hasLogo ? "✓" : "○"} ${c.logoItem}` },
+    { key: "desc", done: hasDesc, label: `${hasDesc ? "✓" : "○"} ${c.descItem}` },
+    {
+      key: "contact",
+      done: hasContact,
+      label: `${hasContact ? "✓" : "○"} ${c.contactItem}`,
+    },
+    {
+      key: "approval",
+      done: isApproved,
+      label: `${isApproved ? "✓" : "○"} ${c.approvalItem}`,
+    },
+  ];
+  const doneCount = checklist.filter((i) => i.done).length;
+  const pct = Math.round((doneCount / checklist.length) * 100);
+  const pctText = `${pct}%`;
+
+  const subText = FREE_ACCESS_MODE
+    ? pilotDate
+      ? t("freeAccessBanner", { date: pilotDate })
+      : t("freeAccessShort")
+    : hasActiveAbuna
+      ? company.subscriptionUntil && company.subscriptionUntil > new Date()
+        ? t("status.subscriptionActive", {
+            date: formatDate(company.subscriptionUntil),
+          })
+        : t("subscriptionActiveSimple")
+      : t("status.subscriptionInactive");
+
+  const approvalBadgeText = `${isApproved ? "✓ " : ""}${t(`status.${company.approval}`)}`;
+
   return (
-    <div className="page-x font-ui max-w-4xl space-y-6 py-8 sm:py-12">
-      <Reveal>
-        <div className="border-line bg-card/85 shadow-float relative overflow-hidden rounded-3xl border p-6 backdrop-blur-xl sm:p-8">
-          <div
-            aria-hidden
-            className="bg-primary/10 pointer-events-none absolute -top-24 -right-24 size-64 rounded-full blur-3xl"
-          />
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
-            <h1 className="text-h2 text-text font-extrabold tracking-tight">
-              {t("title")}
-            </h1>
-            <div className="flex flex-wrap gap-2.5">
-              <Link
-                href="/company/students"
-                className="border-line bg-canvas text-text hover:border-primary inline-flex items-center gap-1.5 rounded-2xl border px-4 py-2.5 text-xs font-bold transition-colors"
-              >
-                <UsersIcon size={14} />
-                {studentsLinkLabel}
-              </Link>
-              <Link
-                href="/company/stats"
-                className="border-line bg-canvas text-text hover:border-primary inline-flex items-center gap-1.5 rounded-2xl border px-4 py-2.5 text-xs font-bold transition-colors"
-              >
-                {statsLinkLabel}
-              </Link>
-              {!FREE_ACCESS_MODE ? (
-                <Link
-                  href="/company/billing"
-                  className="border-line bg-canvas text-text hover:border-primary rounded-2xl border px-4 py-2.5 text-xs font-bold transition-colors"
-                >
-                  {t("billingLink")}
-                </Link>
-              ) : null}
-              <Link
-                href="/company/vacancies"
-                className="bg-primary text-on-primary shadow-primary hover:bg-primary-hover rounded-2xl px-5 py-2.5 text-xs font-bold transition-all active:scale-[0.98]"
-              >
-                {t("vacanciesLink")}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </Reveal>
-
-      {/* Prominent Company Subscription Purchase Banner */}
-      {!hasActiveAbuna ? (
-        <Reveal delay={75}>
-          <section className="relative overflow-hidden rounded-3xl border border-emerald-500/35 bg-gradient-to-br from-[#100c0a] via-[#191310] to-[#2f1f17] p-6 text-white shadow-[0_20px_50px_-15px_rgba(16, 12, 10, 0.55)]">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="max-w-xl space-y-1.5">
-                <h2 className="text-base font-black text-white sm:text-lg">
-                  {subscribeCtaTitle}
-                </h2>
-                <p className="text-xs leading-relaxed text-emerald-100/80 sm:text-sm">
-                  {subscribeCtaDesc}
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <CompanySubscribeButton
-                  variant="dark"
-                  label={buySubBtnLabel}
-                />
-                <Link
-                  href="/company/billing"
-                  className="rounded-2xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-extrabold text-white transition-colors hover:bg-white/20"
-                >
-                  {allPlansLinkLabel}
-                </Link>
-              </div>
-            </div>
-          </section>
-        </Reveal>
-      ) : null}
-
-      <Reveal delay={75}>
-        <section className="border-line bg-card/90 shadow-soft space-y-3.5 rounded-3xl border p-6 backdrop-blur-md">
-          <h2 className="text-text text-lg font-extrabold">
-            {t("status.title")}
-          </h2>
-          <p
-            role="status"
-            className={`rounded-2xl border px-4 py-2.5 text-sm font-semibold ${TONE[company.approval]}`}
-          >
-            {t(`status.${company.approval}`)}
-          </p>
-          <div
-            className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 text-sm font-medium ${hasActiveAbuna ? TONE.APPROVED : "border-line bg-card-cool/50 text-subtle"}`}
-          >
-            <span>
-              {FREE_ACCESS_MODE
-                ? pilotDate
-                  ? t("freeAccessBanner", { date: pilotDate })
-                  : t("freeAccessShort")
-                : hasActiveAbuna
-                  ? company.subscriptionUntil &&
-                    company.subscriptionUntil > new Date()
-                    ? t("status.subscriptionActive", {
-                        date: formatDate(company.subscriptionUntil),
-                      })
-                    : t("subscriptionActiveSimple")
-                  : t("status.subscriptionInactive")}
-            </span>
-            {!FREE_ACCESS_MODE ? (
-              <CompanySubscribeButton
-                variant="compact"
-                label={hasActiveAbuna ? extendSubBtnLabel : buySubBtnLabel}
-              />
-            ) : null}
-          </div>
-          {company.approval === "APPROVED" ? (
-            <div className="flex flex-wrap gap-3 pt-1">
-              <Link
-                href="/company/students"
-                className="bg-primary text-on-primary shadow-primary hover:bg-primary-hover inline-flex items-center gap-1.5 rounded-2xl px-5 py-2.5 text-xs font-bold transition-all"
-              >
-                <UsersIcon size={14} />
-                {studentsLinkLabel}
-              </Link>
-              <Link
-                href="/company/vacancies/new"
-                className="border-line bg-canvas text-text hover:border-primary rounded-2xl border px-5 py-2.5 text-xs font-bold transition-colors"
-              >
-                {t("postVacancyLink")}
-              </Link>
-              <Link
-                href="/company/vacancies"
-                className="border-line bg-canvas text-text hover:border-primary rounded-2xl border px-5 py-2.5 text-xs font-bold transition-colors"
-              >
-                {t("vacanciesLink")}
-              </Link>
-            </div>
-          ) : null}
-        </section>
-      </Reveal>
-
-      <Reveal delay={150}>
-        <section className="border-line bg-card/90 shadow-soft space-y-5 rounded-3xl border p-6 backdrop-blur-md">
-          <h2 className="text-text text-lg font-extrabold">
+    <HrShell
+      locale={langKey}
+      active="company"
+      companyName={company.name?.trim() || "Candidator"}
+      title={t("title")}
+      subtitle={c.subtitle}
+      pilotUntilFormatted={pilotDate}
+      showNewVacancyBtn={false}
+    >
+      <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
+        {/* Left: Company Profile Form (Mockup #4) */}
+        <section className="space-y-5 rounded-2xl border border-[#ECEEF5] bg-white p-6">
+          <h2 className="text-base font-extrabold text-[#18181B]">
             {t("profile.title")}
           </h2>
-          <div className="border-line/70 border-b pb-5">
-            <p className="text-subtle mb-2 text-xs font-bold uppercase">
+          <div className="border-b border-[#ECEEF5] pb-5">
+            <p className="mb-2 text-xs font-bold text-[#71717A] uppercase">
               {t("logo.title")}
             </p>
             <CompanyLogo initialHasLogo={view.hasLogo} />
           </div>
-          <CompanyProfileForm
-            initial={view}
-            isApproved={company.approval === "APPROVED"}
-          />
+          <CompanyProfileForm initial={view} isApproved={isApproved} />
         </section>
-      </Reveal>
-    </div>
+
+        {/* Right Sidebar: Completeness Lavender Card + Approval + Security */}
+        <aside className="space-y-4">
+          <section className="rounded-2xl bg-[#A5A6F6] p-5 text-[#18181B] shadow-[0_6px_20px_-6px_rgba(165,166,246,0.65)]">
+            <p className="text-xs font-bold text-[#18181B]/80">
+              {c.completenessTitle}
+            </p>
+            <p className="mt-1 text-3xl font-black tracking-tight tabular-nums">
+              {pctText}
+            </p>
+            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/40">
+              <div
+                className="h-full rounded-full bg-[#F08A5D]"
+                style={{ width: `${pct}%` }}
+              />
+            </div>
+            <div className="mt-4 flex flex-col items-start gap-2">
+              {checklist.map((item) => (
+                <span
+                  key={item.key}
+                  className="inline-flex items-center rounded-full bg-[#18181B] px-3 py-1 text-[11px] font-bold text-white"
+                >
+                  {item.label}
+                </span>
+              ))}
+            </div>
+          </section>
+
+          <section className="rounded-2xl border border-[#ECEEF5] bg-white p-5">
+            <h3 className="text-sm font-extrabold text-[#18181B]">
+              {c.approvalTitle}
+            </h3>
+            <p
+              className={`mt-2.5 rounded-xl px-3 py-2 text-xs font-bold ${
+                isApproved
+                  ? "bg-emerald-50 text-emerald-700"
+                  : "bg-[#FDECE4] text-[#B85227]"
+              }`}
+            >
+              {approvalBadgeText}
+            </p>
+            <p className="mt-2.5 text-xs leading-relaxed text-[#71717A]">
+              {subText}
+            </p>
+            {!FREE_ACCESS_MODE ? (
+              <div className="mt-3">
+                <CompanySubscribeButton
+                  variant="compact"
+                  label={hasActiveAbuna ? extendSubBtnLabel : buySubBtnLabel}
+                />
+              </div>
+            ) : null}
+          </section>
+
+          <section className="space-y-2.5 rounded-2xl border border-[#ECEEF5] bg-white p-5">
+            <h3 className="text-sm font-extrabold text-[#18181B]">
+              {c.securityTitle}
+            </h3>
+            <Link
+              href="/change-password"
+              className="flex h-10 w-full items-center justify-center rounded-xl border border-[#E5E7F0] bg-white text-xs font-bold text-[#18181B] transition hover:bg-[#F7F8FC]"
+            >
+              {c.changePassword}
+            </Link>
+            <LogoutButton
+              className="flex h-10 w-full cursor-pointer items-center justify-center rounded-xl border border-[#F08A5D] bg-white text-xs font-bold text-[#B85227] transition hover:bg-[#FDECE4]"
+            />
+          </section>
+        </aside>
+      </div>
+    </HrShell>
   );
 }

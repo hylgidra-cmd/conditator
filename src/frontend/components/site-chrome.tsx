@@ -8,8 +8,9 @@ function useIsDashboard() {
   return pathname === "/dashboard" || pathname.startsWith("/dashboard/");
 }
 
-function useIsCompanyHrWorkspace(isCompany?: boolean) {
+function useIsFullBleedShell(isCompany?: boolean) {
   const pathname = usePathname();
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) return true;
   if (!isCompany) return false;
   return (
     pathname === "/account" ||
@@ -19,7 +20,7 @@ function useIsCompanyHrWorkspace(isCompany?: boolean) {
   );
 }
 
-/** Sayt header/footer i. Ish beruvchi HR kabinetida ikki qavatli header chiqmasligi uchun yashiriladi. */
+/** Sayt header/footer i. Ish beruvchi HR va Admin kabinetida ikki qavatli header chiqmasligi uchun yashiriladi. */
 export function SiteChrome({
   children,
   isCompany,
@@ -28,11 +29,11 @@ export function SiteChrome({
   isCompany?: boolean;
 }) {
   const isDash = useIsDashboard();
-  const isHr = useIsCompanyHrWorkspace(isCompany);
-  return isDash || isHr ? null : children;
+  const isShell = useIsFullBleedShell(isCompany);
+  return isDash || isShell ? null : children;
 }
 
-/** Kabinet, kirish va chat sahifalarida marketing footer yashiriladi. */
+/** Kabinet, kirish, admin va chat sahifalarida marketing footer yashiriladi. */
 export function SiteFooterChrome({
   children,
   isCompany,
@@ -42,10 +43,10 @@ export function SiteFooterChrome({
 }) {
   const pathname = usePathname();
   const isDash = useIsDashboard();
-  const isHr = useIsCompanyHrWorkspace(isCompany);
+  const isShell = useIsFullBleedShell(isCompany);
   if (
     isDash ||
-    isHr ||
+    isShell ||
     pathname === "/account" ||
     pathname === "/login" ||
     pathname === "/register" ||

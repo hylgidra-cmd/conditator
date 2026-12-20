@@ -21,6 +21,7 @@ const NAV_COPY: Record<
     messages: string;
     company: string;
     support: string;
+    settings: string;
     employerBadge: string;
     newVacancy: string;
     pilotShort: string;
@@ -35,6 +36,7 @@ const NAV_COPY: Record<
     messages: "Xabarlar",
     company: "Kompaniya",
     support: "Yordam markazi",
+    settings: "Sozlamalar",
     employerBadge: "Ish beruvchi",
     newVacancy: "+ Vakansiya joylash",
     pilotShort: "Bepul pilot rejimi",
@@ -48,6 +50,7 @@ const NAV_COPY: Record<
     messages: "Xabarlar",
     company: "Kompaniya",
     support: "Járdem orayı",
+    settings: "Sazlawlar",
     employerBadge: "Jumıs beriwshi",
     newVacancy: "+ Vakansiya jaylastırıw",
     pilotShort: "Biypul pilot rejimi",
@@ -62,6 +65,7 @@ const NAV_COPY: Record<
     messages: "Сообщения",
     company: "Компания",
     support: "Центр поддержки",
+    settings: "Настройки",
     employerBadge: "Работодатель",
     newVacancy: "+ Новая вакансия",
     pilotShort: "Бесплатный пилотный доступ",
@@ -76,6 +80,7 @@ const NAV_COPY: Record<
     messages: "Messages",
     company: "Company",
     support: "Support Center",
+    settings: "Settings",
     employerBadge: "Employer",
     newVacancy: "+ Post vacancy",
     pilotShort: "Free pilot access",
@@ -230,6 +235,28 @@ export function HrShell({
               >
                 <NavIcon name="support" active={active === "support"} />
                 <span>{c.support}</span>
+              </Link>
+
+              <Link
+                href="/company"
+                className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold text-[#636675] transition-colors hover:bg-[#F7F8FC] hover:text-[#18181B]"
+              >
+                <svg
+                  aria-hidden
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="shrink-0 text-[#71717A]"
+                >
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+                <span>{c.settings}</span>
               </Link>
             </nav>
           </div>

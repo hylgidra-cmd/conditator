@@ -56,7 +56,7 @@ export async function SiteHeader() {
     : [];
 
   return (
-    <header className="font-ui border-line/60 sticky top-0 z-40 w-full border-b bg-[#faf8f6]/92 backdrop-blur-xl dark:border-orange-500/16 dark:bg-[#0b0a0a]/88">
+    <header className="font-ui sticky top-0 z-40 w-full border-b border-[#eceef5] bg-white/95 backdrop-blur-xl">
       <div className="relative flex h-16 w-full items-center gap-4 px-4 transition-all sm:px-8 lg:h-[74px] lg:px-14">
         <Link
           href="/"
@@ -69,7 +69,7 @@ export async function SiteHeader() {
 
         <nav
           aria-label={t("mainNav")}
-          className="mx-auto hidden items-center gap-1.5 rounded-full border border-black/[0.06] bg-white/75 px-2.5 py-1.5 shadow-[0_8px_28px_-14px_rgba(20,15,10,0.14)] backdrop-blur-xl lg:flex dark:border-orange-400/20 dark:bg-[#161311]/85 dark:shadow-[0_10px_30px_-14px_rgba(255,107,26,0.28)]"
+          className="mx-auto hidden items-center gap-1.5 rounded-full border border-[#eceef5] bg-[#f7f8fc] px-2 py-1.5 lg:flex"
         >
           <NavLinks
             items={user ? roleLinks : sections}
@@ -90,7 +90,7 @@ export async function SiteHeader() {
               <Link
                 href="/login"
                 className={cn(
-                  "border-line/90 text-text hover:border-primary/60 hover:bg-white inline-flex h-9 items-center justify-center rounded-full border bg-white/85 px-5 text-xs font-bold transition-all dark:border-orange-400/30 dark:bg-[#171311]/85 dark:text-white dark:hover:border-orange-400/60 dark:hover:bg-[#231b17]",
+                  "inline-flex h-9 items-center justify-center rounded-full border border-[#eceef5] bg-white px-5 text-xs font-bold text-[#18181b] transition-all hover:border-[#a5a6f6] hover:bg-[#f7f8fc]",
                   FOCUS_RING,
                 )}
               >
@@ -99,7 +99,7 @@ export async function SiteHeader() {
               <Link
                 href="/register"
                 className={cn(
-                  "inline-flex h-9 items-center justify-center rounded-full bg-gradient-to-r from-[#ff6b1a] to-[#d94608] px-5 text-xs font-bold text-white shadow-[0_8px_18px_-4px_rgba(240,90,18,0.45)] transition-all hover:brightness-110 dark:from-[#ff7a29] dark:to-[#e04b08] dark:shadow-[0_8px_22px_-4px_rgba(255,107,26,0.55)]",
+                  "inline-flex h-9 items-center justify-center rounded-full bg-[#a5a6f6] px-5 text-xs font-bold text-[#18181b] shadow-xs transition-all hover:bg-[#9192f2]",
                   FOCUS_RING,
                 )}
               >

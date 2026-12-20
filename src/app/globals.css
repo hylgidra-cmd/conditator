@@ -3,41 +3,40 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
- * Candidator — Obsidian & Solar Orange dizayn tizimi (yangi C+galstuk logotipi va futuristik SaaS uslubi).
- * Yorug' (Warm Porcelain Alabaster + Carbon Black + Solar Orange) va
- * Tungi (Deep Obsidian Cosmic + Luminous Solar Orange) rejimlar uchun yagona semantik tokenlar.
+ * Candidator — Lavender (#A5A6F6) + Coral (#F08A5D) + Clean SaaS (#F7F8FC / #FFFFFF) dizayn tizimi.
+ * Barcha sahifalar (Ish beruvchi, Nomzod, Admin, Chat) uchun yagona semantik tokenlar.
  */
 :root,
 :root[data-theme="light"],
 [data-theme="light"] {
   color-scheme: light;
-  --ds-primary: #f05a12;
-  --ds-primary-hover: #d94608;
-  --ds-on-primary: #ffffff;
-  --ds-primary-text: #c84106;
-  --ds-primary-soft: #fff0e5;
-  --ds-ink: #141313;
+  --ds-primary: #a5a6f6;
+  --ds-primary-hover: #9192f2;
+  --ds-on-primary: #18181b;
+  --ds-primary-text: #5a5ce6;
+  --ds-primary-soft: #eef0ff;
+  --ds-ink: #18181b;
   --ds-on-ink: #ffffff;
-  --ds-ink-hover: #262321;
-  --ds-night: #0b0a0a;
-  --ds-on-night: #faf8f6;
-  --ds-bg: #faf8f6;
-  --ds-tinted-bg: #f3ede8;
+  --ds-ink-hover: #27272a;
+  --ds-night: #121216;
+  --ds-on-night: #f7f8fc;
+  --ds-bg: #f7f8fc;
+  --ds-tinted-bg: #f2f3f9;
   --ds-surface: #ffffff;
-  --ds-surface-cool: #fdf9f6;
-  --ds-text: #141313;
-  --ds-muted: #5c5550;
-  --ds-line: #e8ddd5;
-  --ds-cyan: #ff7a29;
+  --ds-surface-cool: #f7f8fc;
+  --ds-text: #18181b;
+  --ds-muted: #71717a;
+  --ds-line: #eceef5;
+  --ds-cyan: #f08a5d;
   --ds-success: #16a34a;
   --ds-success-soft: #dcfce7;
   --ds-warning: #d97706;
   --ds-warning-soft: #fef3c7;
   --ds-danger: #e11d48;
   --ds-danger-soft: #ffe4e6;
-  --ds-shadow-color: 20 15 10;
-  --ds-edge: rgb(240 90 18 / 0.14);
-  --ds-glow: #fdba74;
+  --ds-shadow-color: 24 24 27;
+  --ds-edge: rgb(165 166 246 / 0.24);
+  --ds-glow: #a5a6f6;
 
   --background: var(--ds-bg);
   --surface: var(--ds-surface);
@@ -69,25 +68,25 @@
   --color-green-300: #86efac;
   --color-green-700: #15803d;
   --color-green-800: #166534;
-  --color-emerald-50: #fff5ed;
-  --color-emerald-100: #ffedd5;
-  --color-emerald-200: #fed7aa;
-  --color-emerald-300: #fdba74;
-  --color-emerald-400: #fb923c;
-  --color-emerald-500: #f97316;
-  --color-emerald-600: #ea580c;
-  --color-emerald-700: #c2410c;
-  --color-emerald-800: #9a3412;
-  --color-emerald-900: #7c2d12;
-  --color-emerald-950: #431407;
-  --color-teal-300: #fdba74;
-  --color-teal-400: #fb923c;
-  --color-teal-500: #f97316;
-  --color-teal-600: #ea580c;
-  --color-gray-100: #f3efec;
-  --color-gray-200: #e6dfd9;
-  --color-gray-600: #5c5550;
-  --color-gray-700: #332e2b;
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065f46;
+  --color-emerald-900: #064e3b;
+  --color-emerald-950: #022c22;
+  --color-teal-300: #5eead4;
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+  --color-teal-600: #0d9488;
+  --color-gray-100: #f2f3f9;
+  --color-gray-200: #eceef5;
+  --color-gray-600: #71717a;
+  --color-gray-700: #3f3f46;
 }
 
 :root[data-theme="dark"],

@@ -369,18 +369,18 @@ export default async function CandidatePage({
       headerActions={back}
     >
       <div className="space-y-5">
-        {/* Candidate Header Card (Mockup #5) */}
-        <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#ECEEF5] bg-white p-5">
+        {/* Candidate Header Card (Mockup #4 & #12) */}
+        <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#ECEEF5] bg-white p-5 dark:border-[#272730] dark:bg-[#1A1A20]">
           <div className="flex min-w-0 items-center gap-3.5">
             <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-[#FDECE4] text-sm font-extrabold text-[#D85A28]">
               {initials}
             </span>
             <div className="min-w-0">
-              <h2 className="truncate text-lg font-extrabold text-[#18181B]">
+              <h2 className="truncate text-lg font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
                 {displayName}
               </h2>
               {metaLine ? (
-                <p className="mt-0.5 truncate text-xs text-[#71717A]">
+                <p className="mt-0.5 truncate text-xs text-[#71717A] dark:text-[#9898A6]">
                   {metaLine}
                 </p>
               ) : null}
@@ -489,15 +489,15 @@ export default async function CandidatePage({
             ) : null}
 
             {/* Full CV Document */}
-            <div className="overflow-hidden rounded-2xl border border-[#ECEEF5] bg-white p-6 sm:p-[14mm]">
+            <div className="overflow-hidden rounded-2xl border border-[#ECEEF5] bg-white p-6 sm:p-[14mm] dark:border-[#272730] dark:bg-[#1A1A20]">
               <CvDocument cv={cv} labels={labels} />
             </div>
           </div>
 
-          {/* Right Sidebar: Test Natijalari + Ariza Tarixi (Mockup #5) */}
+          {/* Right Sidebar: Test Natijalari + Ariza Tarixi (Mockup #4 & #12) */}
           <aside className="space-y-4">
-            <section className="rounded-2xl border border-[#ECEEF5] bg-white p-5">
-              <h3 className="text-sm font-extrabold text-[#18181B]">
+            <section className="rounded-2xl border border-[#ECEEF5] bg-white p-5 dark:border-[#272730] dark:bg-[#1A1A20]">
+              <h3 className="text-sm font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
                 {c.testsTitle}
               </h3>
               <ul className="mt-3 space-y-2.5 text-xs">
@@ -506,14 +506,14 @@ export default async function CandidatePage({
                     key={row.key}
                     className="flex items-center justify-between gap-2"
                   >
-                    <span className="font-semibold text-[#18181B]">
+                    <span className="font-semibold text-[#18181B] dark:text-[#F4F4F6]">
                       {row.name}
                     </span>
                     <span
                       className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
                         row.taken
-                          ? "bg-emerald-50 text-emerald-700"
-                          : "bg-[#F2F3F9] text-[#71717A]"
+                          ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                          : "bg-[#F2F3F9] text-[#71717A] dark:bg-[#22222A] dark:text-[#9898A6]"
                       }`}
                     >
                       {row.badge}
@@ -523,32 +523,32 @@ export default async function CandidatePage({
               </ul>
             </section>
 
-            <section className="rounded-2xl border border-[#ECEEF5] bg-white p-5">
-              <h3 className="text-sm font-extrabold text-[#18181B]">
+            <section className="rounded-2xl border border-[#ECEEF5] bg-white p-5 dark:border-[#272730] dark:bg-[#1A1A20]">
+              <h3 className="text-sm font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
                 {c.historyTitle}
               </h3>
               <dl className="mt-3 space-y-2.5 text-xs">
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="rounded-full bg-[#F2F3F9] px-2.5 py-0.5 font-bold text-[#52525B]">
+                  <dt className="rounded-full bg-[#F2F3F9] px-2.5 py-0.5 font-bold text-[#52525B] dark:bg-[#22222A] dark:text-[#D4D4DC]">
                     {c.submitted}
                   </dt>
-                  <dd className="font-semibold text-[#18181B] tabular-nums">
+                  <dd className="font-semibold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
                     {submittedDate}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="rounded-full bg-[#E8ECFF] px-2.5 py-0.5 font-bold text-[#4A4ED6]">
+                  <dt className="rounded-full bg-[#E8ECFF] px-2.5 py-0.5 font-bold text-[#4A4ED6] dark:bg-[#A5A6F6]/20 dark:text-[#A5A6F6]">
                     {c.viewed}
                   </dt>
-                  <dd className="font-semibold text-[#18181B] tabular-nums">
+                  <dd className="font-semibold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
                     {viewedDate}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="rounded-full bg-[#FDECE4] px-2.5 py-0.5 font-bold text-[#B85227]">
+                  <dt className="rounded-full bg-[#FDECE4] px-2.5 py-0.5 font-bold text-[#B85227] dark:bg-[#F08A5D]/20 dark:text-[#F08A5D]">
                     {c.stage}
                   </dt>
-                  <dd className="font-semibold text-[#18181B]">{stageLabel}</dd>
+                  <dd className="font-semibold text-[#18181B] dark:text-[#F4F4F6]">{stageLabel}</dd>
                 </div>
               </dl>
             </section>

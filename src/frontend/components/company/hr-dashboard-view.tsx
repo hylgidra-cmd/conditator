@@ -11,7 +11,22 @@ import { Link } from "@/i18n/navigation";
 export type HrDashboardVacancyStats = {
   vacancyId: string;
   vacancyTitle: string;
+  candidatesNeeded: number;
   stats: VacancyFieldStats;
+};
+
+export type HrMonthlyPoint = {
+  monthIndex: number;
+  apps: number;
+  viewed: number;
+  isCurrent: boolean;
+};
+
+const MONTH_LABELS: Record<SkillTestLocale, readonly string[]> = {
+  uz: ["Yan", "Fev", "Mar", "Apr", "May", "Iyun", "Iyul", "Avg", "Sen", "Okt", "Noy", "Dek"],
+  kk: ["Yan", "Fev", "Mar", "Apr", "May", "Iyun", "Iyul", "Avg", "Sen", "Okt", "Noy", "Dek"],
+  ru: ["Янв", "Фев", "Мар", "Апр", "Май", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"],
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
 };
 
 const COPY: Record<
@@ -27,6 +42,9 @@ const COPY: Record<
     kpiField: string;
     kpiAvg: string;
     kpiAvgSub: string;
+    chartTitle: string;
+    chartApps: string;
+    chartViewed: string;
     fieldBlockTitle: string;
     fieldLine: (field: string, total: number, b80: number, b50: number, b0: number) => string;
     topTitle: (title: string) => string;
@@ -53,7 +71,10 @@ const COPY: Record<
     kpiField: "Sohadagi nomzodlar",
     kpiAvg: "O'rtacha moslik",
     kpiAvgSub: "eng mos nomzodlar",
-    fieldBlockTitle: "Faol vakansiyalar bo'yicha soha statistikasi",
+    chartTitle: "Arizalar va ko'rilgan CV'lar",
+    chartApps: "Arizalar",
+    chartViewed: "Ko'rilgan CV",
+    fieldBlockTitle: "Vakansiyalar holati",
     fieldLine: (f, t, b80, b50, b0) =>
       `${f} bo'yicha ${t} nomzod: 80–100% — ${b80} ta, 50–79% — ${b50} ta, 50% dan past — ${b0} ta`,
     topTitle: (title) => `Eng mos nomzodlar · ${title}`,
@@ -79,7 +100,10 @@ const COPY: Record<
     kpiField: "Tarawdaǵı candidatorlar",
     kpiAvg: "Ortasha sáykeslik",
     kpiAvgSub: "eń sáykes candidatorlar",
-    fieldBlockTitle: "Aktiv vakansiyalar boyınsha taraw statistikası",
+    chartTitle: "Arzalar hám kórilgen CV'ler",
+    chartApps: "Arzalar",
+    chartViewed: "Kórilgen CV",
+    fieldBlockTitle: "Vakansiyalar jaǵdayı",
     fieldLine: (f, t, b80, b50, b0) =>
       `${f} boyınsha ${t} kandidat: 80–100% — ${b80}, 50–79% — ${b50}, 50% ten tómen — ${b0}`,
     topTitle: (title) => `Eń sáykes candidatorlar · ${title}`,
@@ -105,7 +129,10 @@ const COPY: Record<
     kpiField: "Кандидаты в сфере",
     kpiAvg: "Среднее совпадение",
     kpiAvgSub: "лучшие кандидаты",
-    fieldBlockTitle: "Статистика по сферам активных вакансий",
+    chartTitle: "Отклики и просмотренные CV",
+    chartApps: "Отклики",
+    chartViewed: "Просмотрено CV",
+    fieldBlockTitle: "Статус вакансий",
     fieldLine: (f, t, b80, b50, b0) =>
       `${f}: ${t} кандидатов — 80–100%: ${b80}, 50–79%: ${b50}, ниже 50%: ${b0}`,
     topTitle: (title) => `Лучшие кандидаты · ${title}`,
@@ -131,7 +158,10 @@ const COPY: Record<
     kpiField: "Candidates in field",
     kpiAvg: "Average match",
     kpiAvgSub: "top candidates",
-    fieldBlockTitle: "Field statistics by active vacancy",
+    chartTitle: "Applications & viewed CVs",
+    chartApps: "Applications",
+    chartViewed: "Viewed CVs",
+    fieldBlockTitle: "Vacancy status",
     fieldLine: (f, t, b80, b50, b0) =>
       `${f}: ${t} candidates — 80–100%: ${b80}, 50–79%: ${b50}, below 50%: ${b0}`,
     topTitle: (title) => `Top candidates · ${title}`,
@@ -154,6 +184,8 @@ export function HrDashboardView({
   pilotUntilFormatted,
   activeVacanciesCount,
   applicationsCount,
+  viewedCvsCount,
+  monthlySeries,
   primaryVacancyId,
   primaryVacancyTitle,
   primaryFieldStats,
@@ -165,6 +197,8 @@ export function HrDashboardView({
   pilotUntilFormatted: string | null;
   activeVacanciesCount: number;
   applicationsCount: number;
+  viewedCvsCount: number;
+  monthlySeries: HrMonthlyPoint[];
   primaryVacancyId: string | null;
   primaryVacancyTitle: string | null;
   primaryFieldStats: VacancyFieldStats | null;
@@ -172,6 +206,11 @@ export function HrDashboardView({
   topCandidates: RankedVacancyCandidate[];
 }) {
   const c = COPY[locale];
+  const monthNames = MONTH_LABELS[locale];
+  const maxBar = Math.max(
+    1,
+    ...monthlySeries.map((m) => Math.max(m.apps, m.viewed)),
+  );
   const avgMatch =
     topCandidates.length > 0
       ? Math.round(
@@ -296,62 +335,137 @@ export function HrDashboardView({
         </div>
       </div>
 
-      {/* Per-Active-Vacancy Status & Progress Bars (Mockup #2 & #8) */}
-      {activeVacancyStats.length > 0 ? (
-        <div className="mt-5 rounded-2xl border border-[#ECEEF5] bg-white p-5 dark:border-[#272730] dark:bg-[#1A1A20]">
-          <h2 className="text-sm font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
-            {c.fieldBlockTitle}
-          </h2>
-          <div className="mt-4 space-y-3.5">
-            {activeVacancyStats.map((item, idx) => {
-              const highCount =
-                item.stats.buckets["80-100"] + item.stats.buckets["50-79"];
-              const pct =
-                item.stats.total > 0
-                  ? Math.round((highCount / item.stats.total) * 100)
-                  : 0;
-              const barColor =
-                idx % 3 === 0
-                  ? "bg-[#A5A6F6]"
-                  : idx % 3 === 1
-                    ? "bg-[#F08A5D]"
-                    : "bg-[#71717A] dark:bg-[#D4D4DC]";
+      {/* Middle Row: 12-Month Grouped Bar Chart + Vacancy Status Progress Bars (Mockup #1, #2, #8, #9) */}
+      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[1.45fr_1fr]">
+        {/* Left: Arizalar va ko'rilgan CV'lar */}
+        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-5 dark:border-[#272730] dark:bg-[#1A1A20]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
+                {c.chartTitle}
+              </h2>
+              <div className="mt-1.5 flex items-center gap-4 text-xs">
+                <span className="inline-flex items-center gap-1.5 text-[#71717A] dark:text-[#9898A6]">
+                  <span className="inline-block size-2 rounded-full bg-[#F08A5D]" />
+                  {c.chartApps}{" "}
+                  <strong className="font-extrabold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
+                    {applicationsCount}
+                  </strong>
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[#71717A] dark:text-[#9898A6]">
+                  <span className="inline-block size-2 rounded-full bg-[#A5A6F6]" />
+                  {c.chartViewed}{" "}
+                  <strong className="font-extrabold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
+                    {viewedCvsCount}
+                  </strong>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-5 flex h-44 items-end gap-1.5 sm:gap-2.5">
+            {monthlySeries.map((pt, idx) => {
+              const appH =
+                pt.apps > 0 ? Math.max(12, Math.round((pt.apps / maxBar) * 100)) : 8;
+              const viewH =
+                pt.viewed > 0
+                  ? Math.max(10, Math.round((pt.viewed / maxBar) * 100))
+                  : 6;
               return (
                 <div
-                  key={item.vacancyId}
-                  className="rounded-xl bg-[#F7F8FC] px-4 py-3 dark:bg-[#121216]"
+                  key={`${pt.monthIndex}-${idx}`}
+                  className="flex h-full flex-1 flex-col items-center justify-end gap-2"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div>
-                      <span className="font-bold text-[#18181B] dark:text-[#F4F4F6]">
-                        {item.vacancyTitle}
-                      </span>
-                      <p className="mt-0.5 text-[11px] text-[#71717A] dark:text-[#9898A6]">
-                        {c.fieldLine(
-                          item.stats.field,
-                          item.stats.total,
-                          item.stats.buckets["80-100"],
-                          item.stats.buckets["50-79"],
-                          item.stats.buckets["0-49"],
-                        )}
-                      </p>
-                    </div>
-                    <span className="text-xs font-extrabold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
-                      {pct}%
-                    </span>
-                  </div>
-                  <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#ECEEF5] dark:bg-[#272730]">
+                  <div className="flex h-full w-full items-end justify-center gap-0.5 sm:gap-1">
                     <div
-                      className={`h-full rounded-full transition-all ${barColor}`}
-                      style={{ width: `${Math.max(pct, 4)}%` }}
+                      title={`${c.chartApps}: ${pt.apps}`}
+                      className={`w-1.5 rounded-t-full transition-all sm:w-2.5 ${
+                        pt.isCurrent
+                          ? "bg-[#F08A5D]"
+                          : "bg-[#E2E4EE] dark:bg-[#F08A5D]/70"
+                      }`}
+                      style={{ height: `${appH}%` }}
+                    />
+                    <div
+                      title={`${c.chartViewed}: ${pt.viewed}`}
+                      className={`w-1.5 rounded-t-full transition-all sm:w-2.5 ${
+                        pt.isCurrent
+                          ? "bg-[#A5A6F6]"
+                          : "bg-[#ECEEF5] dark:bg-[#A5A6F6]/70"
+                      }`}
+                      style={{ height: `${viewH}%` }}
                     />
                   </div>
+                  <span
+                    className={`text-[10px] font-semibold ${
+                      pt.isCurrent
+                        ? "font-extrabold text-[#18181B] dark:text-white"
+                        : "text-[#8E92A4]"
+                    }`}
+                  >
+                    {monthNames[pt.monthIndex]}
+                  </span>
                 </div>
               );
             })}
           </div>
         </div>
-      ) : null}
+
+        {/* Right: Vakansiyalar holati */}
+        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-5 dark:border-[#272730] dark:bg-[#1A1A20]">
+          <h2 className="text-sm font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
+            {c.fieldBlockTitle}
+          </h2>
+          {activeVacancyStats.length === 0 ? (
+            <p className="mt-6 text-center text-xs text-[#71717A] dark:text-[#9898A6]">
+              {c.emptyDesc}
+            </p>
+          ) : (
+            <div className="mt-4 space-y-4">
+              {activeVacancyStats.slice(0, 4).map((item, idx) => {
+                const highCount = item.stats.buckets["80-100"];
+                const needed = Math.max(1, item.candidatesNeeded);
+                const pct = Math.min(100, Math.round((highCount / needed) * 100));
+                const barColor =
+                  idx % 3 === 0
+                    ? "bg-[#A5A6F6]"
+                    : idx % 3 === 1
+                      ? "bg-[#F08A5D]"
+                      : "bg-[#71717A] dark:bg-[#F4F4F6]";
+                return (
+                  <div key={item.vacancyId}>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
+                          {item.vacancyTitle}
+                        </p>
+                        <p className="mt-0.5 truncate text-[11px] text-[#71717A] dark:text-[#9898A6]">
+                          {c.fieldLine(
+                            item.stats.field,
+                            item.stats.total,
+                            item.stats.buckets["80-100"],
+                            item.stats.buckets["50-79"],
+                            item.stats.buckets["0-49"],
+                          )}
+                        </p>
+                      </div>
+                      <span className="shrink-0 text-xs font-extrabold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
+                        {pct}%
+                      </span>
+                    </div>
+                    <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#ECEEF5] dark:bg-[#272730]">
+                      <div
+                        className={`h-full rounded-full transition-all ${barColor}`}
+                        style={{ width: `${Math.max(pct, 6)}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
 
       {/* Top Matching Candidates Table (Mockup #2 & #8) */}
       <div className="mt-5 rounded-2xl border border-[#ECEEF5] bg-white p-5 dark:border-[#272730] dark:bg-[#1A1A20]">

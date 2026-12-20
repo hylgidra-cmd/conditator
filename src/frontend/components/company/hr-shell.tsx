@@ -205,7 +205,19 @@ export function HrShell({
       <div className="mx-auto flex max-w-[1440px] flex-col lg:flex-row">
         {/* Left Sidebar — Clean White / Obsidian Dark + Soft Active State */}
         <aside className="flex shrink-0 flex-col justify-between border-b border-[#ECEEF5] bg-white px-4 py-4 lg:min-h-[calc(100vh-74px)] lg:w-60 lg:border-r lg:border-b-0 lg:px-4 lg:py-6 dark:border-[#272730] dark:bg-[#1A1A20]">
-          <div className="space-y-4">
+          <div className="space-y-5">
+            <Link
+              href="/account"
+              className="hidden items-center gap-2.5 px-2 lg:flex"
+            >
+              <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#F97316] text-sm font-black text-white shadow-xs">
+                C
+              </span>
+              <span className="text-base font-extrabold tracking-tight text-[#18181B] dark:text-white">
+                Candidator
+              </span>
+            </Link>
+
             <nav className="flex flex-wrap gap-1 lg:flex-col">
               {mainItems.map((item) => {
                 const isActive = item.key === active;

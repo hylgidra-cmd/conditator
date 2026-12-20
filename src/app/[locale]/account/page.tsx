@@ -564,24 +564,63 @@ export default async function AccountPage() {
     const langKey: SkillTestLocale =
       locale === "kk" || locale === "ru" || locale === "en" ? locale : "uz";
 
-    const [activeVacancies, activeVacanciesCount, totalAppsCount, pilotUntilRaw] =
-      await Promise.all([
-        db.vacancy.findMany({
-          where: { companyId: company.id, status: "ACTIVE" },
-          orderBy: { createdAt: "desc" },
-          take: 10,
-        }),
-        db.vacancy.count({
-          where: { companyId: company.id, status: "ACTIVE" },
-        }),
-        db.vacancyApplication.count({
-          where: {
-            vacancy: { companyId: company.id },
-            cv: { savedAt: { not: null }, user: { status: "ACTIVE" } },
-          },
-        }),
-        getFreePilotUntil(),
-      ]);
+    const twelveMonthsAgo = new Date();
+    twelveMonthsAgo.setMonth(twelveMonthsAgo.getMonth() - 11);
+    twelveMonthsAgo.setDate(1);
+    twelveMonthsAgo.setHours(0, 0, 0, 0);
+
+    const [
+      activeVacancies,
+      activeVacanciesCount,
+      totalAppsCount,
+      recentAppsDates,
+      recentViewedDates,
+      pilotUntilRaw,
+    ] = await Promise.all([
+      db.vacancy.findMany({
+        where: { companyId: company.id, status: "ACTIVE" },
+        orderBy: { createdAt: "desc" },
+        take: 10,
+      }),
+      db.vacancy.count({
+        where: { companyId: company.id, status: "ACTIVE" },
+      }),
+      db.vacancyApplication.count({
+        where: {
+          vacancy: { companyId: company.id },
+          cv: { savedAt: { not: null }, user: { status: "ACTIVE" } },
+        },
+      }),
+      db.vacancyApplication.findMany({
+        where: {
+          vacancy: { companyId: company.id },
+          createdAt: { gte: twelveMonthsAgo },
+        },
+        select: { createdAt: true },
+      }),
+      db.match.findMany({
+        where: {
+          vacancy: { companyId: company.id },
+          createdAt: { gte: twelveMonthsAgo },
+        },
+        select: { createdAt: true },
+      }),
+      getFreePilotUntil(),
+    ]);
+
+    const nowDate = new Date();
+    const monthlySeries = Array.from({ length: 12 }, (_, idx) => {
+      const d = new Date(nowDate.getFullYear(), nowDate.getMonth() - (11 - idx), 1);
+      const y = d.getFullYear();
+      const m = d.getMonth();
+      const apps = recentAppsDates.filter(
+        (r) => r.createdAt.getFullYear() === y && r.createdAt.getMonth() === m,
+      ).length;
+      const viewed = recentViewedDates.filter(
+        (r) => r.createdAt.getFullYear() === y && r.createdAt.getMonth() === m,
+      ).length;
+      return { monthIndex: m, apps, viewed, isCurrent: idx === 11 };
+    });
 
     const perVacancyResults = await Promise.all(
       activeVacancies.slice(0, 5).map(async (v) => {
@@ -599,6 +638,7 @@ export default async function AccountPage() {
       ({ vacancy, result }) => ({
         vacancyId: vacancy.id,
         vacancyTitle: vacancy.title,
+        candidatesNeeded: vacancy.candidatesNeeded ?? 5,
         stats: result.stats,
       }),
     );
@@ -610,6 +650,8 @@ export default async function AccountPage() {
         pilotUntilFormatted={formatPilotDate(pilotUntilRaw)}
         activeVacanciesCount={activeVacanciesCount}
         applicationsCount={totalAppsCount}
+        viewedCvsCount={recentViewedDates.length}
+        monthlySeries={monthlySeries}
         primaryVacancyId={primary?.vacancy.id ?? null}
         primaryVacancyTitle={primary?.vacancy.title ?? null}
         primaryFieldStats={primary?.result.stats ?? null}

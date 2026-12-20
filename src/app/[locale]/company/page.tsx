@@ -154,13 +154,13 @@ export default async function CompanyPage() {
       showNewVacancyBtn={false}
     >
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
-        {/* Left: Company Profile Form (Mockup #4) */}
-        <section className="space-y-5 rounded-2xl border border-[#ECEEF5] bg-white p-6">
-          <h2 className="text-base font-extrabold text-[#18181B]">
+        {/* Left: Company Profile Form (Mockup #3 & #11) */}
+        <section className="space-y-5 rounded-2xl border border-[#ECEEF5] bg-white p-6 dark:border-[#272730] dark:bg-[#1A1A20]">
+          <h2 className="text-base font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
             {t("profile.title")}
           </h2>
-          <div className="border-b border-[#ECEEF5] pb-5">
-            <p className="mb-2 text-xs font-bold text-[#71717A] uppercase">
+          <div className="border-b border-[#ECEEF5] pb-5 dark:border-[#272730]">
+            <p className="mb-2 text-xs font-bold text-[#71717A] uppercase dark:text-[#9898A6]">
               {t("logo.title")}
             </p>
             <CompanyLogo initialHasLogo={view.hasLogo} />
@@ -195,20 +195,20 @@ export default async function CompanyPage() {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-[#ECEEF5] bg-white p-5">
-            <h3 className="text-sm font-extrabold text-[#18181B]">
+          <section className="rounded-2xl border border-[#ECEEF5] bg-white p-5 dark:border-[#272730] dark:bg-[#1A1A20]">
+            <h3 className="text-sm font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
               {c.approvalTitle}
             </h3>
             <p
               className={`mt-2.5 rounded-xl px-3 py-2 text-xs font-bold ${
                 isApproved
-                  ? "bg-emerald-50 text-emerald-700"
-                  : "bg-[#FDECE4] text-[#B85227]"
+                  ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                  : "bg-[#FDECE4] text-[#B85227] dark:bg-[#F08A5D]/15 dark:text-[#F08A5D]"
               }`}
             >
               {approvalBadgeText}
             </p>
-            <p className="mt-2.5 text-xs leading-relaxed text-[#71717A]">
+            <p className="mt-2.5 text-xs leading-relaxed text-[#71717A] dark:text-[#9898A6]">
               {subText}
             </p>
             {!FREE_ACCESS_MODE ? (
@@ -221,18 +221,18 @@ export default async function CompanyPage() {
             ) : null}
           </section>
 
-          <section className="space-y-2.5 rounded-2xl border border-[#ECEEF5] bg-white p-5">
-            <h3 className="text-sm font-extrabold text-[#18181B]">
+          <section className="space-y-2.5 rounded-2xl border border-[#ECEEF5] bg-white p-5 dark:border-[#272730] dark:bg-[#1A1A20]">
+            <h3 className="text-sm font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
               {c.securityTitle}
             </h3>
             <Link
               href="/change-password"
-              className="flex h-10 w-full items-center justify-center rounded-xl border border-[#E5E7F0] bg-white text-xs font-bold text-[#18181B] transition hover:bg-[#F7F8FC]"
+              className="flex h-10 w-full items-center justify-center rounded-xl border border-[#E5E7F0] bg-white text-xs font-bold text-[#18181B] transition hover:bg-[#F7F8FC] dark:border-[#272730] dark:bg-[#22222A] dark:text-[#F4F4F6] dark:hover:bg-[#2C2C36]"
             >
               {c.changePassword}
             </Link>
             <LogoutButton
-              className="flex h-10 w-full cursor-pointer items-center justify-center rounded-xl border border-[#F08A5D] bg-white text-xs font-bold text-[#B85227] transition hover:bg-[#FDECE4]"
+              className="flex h-10 w-full cursor-pointer items-center justify-center rounded-xl border border-[#F08A5D] bg-white text-xs font-bold text-[#B85227] transition hover:bg-[#FDECE4] dark:border-[#F08A5D]/70 dark:bg-transparent dark:text-[#F08A5D] dark:hover:bg-[#F08A5D]/15"
             />
           </section>
         </aside>

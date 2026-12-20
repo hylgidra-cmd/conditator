@@ -85,6 +85,7 @@ export function VacancyForm({
   vacancyId,
   matchesHref,
   matchesLabel,
+  poolCard,
 }: {
   initial: VacancyFormValues;
   initialCompanyName?: string;
@@ -92,6 +93,11 @@ export function VacancyForm({
   vacancyId?: string;
   matchesHref?: string;
   matchesLabel?: string;
+  poolCard?: {
+    title: string;
+    countLabel: string;
+    hint: string;
+  };
 }) {
   const locale = useLocale();
   const t = useTranslations("Vacancies.form");
@@ -1193,52 +1199,21 @@ export function VacancyForm({
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <svg
-                      aria-hidden
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="shrink-0 text-[#d8520e] dark:text-[#f28237]"
-                    >
-                      <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
-                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                    </svg>
-                    <span>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <span className="rounded-lg bg-[#F2F3F9] px-2.5 py-1 text-[11px] font-bold text-[#18181B] dark:bg-[#24242D] dark:text-[#F4F4F6]">
                       {values.workType
                         ? tWork(
                             values.workType as (typeof VACANCY_WORK_TYPES)[number],
                           )
                         : tStudio("previewEmptyWorkType")}
                     </span>
-                  </div>
-
-                  <div className="flex items-center gap-2 font-bold text-[#191412] dark:text-[#f6ede7]">
-                    <svg
-                      aria-hidden
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="shrink-0 text-[#d8520e] dark:text-[#f28237]"
-                    >
-                      <rect width="20" height="12" x="2" y="6" rx="2" />
-                      <circle cx="12" cy="12" r="2" />
-                    </svg>
-                    <span>{salaryPreview}</span>
+                    <span className="rounded-lg bg-[#F08A5D] px-2.5 py-1 text-[11px] font-extrabold text-[#18181B]">
+                      {salaryPreview}
+                    </span>
                   </div>
                 </div>
 
-                <p className="line-clamp-3 pt-1 text-xs leading-relaxed text-[#66615e] dark:text-[#b2aca7]">
+                <p className="line-clamp-3 pt-1 text-xs leading-relaxed text-[#71717A] dark:text-[#9898A6]">
                   {values.rawText.trim() || tStudio("previewEmptyDesc")}
                 </p>
 
@@ -1254,9 +1229,39 @@ export function VacancyForm({
               </div>
             </div>
 
+            {/* Lavender Pool Card (Mockups #6 & #10) */}
+            {poolCard ? (
+              <div className="rounded-2xl bg-[#A5A6F6] p-5 text-[#18181B] shadow-[0_6px_20px_-6px_rgba(165,166,246,0.65)]">
+                <p className="text-xs font-extrabold text-[#18181B]/80">
+                  {poolCard.title}
+                </p>
+                <div className="my-4 flex justify-center">
+                  <svg
+                    aria-hidden
+                    width="116"
+                    height="92"
+                    viewBox="0 0 120 96"
+                    fill="none"
+                  >
+                    <rect x="22" y="12" width="54" height="68" rx="8" fill="#FFF7F2" stroke="#18181B" strokeWidth="2" />
+                    <circle cx="42" cy="34" r="9" fill="#F08A5D" stroke="#18181B" strokeWidth="2" />
+                    <path d="M56 30h12M56 38h10M34 52h30M34 60h22" stroke="#18181B" strokeWidth="2" strokeLinecap="round" />
+                    <circle cx="84" cy="54" r="17" fill="#FFFFFF" stroke="#18181B" strokeWidth="2" />
+                    <path d="M96 66l11 11" stroke="#18181B" strokeWidth="2.6" strokeLinecap="round" />
+                  </svg>
+                </div>
+                <p className="text-2xl font-black tracking-tight tabular-nums">
+                  {poolCard.countLabel}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed font-medium text-[#18181B]/80">
+                  {poolCard.hint}
+                </p>
+              </div>
+            ) : null}
+
             {/* Card 2: E'lon tekshiruvi (Live Checklist) */}
             <div className={`${styles.panel} p-5`}>
-              <div className="flex items-center gap-2 border-b border-[#f0eae5] pb-3 dark:border-[#37271f]">
+              <div className="flex items-center gap-2 border-b border-[#ECEEF5] pb-3 dark:border-[#272730]">
                 <svg
                   aria-hidden
                   width="17"
@@ -1267,13 +1272,13 @@ export function VacancyForm({
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="text-[#d8520e] dark:text-[#f28237]"
+                  className="text-[#5A5CE6] dark:text-[#A5A6F6]"
                 >
                   <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
                   <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
                   <path d="m9 14 2 2 4-4" />
                 </svg>
-                <h2 className="text-[15px] font-extrabold text-[#191513] dark:text-[#f9f4f0]">
+                <h2 className="text-[15px] font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
                   {tStudio("checklistTitle")}
                 </h2>
               </div>
@@ -1313,17 +1318,17 @@ export function VacancyForm({
                     <span
                       className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold transition ${
                         item.ok
-                          ? "bg-[#d8530e] text-white dark:bg-[#f17a2b] dark:text-white"
-                          : "border border-[#ded1c8] bg-[#fbf7f4] text-transparent dark:border-[#d8500e] dark:bg-[#15100e]"
+                          ? "bg-[#A5A6F6] text-[#18181B]"
+                          : "border border-[#ECEEF5] bg-[#F7F8FC] text-transparent dark:border-[#272730] dark:bg-[#121216]"
                       }`}
                     >
                       ✓
                     </span>
                     <div className="min-w-0">
-                      <p className="text-xs font-extrabold text-[#1d1815] dark:text-[#f8f1ec]">
+                      <p className="text-xs font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
                         {item.title}
                       </p>
-                      <p className="text-[11px] font-medium text-[#726d69] dark:text-[#a29b96]">
+                      <p className="text-[11px] font-medium text-[#71717A] dark:text-[#9898A6]">
                         {item.desc}
                       </p>
                     </div>

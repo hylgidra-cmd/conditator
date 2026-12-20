@@ -8,16 +8,44 @@ function useIsDashboard() {
   return pathname === "/dashboard" || pathname.startsWith("/dashboard/");
 }
 
-/** Sayt header/footer i. */
-export function SiteChrome({ children }: { children: ReactNode }) {
-  return useIsDashboard() ? null : children;
+function useIsCompanyHrWorkspace(isCompany?: boolean) {
+  const pathname = usePathname();
+  if (!isCompany) return false;
+  return (
+    pathname === "/account" ||
+    pathname === "/chat" ||
+    pathname === "/company" ||
+    pathname.startsWith("/company/")
+  );
+}
+
+/** Sayt header/footer i. Ish beruvchi HR kabinetida ikki qavatli header chiqmasligi uchun yashiriladi. */
+export function SiteChrome({
+  children,
+  isCompany,
+}: {
+  children: ReactNode;
+  isCompany?: boolean;
+}) {
+  const isDash = useIsDashboard();
+  const isHr = useIsCompanyHrWorkspace(isCompany);
+  return isDash || isHr ? null : children;
 }
 
 /** Kabinet, kirish va chat sahifalarida marketing footer yashiriladi. */
-export function SiteFooterChrome({ children }: { children: ReactNode }) {
+export function SiteFooterChrome({
+  children,
+  isCompany,
+}: {
+  children: ReactNode;
+  isCompany?: boolean;
+}) {
   const pathname = usePathname();
+  const isDash = useIsDashboard();
+  const isHr = useIsCompanyHrWorkspace(isCompany);
   if (
-    useIsDashboard() ||
+    isDash ||
+    isHr ||
     pathname === "/account" ||
     pathname === "/login" ||
     pathname === "/register" ||

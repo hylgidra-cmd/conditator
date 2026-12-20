@@ -1,8 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { SkillTestLocale } from "@/backend/skill-tests/catalog";
-import { Link } from "@/i18n/navigation";
+import { ThemeToggle } from "@/frontend/components/theme-toggle";
+import { Link, usePathname } from "@/i18n/navigation";
 
 export type HrNavKey =
   | "dashboard"
@@ -183,6 +184,10 @@ export function HrShell({
   children: ReactNode;
 }) {
   const c = NAV_COPY[locale];
+  const pathname = usePathname();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [localeOpen, setLocaleOpen] = useState(false);
+  const locales: SkillTestLocale[] = ["uz", "kk", "ru", "en"];
   const initials =
     companyName
       .trim()
@@ -200,15 +205,188 @@ export function HrShell({
     { key: "company", href: "/company", label: c.company },
   ];
 
+  const sidebarNav = (
+    <nav className="flex flex-col gap-1">
+      {mainItems.map((item) => {
+        const isActive = item.key === active;
+        return (
+          <Link
+            key={item.key}
+            href={item.href}
+            onClick={() => setMobileMenuOpen(false)}
+            className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold transition-all duration-150 ${
+              isActive
+                ? "bg-[#F2F3F9] font-bold text-[#18181B] dark:bg-[#24242D] dark:text-white"
+                : "text-[#636675] hover:bg-[#F7F8FC] hover:text-[#18181B] dark:text-[#9898A6] dark:hover:bg-[#22222A] dark:hover:text-white"
+            }`}
+          >
+            <NavIcon name={item.key} active={isActive} />
+            <span>{item.label}</span>
+          </Link>
+        );
+      })}
+
+      <div className="my-2.5 border-t border-[#ECEEF5] dark:border-[#272730]" />
+
+      <Link
+        href="/support"
+        onClick={() => setMobileMenuOpen(false)}
+        className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold transition-all duration-150 ${
+          active === "support"
+            ? "bg-[#F2F3F9] font-bold text-[#18181B] dark:bg-[#24242D] dark:text-white"
+            : "text-[#636675] hover:bg-[#F7F8FC] hover:text-[#18181B] dark:text-[#9898A6] dark:hover:bg-[#22222A] dark:hover:text-white"
+        }`}
+      >
+        <NavIcon name="support" active={active === "support"} />
+        <span>{c.support}</span>
+      </Link>
+
+      <Link
+        href="/company"
+        onClick={() => setMobileMenuOpen(false)}
+        className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold text-[#636675] transition-all duration-150 hover:bg-[#F7F8FC] hover:text-[#18181B] dark:text-[#9898A6] dark:hover:bg-[#22222A] dark:hover:text-white"
+      >
+        <svg
+          aria-hidden
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="shrink-0 text-[#71717A] dark:text-[#9898A6]"
+        >
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+        <span>{c.settings}</span>
+      </Link>
+    </nav>
+  );
+
+  const localePill = (
+    <div className="relative">
+      <button
+        type="button"
+        onClick={() => setLocaleOpen((v) => !v)}
+        className="inline-flex h-9 cursor-pointer items-center justify-center rounded-xl border border-[#ECEEF5] bg-white px-2.5 text-xs font-extrabold uppercase text-[#18181B] transition hover:border-[#A5A6F6] dark:border-[#272730] dark:bg-[#1A1A20] dark:text-[#F4F4F6]"
+      >
+        {locale}
+      </button>
+      {localeOpen ? (
+        <div className="absolute right-0 z-50 mt-1.5 w-24 overflow-hidden rounded-xl border border-[#ECEEF5] bg-white p-1 shadow-lg dark:border-[#272730] dark:bg-[#1A1A20]">
+          {locales.map((loc) => (
+            <Link
+              key={loc}
+              href={pathname}
+              locale={loc}
+              onClick={() => setLocaleOpen(false)}
+              className={`block rounded-lg px-2.5 py-1.5 text-xs font-bold uppercase transition ${
+                loc === locale
+                  ? "bg-[#A5A6F6] text-[#18181B]"
+                  : "text-[#636675] hover:bg-[#F7F8FC] hover:text-[#18181B] dark:text-[#9898A6] dark:hover:bg-[#24242D] dark:hover:text-white"
+              }`}
+            >
+              {loc}
+            </Link>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+
   return (
-    <div className="min-h-[calc(100vh-74px)] bg-[#F7F8FC] text-[#18181B] dark:bg-[#121216] dark:text-[#F4F4F6]">
-      <div className="mx-auto flex max-w-[1440px] flex-col lg:flex-row">
-        {/* Left Sidebar — Clean White / Obsidian Dark + Soft Active State */}
-        <aside className="flex shrink-0 flex-col justify-between border-b border-[#ECEEF5] bg-white px-4 py-4 lg:min-h-[calc(100vh-74px)] lg:w-60 lg:border-r lg:border-b-0 lg:px-4 lg:py-6 dark:border-[#272730] dark:bg-[#1A1A20]">
-          <div className="space-y-5">
+    <div className="min-h-screen bg-[#F7F8FC] text-[#18181B] dark:bg-[#121216] dark:text-[#F4F4F6]">
+      {/* Mobile Top Bar (Mockups #2 & #9) */}
+      <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#ECEEF5] bg-white/95 px-4 backdrop-blur-md lg:hidden dark:border-[#272730] dark:bg-[#1A1A20]/95">
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            aria-label="Menu"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-xl border border-[#ECEEF5] text-[#18181B] dark:border-[#272730] dark:text-[#F4F4F6]"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+          </button>
+          <Link href="/account" className="flex items-center gap-2">
+            <span className="inline-flex size-7 items-center justify-center rounded-lg bg-[#F97316] text-xs font-black text-white">
+              C
+            </span>
+            <span className="text-sm font-extrabold tracking-tight text-[#18181B] dark:text-white">
+              Candidator
+            </span>
+          </Link>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <ThemeToggle
+            toDark="Dark"
+            toLight="Light"
+            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-xl border border-[#ECEEF5] bg-white text-[#71717A] dark:border-[#272730] dark:bg-[#1A1A20] dark:text-[#9898A6]"
+          />
+          {localePill}
+          <Link
+            href="/company"
+            className="inline-flex size-9 items-center justify-center rounded-full bg-[#FDECE4] text-xs font-extrabold text-[#D85A28]"
+          >
+            {initials}
+          </Link>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileMenuOpen ? (
+        <div className="fixed inset-0 z-40 flex lg:hidden">
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <div className="relative z-10 flex w-64 flex-col justify-between bg-white p-4 shadow-2xl dark:bg-[#1A1A20]">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between px-1">
+                <Link href="/account" className="flex items-center gap-2.5" onClick={() => setMobileMenuOpen(false)}>
+                  <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#F97316] text-sm font-black text-white">
+                    C
+                  </span>
+                  <span className="text-base font-extrabold text-[#18181B] dark:text-white">
+                    Candidator
+                  </span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-lg p-1 text-[#71717A]"
+                >
+                  ✕
+                </button>
+              </div>
+              {sidebarNav}
+            </div>
+            <div className="rounded-2xl border border-[#ECEEF5] bg-[#F7F8FC] p-3.5 dark:border-[#272730] dark:bg-[#121216]">
+              <p className="text-xs font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
+                {c.pilotShort}
+              </p>
+              <p className="mt-1 text-[11px] leading-snug text-[#71717A] dark:text-[#9898A6]">
+                {pilotUntilFormatted ? c.pilotBanner(pilotUntilFormatted) : c.pilotSub}
+              </p>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      <div className="mx-auto flex min-h-screen max-w-[1600px] flex-col lg:flex-row">
+        {/* Desktop Full-Height Flush Left Sidebar (100% match to all 14 mockups) */}
+        <aside className="hidden shrink-0 flex-col justify-between border-r border-[#ECEEF5] bg-white px-4 py-6 lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-60 dark:border-[#272730] dark:bg-[#1A1A20]">
+          <div className="space-y-6">
             <Link
               href="/account"
-              className="hidden items-center gap-2.5 px-2 lg:flex"
+              className="flex items-center gap-2.5 px-2"
             >
               <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#F97316] text-sm font-black text-white shadow-xs">
                 C
@@ -217,65 +395,10 @@ export function HrShell({
                 Candidator
               </span>
             </Link>
-
-            <nav className="flex flex-wrap gap-1 lg:flex-col">
-              {mainItems.map((item) => {
-                const isActive = item.key === active;
-                return (
-                  <Link
-                    key={item.key}
-                    href={item.href}
-                    className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold transition-colors ${
-                      isActive
-                        ? "bg-[#F2F3F9] font-bold text-[#18181B] dark:bg-[#24242D] dark:text-white"
-                        : "text-[#636675] hover:bg-[#F7F8FC] hover:text-[#18181B] dark:text-[#9898A6] dark:hover:bg-[#22222A] dark:hover:text-white"
-                    }`}
-                  >
-                    <NavIcon name={item.key} active={isActive} />
-                    <span>{item.label}</span>
-                  </Link>
-                );
-              })}
-
-              <div className="my-2.5 hidden border-t border-[#ECEEF5] lg:block dark:border-[#272730]" />
-
-              <Link
-                href="/support"
-                className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold transition-colors ${
-                  active === "support"
-                    ? "bg-[#F2F3F9] font-bold text-[#18181B] dark:bg-[#24242D] dark:text-white"
-                    : "text-[#636675] hover:bg-[#F7F8FC] hover:text-[#18181B] dark:text-[#9898A6] dark:hover:bg-[#22222A] dark:hover:text-white"
-                }`}
-              >
-                <NavIcon name="support" active={active === "support"} />
-                <span>{c.support}</span>
-              </Link>
-
-              <Link
-                href="/company"
-                className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold text-[#636675] transition-colors hover:bg-[#F7F8FC] hover:text-[#18181B] dark:text-[#9898A6] dark:hover:bg-[#22222A] dark:hover:text-white"
-              >
-                <svg
-                  aria-hidden
-                  width="17"
-                  height="17"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="shrink-0 text-[#71717A] dark:text-[#9898A6]"
-                >
-                  <circle cx="12" cy="12" r="3" />
-                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
-                </svg>
-                <span>{c.settings}</span>
-              </Link>
-            </nav>
+            {sidebarNav}
           </div>
 
-          <div className="mt-4 hidden rounded-2xl border border-[#ECEEF5] bg-[#F7F8FC] p-3.5 lg:block dark:border-[#272730] dark:bg-[#121216]">
+          <div className="rounded-2xl border border-[#ECEEF5] bg-[#F7F8FC] p-3.5 dark:border-[#272730] dark:bg-[#121216]">
             <div className="flex items-start justify-between gap-2">
               <p className="text-xs font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
                 {c.pilotShort}
@@ -300,7 +423,7 @@ export function HrShell({
         </aside>
 
         {/* Main Content */}
-        <div className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-7">
+        <div className="min-w-0 flex-1 px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
           {/* Top Header */}
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#ECEEF5] pb-5 dark:border-[#272730]">
             <div>
@@ -324,7 +447,10 @@ export function HrShell({
                   {c.newVacancy}
                 </Link>
               ) : null}
-              <div className="hidden items-center gap-2 rounded-full border border-[#ECEEF5] bg-white px-3 py-1.5 sm:inline-flex dark:border-[#272730] dark:bg-[#1A1A20]">
+              <Link
+                href="/company"
+                className="hidden items-center gap-2 rounded-full border border-[#ECEEF5] bg-white px-3 py-1.5 transition hover:border-[#A5A6F6] sm:inline-flex dark:border-[#272730] dark:bg-[#1A1A20]"
+              >
                 <span className="inline-flex size-6 items-center justify-center rounded-full bg-[#FDECE4] text-[10px] font-extrabold text-[#D85A28]">
                   {initials}
                 </span>
@@ -334,6 +460,14 @@ export function HrShell({
                 <span className="text-[11px] text-[#71717A] dark:text-[#9898A6]">
                   · {c.employerBadge}
                 </span>
+              </Link>
+              <div className="hidden items-center gap-2 lg:flex">
+                {localePill}
+                <ThemeToggle
+                  toDark="Dark"
+                  toLight="Light"
+                  className="inline-flex size-9 cursor-pointer items-center justify-center rounded-xl border border-[#ECEEF5] bg-white text-[#71717A] transition hover:border-[#A5A6F6] hover:text-[#18181B] dark:border-[#272730] dark:bg-[#1A1A20] dark:text-[#9898A6] dark:hover:text-white"
+                />
               </div>
             </div>
           </div>

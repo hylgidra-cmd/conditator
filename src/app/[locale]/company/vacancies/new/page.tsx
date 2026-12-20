@@ -74,46 +74,17 @@ export default async function NewVacancyPage({
       pilotUntilFormatted={formatPilotDate(pilotDateRaw)}
       showNewVacancyBtn={false}
     >
-      <div className="grid gap-5 xl:grid-cols-[1fr_290px]">
-        <div className="min-w-0">
-          <VacancyForm
-            initial={
-              source ? formValuesFrom(vacancyView(source)) : EMPTY_VACANCY
-            }
-            initialCompanyName={company.name ?? ""}
-          />
-        </div>
-
-        {/* Right Lavender Pool Card (Mockup #6 & #10) */}
-        <aside className="space-y-4">
-          <div className="rounded-2xl bg-[#A5A6F6] p-5 text-[#18181B] shadow-[0_6px_20px_-6px_rgba(165,166,246,0.65)] xl:sticky xl:top-24">
-            <p className="text-xs font-extrabold text-[#18181B]/80">
-              {sc.poolTitle}
-            </p>
-            <div className="my-4 flex justify-center">
-              <svg
-                aria-hidden
-                width="116"
-                height="92"
-                viewBox="0 0 120 96"
-                fill="none"
-              >
-                <rect x="22" y="12" width="54" height="68" rx="8" fill="#FFF7F2" stroke="#18181B" strokeWidth="2" />
-                <circle cx="42" cy="34" r="9" fill="#F08A5D" stroke="#18181B" strokeWidth="2" />
-                <path d="M56 30h12M56 38h10M34 52h30M34 60h22" stroke="#18181B" strokeWidth="2" strokeLinecap="round" />
-                <circle cx="84" cy="54" r="17" fill="#FFFFFF" stroke="#18181B" strokeWidth="2" />
-                <path d="M96 66l11 11" stroke="#18181B" strokeWidth="2.6" strokeLinecap="round" />
-              </svg>
-            </div>
-            <p className="text-2xl font-black tracking-tight tabular-nums">
-              {poolCountLabel}
-            </p>
-            <p className="mt-2 text-xs leading-relaxed font-medium text-[#18181B]/80">
-              {sc.poolHint}
-            </p>
-          </div>
-        </aside>
-      </div>
+      <VacancyForm
+        initial={
+          source ? formValuesFrom(vacancyView(source)) : EMPTY_VACANCY
+        }
+        initialCompanyName={company.name ?? ""}
+        poolCard={{
+          title: sc.poolTitle,
+          countLabel: poolCountLabel,
+          hint: sc.poolHint,
+        }}
+      />
     </HrShell>
   );
 }

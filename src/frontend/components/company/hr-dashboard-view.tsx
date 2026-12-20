@@ -1,11 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import type {
   RankedVacancyCandidate,
   VacancyFieldStats,
 } from "@/backend/match/vacancy-fit";
 import type { SkillTestLocale } from "@/backend/skill-tests/catalog";
 import { HrShell } from "@/frontend/components/company/hr-shell";
+import { AnimatedNumber } from "@/frontend/components/ds/motion";
 import { Link } from "@/i18n/navigation";
 
 export type HrDashboardVacancyStats = {
@@ -206,6 +208,7 @@ export function HrDashboardView({
   topCandidates: RankedVacancyCandidate[];
 }) {
   const c = COPY[locale];
+  const [hoveredMonth, setHoveredMonth] = useState<number | null>(null);
   const monthNames = MONTH_LABELS[locale];
   const maxBar = Math.max(
     1,
@@ -249,9 +252,9 @@ export function HrDashboardView({
         </Link>
       }
     >
-      {/* 4 KPI Cards — Periwinkle Lavender Hero Card + 3 Crisp White Cards */}
+      {/* 4 KPI Cards — Periwinkle Lavender Hero Card + 3 Crisp White/Dark Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="relative overflow-hidden rounded-2xl bg-[#A5A6F6] p-5 text-[#18181B] shadow-[0_6px_20px_-6px_rgba(165,166,246,0.65)]">
+        <div className="relative overflow-hidden rounded-2xl bg-[#A5A6F6] p-5 text-[#18181B] shadow-[0_6px_20px_-6px_rgba(165,166,246,0.65)] transition-transform duration-200 hover:-translate-y-0.5">
           <div className="flex items-start justify-between">
             <span className="inline-flex size-9 items-center justify-center rounded-xl bg-white/90 text-[#18181B] shadow-xs">
               <svg
@@ -284,7 +287,7 @@ export function HrDashboardView({
           <p className="mt-4 text-xs font-bold text-[#18181B]/80">{c.kpiActive}</p>
           <div className="mt-1 flex items-baseline gap-2.5">
             <span className="text-3xl font-black tracking-tight tabular-nums">
-              {activeVacanciesCount}
+              <AnimatedNumber value={activeVacanciesCount} />
             </span>
             <span className="rounded-full bg-white/40 px-2 py-0.5 text-[11px] font-bold text-[#18181B]">
               {c.kpiActiveSub}
@@ -292,12 +295,12 @@ export function HrDashboardView({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-5 dark:border-[#272730] dark:bg-[#1A1A20]">
+        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A5A6F6] dark:border-[#272730] dark:bg-[#1A1A20]">
           <p className="text-xs font-bold text-[#71717A] dark:text-[#9898A6]">{c.kpiApps}</p>
           <div className="mt-3 flex items-end justify-between gap-2">
             <div>
               <p className="text-3xl font-extrabold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
-                {applicationsCount}
+                <AnimatedNumber value={applicationsCount} />
               </p>
               <p className="mt-1 text-xs text-[#8E92A4]">{c.kpiAppsSub}</p>
             </div>
@@ -307,10 +310,10 @@ export function HrDashboardView({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-5 dark:border-[#272730] dark:bg-[#1A1A20]">
+        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A5A6F6] dark:border-[#272730] dark:bg-[#1A1A20]">
           <p className="text-xs font-bold text-[#71717A] dark:text-[#9898A6]">{c.kpiField}</p>
           <p className="mt-3 text-3xl font-extrabold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
-            {primaryFieldStats?.total ?? 0}
+            <AnimatedNumber value={primaryFieldStats?.total ?? 0} />
           </p>
           <p className="mt-1 text-[11px] font-medium text-[#71717A] dark:text-[#9898A6]">
             {primaryFieldStats
@@ -319,12 +322,12 @@ export function HrDashboardView({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-5 dark:border-[#272730] dark:bg-[#1A1A20]">
+        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A5A6F6] dark:border-[#272730] dark:bg-[#1A1A20]">
           <p className="text-xs font-bold text-[#71717A] dark:text-[#9898A6]">{c.kpiAvg}</p>
           <div className="mt-3 flex items-end justify-between gap-2">
             <div>
               <p className="text-3xl font-extrabold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
-                {avgMatch}%
+                <AnimatedNumber value={avgMatch} suffix="%" />
               </p>
               <p className="mt-1 text-xs text-[#8E92A4]">{c.kpiAvgSub}</p>
             </div>
@@ -366,39 +369,45 @@ export function HrDashboardView({
           <div className="mt-5 flex h-44 items-end gap-1.5 sm:gap-2.5">
             {monthlySeries.map((pt, idx) => {
               const appH =
-                pt.apps > 0 ? Math.max(12, Math.round((pt.apps / maxBar) * 100)) : 8;
+                pt.apps > 0 ? Math.max(14, Math.round((pt.apps / maxBar) * 100)) : 8;
               const viewH =
                 pt.viewed > 0
-                  ? Math.max(10, Math.round((pt.viewed / maxBar) * 100))
+                  ? Math.max(12, Math.round((pt.viewed / maxBar) * 100))
                   : 6;
+              const isHighlighted = pt.isCurrent || hoveredMonth === idx;
               return (
                 <div
                   key={`${pt.monthIndex}-${idx}`}
-                  className="flex h-full flex-1 flex-col items-center justify-end gap-2"
+                  onMouseEnter={() => setHoveredMonth(idx)}
+                  onMouseLeave={() => setHoveredMonth(null)}
+                  className="group relative flex h-full flex-1 cursor-pointer flex-col items-center justify-end gap-2"
                 >
+                  {hoveredMonth === idx ? (
+                    <div className="pointer-events-none absolute -top-9 z-20 rounded-lg border border-[#ECEEF5] bg-[#18181B] px-2 py-1 text-[10px] font-bold whitespace-nowrap text-white shadow-lg dark:border-[#272730]">
+                      {monthNames[pt.monthIndex]}: {pt.apps} / {pt.viewed}
+                    </div>
+                  ) : null}
                   <div className="flex h-full w-full items-end justify-center gap-0.5 sm:gap-1">
                     <div
-                      title={`${c.chartApps}: ${pt.apps}`}
-                      className={`w-1.5 rounded-t-full transition-all sm:w-2.5 ${
-                        pt.isCurrent
+                      className={`w-1.5 rounded-t-full transition-all duration-500 ease-out sm:w-2.5 ${
+                        isHighlighted
                           ? "bg-[#F08A5D]"
-                          : "bg-[#E2E4EE] dark:bg-[#F08A5D]/70"
+                          : "bg-[#E2E4EE] dark:bg-[#F08A5D]/65"
                       }`}
                       style={{ height: `${appH}%` }}
                     />
                     <div
-                      title={`${c.chartViewed}: ${pt.viewed}`}
-                      className={`w-1.5 rounded-t-full transition-all sm:w-2.5 ${
-                        pt.isCurrent
+                      className={`w-1.5 rounded-t-full transition-all duration-500 ease-out sm:w-2.5 ${
+                        isHighlighted
                           ? "bg-[#A5A6F6]"
-                          : "bg-[#ECEEF5] dark:bg-[#A5A6F6]/70"
+                          : "bg-[#ECEEF5] dark:bg-[#A5A6F6]/65"
                       }`}
                       style={{ height: `${viewH}%` }}
                     />
                   </div>
                   <span
-                    className={`text-[10px] font-semibold ${
-                      pt.isCurrent
+                    className={`text-[10px] font-semibold transition-colors ${
+                      isHighlighted
                         ? "font-extrabold text-[#18181B] dark:text-white"
                         : "text-[#8E92A4]"
                     }`}

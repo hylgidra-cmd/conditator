@@ -22,6 +22,7 @@ import {
   SEO_KEYWORDS,
   buildAlternates,
 } from "@/backend/seo";
+import { currentUser } from "@/backend/auth/current-user";
 import { THEME_COOKIE, THEME_INIT_SCRIPT, parseTheme } from "@/backend/theme";
 import { type Locale, routing } from "@/i18n/routing";
 
@@ -126,8 +127,9 @@ export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const cookieStore = await cookies();
+  const [cookieStore, user] = await Promise.all([cookies(), currentUser()]);
   const initialTheme = parseTheme(cookieStore.get(THEME_COOKIE)?.value) ?? "light";
+  const isCompany = user?.role === "COMPANY";
 
   return (
     <html lang={locale} data-theme={initialTheme} suppressHydrationWarning>
@@ -136,11 +138,11 @@ export default async function LocaleLayout({ children, params }: Props) {
       </head>
       <body className="flex min-h-screen flex-col overflow-x-clip font-sans antialiased">
         <ClientMessages namespaces={[]}>
-          <SiteChrome>
+          <SiteChrome isCompany={isCompany}>
             <SiteHeader />
           </SiteChrome>
           <SiteMain>{children}</SiteMain>
-          <SiteFooterChrome>
+          <SiteFooterChrome isCompany={isCompany}>
             <SiteFooter />
           </SiteFooterChrome>
         </ClientMessages>

@@ -90,7 +90,9 @@ const NAV_COPY: Record<
 };
 
 function NavIcon({ name, active }: { name: HrNavKey; active: boolean }) {
-  const cls = active ? "text-[#18181B]" : "text-[#71717A]";
+  const cls = active
+    ? "text-[#18181B] dark:text-white"
+    : "text-[#71717A] dark:text-[#9898A6]";
   const common = {
     width: 17,
     height: 17,
@@ -199,10 +201,10 @@ export function HrShell({
   ];
 
   return (
-    <div className="min-h-[calc(100vh-74px)] bg-[#F7F8FC] text-[#18181B]">
+    <div className="min-h-[calc(100vh-74px)] bg-[#F7F8FC] text-[#18181B] dark:bg-[#121216] dark:text-[#F4F4F6]">
       <div className="mx-auto flex max-w-[1440px] flex-col lg:flex-row">
-        {/* Left Sidebar — Clean White + Soft Lavender-Gray Active State */}
-        <aside className="flex shrink-0 flex-col justify-between border-b border-[#ECEEF5] bg-white px-4 py-4 lg:min-h-[calc(100vh-74px)] lg:w-60 lg:border-r lg:border-b-0 lg:px-4 lg:py-6">
+        {/* Left Sidebar — Clean White / Obsidian Dark + Soft Active State */}
+        <aside className="flex shrink-0 flex-col justify-between border-b border-[#ECEEF5] bg-white px-4 py-4 lg:min-h-[calc(100vh-74px)] lg:w-60 lg:border-r lg:border-b-0 lg:px-4 lg:py-6 dark:border-[#272730] dark:bg-[#1A1A20]">
           <div className="space-y-4">
             <nav className="flex flex-wrap gap-1 lg:flex-col">
               {mainItems.map((item) => {
@@ -213,8 +215,8 @@ export function HrShell({
                     href={item.href}
                     className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold transition-colors ${
                       isActive
-                        ? "bg-[#F2F3F9] font-bold text-[#18181B]"
-                        : "text-[#636675] hover:bg-[#F7F8FC] hover:text-[#18181B]"
+                        ? "bg-[#F2F3F9] font-bold text-[#18181B] dark:bg-[#24242D] dark:text-white"
+                        : "text-[#636675] hover:bg-[#F7F8FC] hover:text-[#18181B] dark:text-[#9898A6] dark:hover:bg-[#22222A] dark:hover:text-white"
                     }`}
                   >
                     <NavIcon name={item.key} active={isActive} />
@@ -223,14 +225,14 @@ export function HrShell({
                 );
               })}
 
-              <div className="my-2.5 hidden border-t border-[#ECEEF5] lg:block" />
+              <div className="my-2.5 hidden border-t border-[#ECEEF5] lg:block dark:border-[#272730]" />
 
               <Link
                 href="/support"
                 className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold transition-colors ${
                   active === "support"
-                    ? "bg-[#F2F3F9] font-bold text-[#18181B]"
-                    : "text-[#636675] hover:bg-[#F7F8FC] hover:text-[#18181B]"
+                    ? "bg-[#F2F3F9] font-bold text-[#18181B] dark:bg-[#24242D] dark:text-white"
+                    : "text-[#636675] hover:bg-[#F7F8FC] hover:text-[#18181B] dark:text-[#9898A6] dark:hover:bg-[#22222A] dark:hover:text-white"
                 }`}
               >
                 <NavIcon name="support" active={active === "support"} />
@@ -239,7 +241,7 @@ export function HrShell({
 
               <Link
                 href="/company"
-                className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold text-[#636675] transition-colors hover:bg-[#F7F8FC] hover:text-[#18181B]"
+                className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold text-[#636675] transition-colors hover:bg-[#F7F8FC] hover:text-[#18181B] dark:text-[#9898A6] dark:hover:bg-[#22222A] dark:hover:text-white"
               >
                 <svg
                   aria-hidden
@@ -251,7 +253,7 @@ export function HrShell({
                   strokeWidth="1.9"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="shrink-0 text-[#71717A]"
+                  className="shrink-0 text-[#71717A] dark:text-[#9898A6]"
                 >
                   <circle cx="12" cy="12" r="3" />
                   <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
@@ -261,9 +263,9 @@ export function HrShell({
             </nav>
           </div>
 
-          <div className="mt-4 hidden rounded-2xl border border-[#ECEEF5] bg-[#F7F8FC] p-3.5 lg:block">
+          <div className="mt-4 hidden rounded-2xl border border-[#ECEEF5] bg-[#F7F8FC] p-3.5 lg:block dark:border-[#272730] dark:bg-[#121216]">
             <div className="flex items-start justify-between gap-2">
-              <p className="text-xs font-extrabold text-[#18181B]">
+              <p className="text-xs font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
                 {c.pilotShort}
               </p>
               <svg
@@ -279,7 +281,7 @@ export function HrShell({
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
               </svg>
             </div>
-            <p className="mt-1 text-[11px] leading-snug text-[#71717A]">
+            <p className="mt-1 text-[11px] leading-snug text-[#71717A] dark:text-[#9898A6]">
               {pilotUntilFormatted ? c.pilotBanner(pilotUntilFormatted) : c.pilotSub}
             </p>
           </div>
@@ -288,13 +290,13 @@ export function HrShell({
         {/* Main Content */}
         <div className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-7">
           {/* Top Header */}
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#ECEEF5] pb-5">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#ECEEF5] pb-5 dark:border-[#272730]">
             <div>
-              <h1 className="text-xl font-extrabold tracking-tight text-[#18181B] sm:text-2xl">
+              <h1 className="text-xl font-extrabold tracking-tight text-[#18181B] sm:text-2xl dark:text-[#F4F4F6]">
                 {title}
               </h1>
               {subtitle ? (
-                <p className="mt-0.5 text-xs font-medium text-[#71717A]">
+                <p className="mt-0.5 text-xs font-medium text-[#71717A] dark:text-[#9898A6]">
                   {subtitle}
                 </p>
               ) : null}
@@ -310,14 +312,14 @@ export function HrShell({
                   {c.newVacancy}
                 </Link>
               ) : null}
-              <div className="hidden items-center gap-2 rounded-full border border-[#ECEEF5] bg-white px-3 py-1.5 sm:inline-flex">
+              <div className="hidden items-center gap-2 rounded-full border border-[#ECEEF5] bg-white px-3 py-1.5 sm:inline-flex dark:border-[#272730] dark:bg-[#1A1A20]">
                 <span className="inline-flex size-6 items-center justify-center rounded-full bg-[#FDECE4] text-[10px] font-extrabold text-[#D85A28]">
                   {initials}
                 </span>
-                <span className="text-xs font-bold text-[#18181B]">
+                <span className="text-xs font-bold text-[#18181B] dark:text-[#F4F4F6]">
                   {companyName}
                 </span>
-                <span className="text-[11px] text-[#71717A]">
+                <span className="text-[11px] text-[#71717A] dark:text-[#9898A6]">
                   · {c.employerBadge}
                 </span>
               </div>

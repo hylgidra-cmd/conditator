@@ -203,12 +203,12 @@ export function HrVacanciesBoard({
 
   if (rows.length === 0) {
     return (
-      <div className="rounded-3xl border border-[#ece6e0] bg-white p-12 text-center shadow-xs">
-        <h2 className="text-lg font-extrabold text-[#1c1917]">{c.emptyTitle}</h2>
-        <p className="mt-1.5 text-sm text-[#6b635c]">{c.emptyDesc}</p>
+      <div className="rounded-3xl border border-[#ECEEF5] bg-white p-12 text-center shadow-xs dark:border-[#272730] dark:bg-[#1A1A20]">
+        <h2 className="text-lg font-extrabold text-[#18181B] dark:text-[#F4F4F6]">{c.emptyTitle}</h2>
+        <p className="mt-1.5 text-sm text-[#71717A] dark:text-[#9898A6]">{c.emptyDesc}</p>
         <Link
           href="/company/vacancies/new"
-          className="mt-5 inline-flex h-10 items-center justify-center rounded-xl bg-[#1c1917] px-5 text-xs font-extrabold text-white transition hover:bg-[#332e2b]"
+          className="mt-5 inline-flex h-10 items-center justify-center rounded-xl bg-[#A5A6F6] px-5 text-xs font-extrabold text-[#18181B] transition hover:bg-[#9495F2]"
         >
           {c.postBtn}
         </Link>
@@ -235,7 +235,7 @@ export function HrVacanciesBoard({
               className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                 tab === key
                   ? "bg-[#A5A6F6] text-[#18181B]"
-                  : "border border-[#E5E7F0] bg-white text-[#52525B] hover:bg-[#F2F3F9]"
+                  : "border border-[#E5E7F0] bg-white text-[#52525B] hover:bg-[#F2F3F9] dark:border-[#272730] dark:bg-[#1A1A20] dark:text-[#9898A6] dark:hover:bg-[#24242D]"
               }`}
             >
               {label}
@@ -248,13 +248,13 @@ export function HrVacanciesBoard({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={c.searchPlaceholder}
-          className="h-9 w-full rounded-xl border border-[#e5ddd6] bg-white px-3 text-xs font-medium text-[#1c1917] outline-none focus:border-[#f05a12] sm:w-60"
+          className="h-9 w-full rounded-xl border border-[#ECEEF5] bg-white px-3 text-xs font-medium text-[#18181B] outline-none focus:border-[#A5A6F6] sm:w-60 dark:border-[#272730] dark:bg-[#1A1A20] dark:text-[#F4F4F6]"
         />
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-[#ECEEF5] bg-white">
+      <div className="overflow-x-auto rounded-2xl border border-[#ECEEF5] bg-white dark:border-[#272730] dark:bg-[#1A1A20]">
         <table className="w-full min-w-[720px] text-left text-xs">
-          <thead className="border-b border-[#ECEEF5] bg-[#F7F8FC] text-[11px] font-semibold text-[#8E92A4]">
+          <thead className="border-b border-[#ECEEF5] bg-[#F7F8FC] text-[11px] font-semibold text-[#8E92A4] dark:border-[#272730] dark:bg-[#121216]">
             <tr>
               <th className="px-4 py-3">{c.colVacancy}</th>
               <th className="px-3 py-3">{c.colStatus}</th>
@@ -264,42 +264,42 @@ export function HrVacanciesBoard({
               <th className="px-4 py-3 text-right"></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#f2ece6]">
+          <tbody className="divide-y divide-[#F2F3F9] dark:divide-[#272730]">
             {filtered.map((row) => (
-              <tr key={row.id} className="hover:bg-[#fcfaf8]">
+              <tr key={row.id} className="hover:bg-[#F7F8FC] dark:hover:bg-[#22222A]">
                 <td className="px-4 py-3.5">
-                  <p className="text-sm font-extrabold text-[#1c1917]">
+                  <p className="text-sm font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
                     {row.title}
                   </p>
                   {row.subtitle ? (
-                    <p className="mt-0.5 text-[11px] text-[#787069]">
+                    <p className="mt-0.5 text-[11px] text-[#71717A] dark:text-[#9898A6]">
                       {row.subtitle}
                     </p>
                   ) : null}
                 </td>
                 <td className="px-3 py-3.5">{statusBadge(row.status)}</td>
-                <td className="px-3 py-3.5 font-bold text-[#1c1917] tabular-nums">
+                <td className="px-3 py-3.5 font-bold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
                   {row.applicationsCount}
                 </td>
-                <td className="px-3 py-3.5 font-bold text-[#1c1917] tabular-nums">
+                <td className="px-3 py-3.5 font-bold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
                   {row.status === "CLOSED" || row.status === "CANCELLED"
                     ? "—"
                     : `${row.matchedCount} / ${row.candidatesNeeded}`}
                 </td>
-                <td className="px-3 py-3.5 text-[#787069] tabular-nums">
+                <td className="px-3 py-3.5 text-[#71717A] tabular-nums dark:text-[#9898A6]">
                   {row.createdDate}
                 </td>
                 <td className="px-4 py-3.5 text-right">
                   <div className="inline-flex flex-wrap justify-end gap-1.5">
                     <Link
                       href={`/company/students?vacancyId=${row.id}`}
-                      className="rounded-lg border border-[#e5ddd6] bg-white px-2.5 py-1 text-[11px] font-bold text-[#1c1917] hover:border-[#f05a12]"
+                      className="rounded-lg border border-[#ECEEF5] bg-white px-2.5 py-1 text-[11px] font-bold text-[#18181B] hover:border-[#A5A6F6] dark:border-[#272730] dark:bg-[#22222A] dark:text-[#F4F4F6]"
                     >
                       {c.btnCandidates}
                     </Link>
                     <Link
                       href={`/company/vacancies/${row.id}`}
-                      className="rounded-lg border border-[#e5ddd6] bg-white px-2.5 py-1 text-[11px] font-bold text-[#1c1917] hover:bg-[#faf8f6]"
+                      className="rounded-lg border border-[#ECEEF5] bg-white px-2.5 py-1 text-[11px] font-bold text-[#18181B] hover:bg-[#F7F8FC] dark:border-[#272730] dark:bg-[#22222A] dark:text-[#F4F4F6]"
                     >
                       {c.btnEdit}
                     </Link>

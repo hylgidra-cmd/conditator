@@ -52,7 +52,9 @@
     "navVacancies": "Vakansiyalar",
     "navDiscover": "Kózden keshiriw",
     "studentBadge": "Student",
-    "employerBadge": "Jumıs beriwshi"
+    "employerBadge": "Jumıs beriwshi",
+    "themeDark": "Túngi rejim",
+    "themeLight": "Jaqtı rejim"
   },
   "LocaleSwitcher": {
     "label": "Til",

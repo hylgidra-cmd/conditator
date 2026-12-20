@@ -28,11 +28,11 @@ export function PilotDateCard({
   }
 
   return (
-    <div className="rounded-2xl border border-[#eceef5] bg-white p-5 shadow-xs">
-      <h2 className="text-sm font-extrabold text-[#18181b]">
+    <div className="rounded-2xl border border-[#eceef5] bg-white p-5 shadow-xs dark:border-[#272730] dark:bg-[#1a1a20]">
+      <h2 className="text-sm font-extrabold text-[#18181b] dark:text-[#f4f4f6]">
         Bepul pilot muddati (free_pilot_until)
       </h2>
-      <p className="mt-1 text-xs text-[#71717a]">
+      <p className="mt-1 text-xs text-[#71717a] dark:text-[#9898a6]">
         Sana kiritilsa kompaniya bannerida tugash sanasi ko&apos;rsatiladi. Bo&apos;sh qoldirilsa faqat &quot;Bepul pilot rejimi&quot; chiqadi.
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -40,7 +40,7 @@ export function PilotDateCard({
           type="date"
           value={date}
           onChange={(e) => setDate(e.target.value)}
-          className="h-9 rounded-xl border border-[#eceef5] bg-[#f7f8fc] px-3 text-xs font-bold text-[#18181b]"
+          className="h-9 rounded-xl border border-[#eceef5] bg-[#f7f8fc] px-3 text-xs font-bold text-[#18181b] dark:border-[#272730] dark:bg-[#121216] dark:text-[#f4f4f6]"
         />
         <button
           type="button"

@@ -4,6 +4,7 @@ import "@fontsource-variable/inter";
 import "../globals.css";
 
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -21,7 +22,7 @@ import {
   SEO_KEYWORDS,
   buildAlternates,
 } from "@/backend/seo";
-import { THEME_INIT_SCRIPT } from "@/backend/theme";
+import { THEME_COOKIE, THEME_INIT_SCRIPT, parseTheme } from "@/backend/theme";
 import { type Locale, routing } from "@/i18n/routing";
 
 type Props = {
@@ -36,8 +37,11 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  colorScheme: "light",
-  themeColor: "#faf8f6",
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f8fc" },
+    { media: "(prefers-color-scheme: dark)", color: "#121216" },
+  ],
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -122,11 +126,12 @@ export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const cookieStore = await cookies();
+  const initialTheme = parseTheme(cookieStore.get(THEME_COOKIE)?.value) ?? "light";
 
   return (
-    <html lang={locale} data-theme="light" suppressHydrationWarning>
+    <html lang={locale} data-theme={initialTheme} suppressHydrationWarning>
       <head>
-        {/* Eski tungi rejim sozlamalarini tozalab, yorugʻ rejimni kafolatlaydi. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="flex min-h-screen flex-col overflow-x-clip font-sans antialiased">

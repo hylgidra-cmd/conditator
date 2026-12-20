@@ -191,7 +191,7 @@ export function HrDashboardView({
       headerActions={
         <Link
           href="/company/stats"
-          className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#E5E7F0] bg-white px-3.5 text-xs font-bold text-[#18181B] transition hover:bg-[#F7F8FC]"
+          className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#E5E7F0] bg-white px-3.5 text-xs font-bold text-[#18181B] transition hover:bg-[#F7F8FC] dark:border-[#272730] dark:bg-[#1A1A20] dark:text-[#F4F4F6] dark:hover:bg-[#24242D]"
         >
           <svg
             aria-hidden
@@ -253,87 +253,114 @@ export function HrDashboardView({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-5">
-          <p className="text-xs font-bold text-[#71717A]">{c.kpiApps}</p>
+        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-5 dark:border-[#272730] dark:bg-[#1A1A20]">
+          <p className="text-xs font-bold text-[#71717A] dark:text-[#9898A6]">{c.kpiApps}</p>
           <div className="mt-3 flex items-end justify-between gap-2">
             <div>
-              <p className="text-3xl font-extrabold text-[#18181B] tabular-nums">
+              <p className="text-3xl font-extrabold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
                 {applicationsCount}
               </p>
               <p className="mt-1 text-xs text-[#8E92A4]">{c.kpiAppsSub}</p>
             </div>
-            <span className="rounded-full bg-[#F2F3F9] px-2.5 py-0.5 text-[11px] font-bold text-[#5A5CE6]">
+            <span className="rounded-full bg-[#F2F3F9] px-2.5 py-0.5 text-[11px] font-bold text-[#5A5CE6] dark:bg-[#A5A6F6]/15 dark:text-[#A5A6F6]">
               ↗
             </span>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-5">
-          <p className="text-xs font-bold text-[#71717A]">{c.kpiField}</p>
-          <p className="mt-3 text-3xl font-extrabold text-[#18181B] tabular-nums">
+        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-5 dark:border-[#272730] dark:bg-[#1A1A20]">
+          <p className="text-xs font-bold text-[#71717A] dark:text-[#9898A6]">{c.kpiField}</p>
+          <p className="mt-3 text-3xl font-extrabold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
             {primaryFieldStats?.total ?? 0}
           </p>
-          <p className="mt-1 text-[11px] font-medium text-[#71717A]">
+          <p className="mt-1 text-[11px] font-medium text-[#71717A] dark:text-[#9898A6]">
             {primaryFieldStats
               ? `80%+: ${primaryFieldStats.buckets["80-100"]} · 50–79%: ${primaryFieldStats.buckets["50-79"]} · <50%: ${primaryFieldStats.buckets["0-49"]}`
               : "—"}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-5">
-          <p className="text-xs font-bold text-[#71717A]">{c.kpiAvg}</p>
+        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-5 dark:border-[#272730] dark:bg-[#1A1A20]">
+          <p className="text-xs font-bold text-[#71717A] dark:text-[#9898A6]">{c.kpiAvg}</p>
           <div className="mt-3 flex items-end justify-between gap-2">
             <div>
-              <p className="text-3xl font-extrabold text-[#18181B] tabular-nums">
+              <p className="text-3xl font-extrabold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
                 {avgMatch}%
               </p>
               <p className="mt-1 text-xs text-[#8E92A4]">{c.kpiAvgSub}</p>
             </div>
-            <span className="rounded-full bg-[#FDECE4] px-2.5 py-0.5 text-[11px] font-bold text-[#D85A28]">
+            <span className="rounded-full bg-[#FDECE4] px-2.5 py-0.5 text-[11px] font-bold text-[#D85A28] dark:bg-[#F08A5D]/15 dark:text-[#F08A5D]">
               {avgMatch >= 80 ? "80%+" : "50%+"}
             </span>
           </div>
         </div>
       </div>
 
-      {/* Per-Active-Vacancy Field Stats (TZ-4 #1 — numbers only, no CVs) */}
+      {/* Per-Active-Vacancy Status & Progress Bars (Mockup #2 & #8) */}
       {activeVacancyStats.length > 0 ? (
-        <div className="mt-5 rounded-2xl border border-[#ECEEF5] bg-white p-5">
-          <h2 className="text-sm font-extrabold text-[#18181B]">
+        <div className="mt-5 rounded-2xl border border-[#ECEEF5] bg-white p-5 dark:border-[#272730] dark:bg-[#1A1A20]">
+          <h2 className="text-sm font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
             {c.fieldBlockTitle}
           </h2>
-          <ul className="mt-3 space-y-2">
-            {activeVacancyStats.map((item) => (
-              <li
-                key={item.vacancyId}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F7F8FC] px-3.5 py-2.5 text-xs"
-              >
-                <span className="font-bold text-[#18181B]">
-                  {item.vacancyTitle}
-                </span>
-                <span className="font-medium text-[#52525B]">
-                  {c.fieldLine(
-                    item.stats.field,
-                    item.stats.total,
-                    item.stats.buckets["80-100"],
-                    item.stats.buckets["50-79"],
-                    item.stats.buckets["0-49"],
-                  )}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-4 space-y-3.5">
+            {activeVacancyStats.map((item, idx) => {
+              const highCount =
+                item.stats.buckets["80-100"] + item.stats.buckets["50-79"];
+              const pct =
+                item.stats.total > 0
+                  ? Math.round((highCount / item.stats.total) * 100)
+                  : 0;
+              const barColor =
+                idx % 3 === 0
+                  ? "bg-[#A5A6F6]"
+                  : idx % 3 === 1
+                    ? "bg-[#F08A5D]"
+                    : "bg-[#71717A] dark:bg-[#D4D4DC]";
+              return (
+                <div
+                  key={item.vacancyId}
+                  className="rounded-xl bg-[#F7F8FC] px-4 py-3 dark:bg-[#121216]"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div>
+                      <span className="font-bold text-[#18181B] dark:text-[#F4F4F6]">
+                        {item.vacancyTitle}
+                      </span>
+                      <p className="mt-0.5 text-[11px] text-[#71717A] dark:text-[#9898A6]">
+                        {c.fieldLine(
+                          item.stats.field,
+                          item.stats.total,
+                          item.stats.buckets["80-100"],
+                          item.stats.buckets["50-79"],
+                          item.stats.buckets["0-49"],
+                        )}
+                      </p>
+                    </div>
+                    <span className="text-xs font-extrabold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
+                      {pct}%
+                    </span>
+                  </div>
+                  <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#ECEEF5] dark:bg-[#272730]">
+                    <div
+                      className={`h-full rounded-full transition-all ${barColor}`}
+                      style={{ width: `${Math.max(pct, 4)}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       ) : null}
 
-      {/* Top Matching Candidates Table (Mockup #2) */}
-      <div className="mt-5 rounded-2xl border border-[#ECEEF5] bg-white p-5">
+      {/* Top Matching Candidates Table (Mockup #2 & #8) */}
+      <div className="mt-5 rounded-2xl border border-[#ECEEF5] bg-white p-5 dark:border-[#272730] dark:bg-[#1A1A20]">
         {!primaryVacancyId ? (
           <div className="py-8 text-center">
-            <h2 className="text-base font-extrabold text-[#18181B]">
+            <h2 className="text-base font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
               {c.emptyTitle}
             </h2>
-            <p className="mt-1 text-xs text-[#71717A]">{c.emptyDesc}</p>
+            <p className="mt-1 text-xs text-[#71717A] dark:text-[#9898A6]">{c.emptyDesc}</p>
             <Link
               href="/company/vacancies/new"
               className="mt-4 inline-flex h-10 items-center justify-center rounded-xl bg-[#A5A6F6] px-5 text-xs font-extrabold text-[#18181B] hover:bg-[#9495F2]"
@@ -344,25 +371,25 @@ export function HrDashboardView({
         ) : (
           <>
             <div className="mb-4 flex items-center justify-between gap-3">
-              <h2 className="text-base font-extrabold text-[#18181B]">
+              <h2 className="text-base font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
                 {c.topTitle(primaryVacancyTitle ?? "")}
               </h2>
               <Link
                 href={`/company/students?vacancyId=${primaryVacancyId}`}
-                className="text-xs font-bold text-[#6C6CE5] hover:underline"
+                className="text-xs font-bold text-[#6C6CE5] hover:underline dark:text-[#A5A6F6]"
               >
                 {c.viewAll}
               </Link>
             </div>
 
             {topCandidates.length === 0 ? (
-              <p className="py-6 text-center text-xs text-[#71717A]">
+              <p className="py-6 text-center text-xs text-[#71717A] dark:text-[#9898A6]">
                 {c.emptyDesc}
               </p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-xs">
-                  <thead className="border-b border-[#ECEEF5] text-[11px] font-semibold text-[#8E92A4]">
+                  <thead className="border-b border-[#ECEEF5] text-[11px] font-semibold text-[#8E92A4] dark:border-[#272730]">
                     <tr>
                       <th className="py-2.5 pr-3">{c.colNum}</th>
                       <th className="py-2.5 pr-3">{c.colCandidate}</th>
@@ -371,16 +398,16 @@ export function HrDashboardView({
                       <th className="py-2.5">{c.colTests}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#F2F3F9]">
+                  <tbody className="divide-y divide-[#F2F3F9] dark:divide-[#272730]">
                     {topCandidates.map((cand, idx) => (
-                      <tr key={cand.cvId} className="hover:bg-[#F7F8FC]/80">
+                      <tr key={cand.cvId} className="hover:bg-[#F7F8FC]/80 dark:hover:bg-[#22222A]">
                         <td className="py-3.5 pr-3 font-semibold text-[#8E92A4]">
                           {idx + 1}
                         </td>
                         <td className="py-3.5 pr-3">
                           <Link
                             href={`/company/vacancies/${primaryVacancyId}/candidates/${cand.cvId}`}
-                            className="inline-flex items-center gap-2.5 font-bold text-[#18181B] hover:text-[#5A5CE6]"
+                            className="inline-flex items-center gap-2.5 font-bold text-[#18181B] hover:text-[#5A5CE6] dark:text-[#F4F4F6] dark:hover:text-[#A5A6F6]"
                           >
                             <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[#FDECE4] text-[10px] font-extrabold text-[#D85A28]">
                               {cand.initials}
@@ -390,7 +417,7 @@ export function HrDashboardView({
                         </td>
                         <td className="py-3.5 pr-3">
                           <div className="flex items-center gap-3">
-                            <div className="h-2 w-28 overflow-hidden rounded-full bg-[#ECEEF5]">
+                            <div className="h-2 w-28 overflow-hidden rounded-full bg-[#ECEEF5] dark:bg-[#272730]">
                               <div
                                 className={`h-full rounded-full ${
                                   cand.matchScore >= 80
@@ -400,12 +427,12 @@ export function HrDashboardView({
                                 style={{ width: `${cand.matchScore}%` }}
                               />
                             </div>
-                            <span className="font-extrabold text-[#18181B] tabular-nums">
+                            <span className="font-extrabold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
                               {cand.matchScore}%
                             </span>
                           </div>
                         </td>
-                        <td className="py-3.5 pr-3 font-bold text-[#71717A] tabular-nums">
+                        <td className="py-3.5 pr-3 font-bold text-[#71717A] tabular-nums dark:text-[#9898A6]">
                           {cand.skillsMatched}/{cand.skillsTotal}
                         </td>
                         <td className="py-3.5">
@@ -414,14 +441,14 @@ export function HrDashboardView({
                               {cand.skillTests.map((t) => (
                                 <span
                                   key={t.skillKey}
-                                  className="rounded-lg border border-[#ECEEF5] bg-[#F7F8FC] px-2.5 py-0.5 text-[11px] font-semibold text-[#18181B]"
+                                  className="rounded-lg border border-[#ECEEF5] bg-[#F7F8FC] px-2.5 py-0.5 text-[11px] font-semibold text-[#18181B] dark:border-[#272730] dark:bg-[#22222A] dark:text-[#F4F4F6]"
                                 >
                                   ✓ {t.skillName} · {t.levelLabel}
                                 </span>
                               ))}
                             </div>
                           ) : (
-                            <span className="rounded-lg bg-[#FDECE4] px-2.5 py-0.5 text-[11px] font-semibold text-[#B85227]">
+                            <span className="rounded-lg bg-[#FDECE4] px-2.5 py-0.5 text-[11px] font-semibold text-[#B85227] dark:bg-[#F08A5D]/15 dark:text-[#F08A5D]">
                               {c.noTests}
                             </span>
                           )}

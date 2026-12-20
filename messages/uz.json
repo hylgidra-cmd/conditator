@@ -52,7 +52,9 @@
     "navVacancies": "Vakansiyalar",
     "navDiscover": "Kashf etish",
     "studentBadge": "Talaba",
-    "employerBadge": "Ish beruvchi"
+    "employerBadge": "Ish beruvchi",
+    "themeDark": "Tungi rejim",
+    "themeLight": "Yorugʻ rejim"
   },
   "LocaleSwitcher": {
     "label": "Til",

@@ -252,7 +252,7 @@ export function HrCandidatesBoard({
       {/* Top Filters (Mockup #7) */}
       <div className="grid gap-3 sm:grid-cols-3">
         <label className="block">
-          <span className="text-[11px] font-bold text-[#71717A]">
+          <span className="text-[11px] font-bold text-[#71717A] dark:text-[#9898A6]">
             {c.vacancyLabel}
           </span>
           <select
@@ -265,7 +265,7 @@ export function HrCandidatesBoard({
               setLimit(nextLim);
               void refresh(nextId, nextLim, minTestLevel, false);
             }}
-            className="mt-1.5 h-10 w-full rounded-xl border border-[#E5E7F0] bg-white px-3 text-xs font-bold text-[#18181B] outline-none focus:border-[#A5A6F6]"
+            className="mt-1.5 h-10 w-full rounded-xl border border-[#E5E7F0] bg-white px-3 text-xs font-bold text-[#18181B] outline-none focus:border-[#A5A6F6] dark:border-[#272730] dark:bg-[#1A1A20] dark:text-[#F4F4F6]"
           >
             {vacancies.map((v) => (
               <option key={v.id} value={v.id}>
@@ -277,7 +277,7 @@ export function HrCandidatesBoard({
         </label>
 
         <label className="block">
-          <span className="text-[11px] font-bold text-[#71717A]">
+          <span className="text-[11px] font-bold text-[#71717A] dark:text-[#9898A6]">
             {c.neededLabel}
           </span>
           <input
@@ -290,12 +290,12 @@ export function HrCandidatesBoard({
               setLimit(next);
               void refresh(vacancyId, next, minTestLevel, true);
             }}
-            className="mt-1.5 h-10 w-full rounded-xl border border-[#E5E7F0] bg-white px-3 text-xs font-bold text-[#18181B] outline-none focus:border-[#A5A6F6]"
+            className="mt-1.5 h-10 w-full rounded-xl border border-[#E5E7F0] bg-white px-3 text-xs font-bold text-[#18181B] outline-none focus:border-[#A5A6F6] dark:border-[#272730] dark:bg-[#1A1A20] dark:text-[#F4F4F6]"
           />
         </label>
 
         <label className="block">
-          <span className="text-[11px] font-bold text-[#71717A]">
+          <span className="text-[11px] font-bold text-[#71717A] dark:text-[#9898A6]">
             {c.testLevelLabel}
           </span>
           <select
@@ -305,7 +305,7 @@ export function HrCandidatesBoard({
               setMinTestLevel(nextLvl);
               void refresh(vacancyId, limit, nextLvl, false);
             }}
-            className="mt-1.5 h-10 w-full rounded-xl border border-[#E5E7F0] bg-white px-3 text-xs font-bold text-[#18181B] outline-none focus:border-[#A5A6F6]"
+            className="mt-1.5 h-10 w-full rounded-xl border border-[#E5E7F0] bg-white px-3 text-xs font-bold text-[#18181B] outline-none focus:border-[#A5A6F6] dark:border-[#272730] dark:bg-[#1A1A20] dark:text-[#F4F4F6]"
           >
             <option value="">{c.testAll}</option>
             <option value="BEGINNER">{c.testBeginner}</option>
@@ -315,7 +315,7 @@ export function HrCandidatesBoard({
         </label>
       </div>
 
-      {/* 4 Soha Statistikasi Cards — Periwinkle Hero Card #1 + 3 White Cards */}
+      {/* 4 Soha Statistikasi Cards — Periwinkle Hero Card #1 + 3 White/Dark Cards */}
       {stats ? (
         <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
           <div className="flex items-center justify-between gap-2 rounded-2xl bg-[#A5A6F6] p-4 text-[#18181B] shadow-[0_6px_18px_-6px_rgba(165,166,246,0.65)]">
@@ -345,29 +345,29 @@ export function HrCandidatesBoard({
               <path d="M51 37l5 5" stroke="#18181B" strokeWidth="2" strokeLinecap="round" />
             </svg>
           </div>
-          <div className="rounded-2xl border border-[#ECEEF5] bg-white p-4">
-            <p className="text-xs font-bold text-[#71717A]">{c.bucket80}</p>
-            <p className="mt-1.5 text-2xl font-extrabold text-[#18181B] tabular-nums">
+          <div className="rounded-2xl border border-[#ECEEF5] bg-white p-4 dark:border-[#272730] dark:bg-[#1A1A20]">
+            <p className="text-xs font-bold text-[#71717A] dark:text-[#9898A6]">{c.bucket80}</p>
+            <p className="mt-1.5 text-2xl font-extrabold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
               {stats.buckets["80-100"]}
             </p>
-            <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-medium text-[#71717A]">
+            <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-medium text-[#71717A] dark:text-[#9898A6]">
               <span className="inline-block size-2 rounded-full bg-emerald-500" />
               {c.bucket80Sub}
             </p>
           </div>
-          <div className="rounded-2xl border border-[#ECEEF5] bg-white p-4">
-            <p className="text-xs font-bold text-[#71717A]">{c.bucket50}</p>
-            <p className="mt-1.5 text-2xl font-extrabold text-[#18181B] tabular-nums">
+          <div className="rounded-2xl border border-[#ECEEF5] bg-white p-4 dark:border-[#272730] dark:bg-[#1A1A20]">
+            <p className="text-xs font-bold text-[#71717A] dark:text-[#9898A6]">{c.bucket50}</p>
+            <p className="mt-1.5 text-2xl font-extrabold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
               {stats.buckets["50-79"]}
             </p>
-            <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-medium text-[#71717A]">
+            <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-medium text-[#71717A] dark:text-[#9898A6]">
               <span className="inline-block size-2 rounded-full bg-[#F08A5D]" />
               {c.bucket50Sub}
             </p>
           </div>
-          <div className="rounded-2xl border border-[#ECEEF5] bg-white p-4">
-            <p className="text-xs font-bold text-[#71717A]">{c.bucket0}</p>
-            <p className="mt-1.5 text-2xl font-extrabold text-[#18181B] tabular-nums">
+          <div className="rounded-2xl border border-[#ECEEF5] bg-white p-4 dark:border-[#272730] dark:bg-[#1A1A20]">
+            <p className="text-xs font-bold text-[#71717A] dark:text-[#9898A6]">{c.bucket0}</p>
+            <p className="mt-1.5 text-2xl font-extrabold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
               {stats.buckets["0-49"]}
             </p>
             <p className="mt-0.5 text-[11px] text-[#8E92A4]">{c.bucket0Sub}</p>
@@ -377,11 +377,11 @@ export function HrCandidatesBoard({
 
       {/* Ranked Candidates + Right Preview (Mockup #7) */}
       {loading ? (
-        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-8 text-center text-sm font-bold text-[#71717A]">
+        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-8 text-center text-sm font-bold text-[#71717A] dark:border-[#272730] dark:bg-[#1A1A20] dark:text-[#9898A6]">
           {c.loading}
         </div>
       ) : candidates.length === 0 ? (
-        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-10 text-center text-sm font-medium text-[#71717A]">
+        <div className="rounded-2xl border border-[#ECEEF5] bg-white p-10 text-center text-sm font-medium text-[#71717A] dark:border-[#272730] dark:bg-[#1A1A20] dark:text-[#9898A6]">
           {c.noMatches}
         </div>
       ) : (
@@ -394,10 +394,10 @@ export function HrCandidatesBoard({
                   key={cand.cvId}
                   type="button"
                   onClick={() => setSelectedCvId(cand.cvId)}
-                  className={`block w-full cursor-pointer rounded-2xl border bg-white p-4 text-left transition ${
+                  className={`block w-full cursor-pointer rounded-2xl border bg-white p-4 text-left transition dark:bg-[#1A1A20] ${
                     isSelected
                       ? "border-[#A5A6F6] shadow-xs ring-2 ring-[#A5A6F6]/30"
-                      : "border-[#ECEEF5] hover:border-[#D4D7E5]"
+                      : "border-[#ECEEF5] hover:border-[#D4D7E5] dark:border-[#272730] dark:hover:border-[#3F3F4E]"
                   }`}
                 >
                   <div className="flex items-start gap-3">
@@ -409,24 +409,28 @@ export function HrCandidatesBoard({
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="truncate text-sm font-extrabold text-[#18181B]">
+                        <p className="truncate text-sm font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
                           {cand.fullName}
                         </p>
                         {cand.educationLine ? (
-                          <span className="truncate text-xs text-[#71717A]">
+                          <span className="truncate text-xs text-[#71717A] dark:text-[#9898A6]">
                             {cand.educationLine}
                           </span>
                         ) : null}
                       </div>
 
                       <div className="mt-2 flex items-center gap-3">
-                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#ECEEF5]">
+                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#ECEEF5] dark:bg-[#272730]">
                           <div
-                            className="h-full rounded-full bg-[#A5A6F6]"
+                            className={`h-full rounded-full ${
+                              cand.matchScore >= 80
+                                ? "bg-[#A5A6F6]"
+                                : "bg-[#F08A5D]"
+                            }`}
                             style={{ width: `${cand.matchScore}%` }}
                           />
                         </div>
-                        <span className="text-xs font-extrabold text-[#18181B] tabular-nums">
+                        <span className="text-xs font-extrabold text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
                           {cand.matchScore}%
                         </span>
                       </div>
@@ -435,15 +439,15 @@ export function HrCandidatesBoard({
                         {cand.matchedSkills.map((sk) => (
                           <span
                             key={`ok-${sk}`}
-                            className="rounded-lg border border-[#ECEEF5] bg-[#F7F8FC] px-2 py-0.5 text-[11px] font-semibold text-[#18181B]"
+                            className="rounded-lg border border-[#ECEEF5] bg-[#F7F8FC] px-2 py-0.5 text-[11px] font-semibold text-[#18181B] dark:border-[#272730] dark:bg-[#22222A] dark:text-[#F4F4F6]"
                           >
-                            <span className="text-emerald-600">✓</span> {sk}
+                            <span className="text-emerald-600 dark:text-emerald-400">✓</span> {sk}
                           </span>
                         ))}
                         {cand.missingSkills.map((sk) => (
                           <span
                             key={`no-${sk}`}
-                            className="rounded-lg bg-[#FDECE4] px-2 py-0.5 text-[11px] font-semibold text-[#B85227]"
+                            className="rounded-lg bg-[#FDECE4] px-2 py-0.5 text-[11px] font-semibold text-[#B85227] dark:bg-[#F08A5D]/15 dark:text-[#F08A5D]"
                           >
                             ✕ {sk}
                           </span>
@@ -457,19 +461,19 @@ export function HrCandidatesBoard({
           </div>
 
           {active ? (
-            <aside className="h-fit rounded-2xl border border-[#ECEEF5] bg-white p-5 lg:sticky lg:top-24">
-              <p className="text-sm font-extrabold text-[#18181B]">
+            <aside className="h-fit rounded-2xl border border-[#ECEEF5] bg-white p-5 lg:sticky lg:top-24 dark:border-[#272730] dark:bg-[#1A1A20]">
+              <p className="text-sm font-extrabold text-[#18181B] dark:text-[#F4F4F6]">
                 {active.fullName}
               </p>
-              <p className="mt-1.5 text-4xl font-black tracking-tight text-[#18181B] tabular-nums">
+              <p className="mt-1.5 text-4xl font-black tracking-tight text-[#18181B] tabular-nums dark:text-[#F4F4F6]">
                 {active.matchScore}%
               </p>
-              <p className="mt-0.5 text-xs font-medium text-[#71717A]">
+              <p className="mt-0.5 text-xs font-medium text-[#71717A] dark:text-[#9898A6]">
                 {c.matchSub(active.skillsMatched, active.skillsTotal)}
               </p>
 
-              <div className="mt-4 border-t border-[#ECEEF5] pt-3.5">
-                <p className="text-xs font-bold text-[#71717A]">
+              <div className="mt-4 border-t border-[#ECEEF5] pt-3.5 dark:border-[#272730]">
+                <p className="text-xs font-bold text-[#71717A] dark:text-[#9898A6]">
                   {c.verifiedTests}
                 </p>
                 {active.skillTests.length > 0 ? (
@@ -477,9 +481,9 @@ export function HrCandidatesBoard({
                     {active.skillTests.map((t) => (
                       <span
                         key={t.skillKey}
-                        className="rounded-lg border border-[#ECEEF5] bg-[#F7F8FC] px-2 py-0.5 text-[11px] font-semibold text-[#18181B]"
+                        className="rounded-lg border border-[#ECEEF5] bg-[#F7F8FC] px-2 py-0.5 text-[11px] font-semibold text-[#18181B] dark:border-[#272730] dark:bg-[#22222A] dark:text-[#F4F4F6]"
                       >
-                        <span className="text-emerald-600">✓</span> {t.skillName} ·{" "}
+                        <span className="text-emerald-600 dark:text-emerald-400">✓</span> {t.skillName} ·{" "}
                         {t.levelLabel}
                       </span>
                     ))}
@@ -489,8 +493,8 @@ export function HrCandidatesBoard({
                 )}
               </div>
 
-              <div className="mt-4 border-t border-[#ECEEF5] pt-3.5">
-                <p className="text-xs font-bold text-[#71717A]">
+              <div className="mt-4 border-t border-[#ECEEF5] pt-3.5 dark:border-[#272730]">
+                <p className="text-xs font-bold text-[#71717A] dark:text-[#9898A6]">
                   {c.missingSkills}
                 </p>
                 {active.missingSkills.length > 0 ? (
@@ -498,7 +502,7 @@ export function HrCandidatesBoard({
                     {active.missingSkills.map((sk) => (
                       <span
                         key={sk}
-                        className="rounded-lg bg-[#FDECE4] px-2 py-0.5 text-[11px] font-semibold text-[#B85227]"
+                        className="rounded-lg bg-[#FDECE4] px-2 py-0.5 text-[11px] font-semibold text-[#B85227] dark:bg-[#F08A5D]/15 dark:text-[#F08A5D]"
                       >
                         ✕ {sk}
                       </span>
@@ -518,7 +522,7 @@ export function HrCandidatesBoard({
                 </Link>
                 <Link
                   href={`/company/vacancies/${vacancyId}/candidates/${active.cvId}`}
-                  className="inline-flex h-10 flex-1 items-center justify-center rounded-xl border border-[#E5E7F0] bg-white px-3 text-xs font-bold text-[#18181B] transition hover:bg-[#F7F8FC]"
+                  className="inline-flex h-10 flex-1 items-center justify-center rounded-xl border border-[#E5E7F0] bg-white px-3 text-xs font-bold text-[#18181B] transition hover:bg-[#F7F8FC] dark:border-[#272730] dark:bg-[#22222A] dark:text-[#F4F4F6] dark:hover:bg-[#2C2C36]"
                 >
                   {c.openCv}
                 </Link>

@@ -9,6 +9,7 @@ import { AccountSwitcher } from "./auth/account-switcher";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileMenu } from "./mobile-menu";
 import { ActivePageBadge, NavLinks } from "./nav-links";
+import { ThemeToggle } from "./theme-toggle";
 
 export async function SiteHeader() {
   const t = await getTranslations("Header");
@@ -56,7 +57,7 @@ export async function SiteHeader() {
     : [];
 
   return (
-    <header className="font-ui sticky top-0 z-40 w-full border-b border-[#eceef5] bg-white/95 backdrop-blur-xl">
+    <header className="font-ui sticky top-0 z-40 w-full border-b border-[#eceef5] bg-white/95 backdrop-blur-xl dark:border-[#272730] dark:bg-[#121216]/95">
       <div className="relative flex h-16 w-full items-center gap-4 px-4 transition-all sm:px-8 lg:h-[74px] lg:px-14">
         <Link
           href="/"
@@ -69,7 +70,7 @@ export async function SiteHeader() {
 
         <nav
           aria-label={t("mainNav")}
-          className="mx-auto hidden items-center gap-1.5 rounded-full border border-[#eceef5] bg-[#f7f8fc] px-2 py-1.5 lg:flex"
+          className="mx-auto hidden items-center gap-1.5 rounded-full border border-[#eceef5] bg-[#f7f8fc] px-2 py-1.5 lg:flex dark:border-[#272730] dark:bg-[#1a1a20]"
         >
           <NavLinks
             items={user ? roleLinks : sections}
@@ -78,6 +79,11 @@ export async function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 sm:gap-2.5 lg:ml-0">
+          <ThemeToggle
+            toDark={t("themeDark")}
+            toLight={t("themeLight")}
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#eceef5] bg-white text-[#71717a] transition hover:border-[#a5a6f6] hover:text-[#18181b] dark:border-[#272730] dark:bg-[#1a1a20] dark:text-[#9898a6] dark:hover:border-[#a5a6f6] dark:hover:text-white"
+          />
           <LocaleSwitcher />
           {user ? (
             <AccountSwitcher
@@ -90,7 +96,7 @@ export async function SiteHeader() {
               <Link
                 href="/login"
                 className={cn(
-                  "inline-flex h-9 items-center justify-center rounded-full border border-[#eceef5] bg-white px-5 text-xs font-bold text-[#18181b] transition-all hover:border-[#a5a6f6] hover:bg-[#f7f8fc]",
+                  "inline-flex h-9 items-center justify-center rounded-full border border-[#eceef5] bg-white px-5 text-xs font-bold text-[#18181b] transition-all hover:border-[#a5a6f6] hover:bg-[#f7f8fc] dark:border-[#272730] dark:bg-[#1a1a20] dark:text-[#f4f4f6] dark:hover:border-[#a5a6f6] dark:hover:bg-[#24242d]",
                   FOCUS_RING,
                 )}
               >

@@ -115,18 +115,18 @@ export function AdminStudioShell({
   }
 
   return (
-    <div className="font-ui min-h-[calc(100vh-74px)] bg-[#F7F8FC] text-[#18181B]">
+    <div className="font-ui min-h-[calc(100vh-74px)] bg-[#F7F8FC] text-[#18181B] dark:bg-[#121216] dark:text-[#F4F4F6]">
       <div className="mx-auto flex max-w-[1460px] flex-col lg:flex-row">
-        {/* Full-Height Flush Left Admin Sidebar (exact match to mockup) */}
-        <aside className="flex shrink-0 flex-col justify-between border-b border-[#ECEEF5] bg-white px-4 py-4 lg:min-h-[calc(100vh-74px)] lg:w-60 lg:border-r lg:border-b-0 lg:px-4 lg:py-6">
+        {/* Full-Height Flush Left Admin Sidebar (exact match to mockup Light + Dark) */}
+        <aside className="flex shrink-0 flex-col justify-between border-b border-[#ECEEF5] bg-white px-4 py-4 lg:min-h-[calc(100vh-74px)] lg:w-60 lg:border-r lg:border-b-0 lg:px-4 lg:py-6 dark:border-[#272730] dark:bg-[#1A1A20]">
           <div>
             <div className="mb-4 flex items-center justify-between px-2">
-              <span className="text-xs font-extrabold tracking-wide text-[#18181B] uppercase">
+              <span className="text-xs font-extrabold tracking-wide text-[#18181B] uppercase dark:text-[#F4F4F6]">
                 {t("panelTitle")}
               </span>
               <span
                 title={adminEmail}
-                className="inline-flex items-center gap-1 rounded-full border border-[#A5A6F6]/40 bg-[#EEF0FF] px-2.5 py-0.5 text-[11px] font-extrabold text-[#5A5CE6]"
+                className="inline-flex items-center gap-1 rounded-full border border-[#A5A6F6]/40 bg-[#EEF0FF] px-2.5 py-0.5 text-[11px] font-extrabold text-[#5A5CE6] dark:bg-[#A5A6F6]/15 dark:text-[#A5A6F6]"
               >
                 <svg aria-hidden width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
@@ -148,8 +148,8 @@ export function AdminStudioShell({
                     aria-current={active ? "page" : undefined}
                     className={`flex shrink-0 items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] whitespace-nowrap transition-colors ${
                       active
-                        ? "bg-[#F2F3F9] font-bold text-[#18181B]"
-                        : "font-semibold text-[#636675] hover:bg-[#F7F8FC] hover:text-[#18181B]"
+                        ? "bg-[#F2F3F9] font-bold text-[#18181B] dark:bg-[#24242D] dark:text-white"
+                        : "font-semibold text-[#636675] hover:bg-[#F7F8FC] hover:text-[#18181B] dark:text-[#9898A6] dark:hover:bg-[#22222A] dark:hover:text-white"
                     }`}
                   >
                     <NavIcon itemKey={item.key} />
@@ -158,7 +158,7 @@ export function AdminStudioShell({
                 );
               })}
 
-              <div className="my-2.5 hidden border-t border-[#ECEEF5] lg:block" />
+              <div className="my-2.5 hidden border-t border-[#ECEEF5] lg:block dark:border-[#272730]" />
 
               {SIDEBAR_ITEMS.slice(7).map((item) => {
                 const active = isActive(item.href);
@@ -169,8 +169,8 @@ export function AdminStudioShell({
                     aria-current={active ? "page" : undefined}
                     className={`flex shrink-0 items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] whitespace-nowrap transition-colors ${
                       active
-                        ? "bg-[#F2F3F9] font-bold text-[#18181B]"
-                        : "font-semibold text-[#636675] hover:bg-[#F7F8FC] hover:text-[#18181B]"
+                        ? "bg-[#F2F3F9] font-bold text-[#18181B] dark:bg-[#24242D] dark:text-white"
+                        : "font-semibold text-[#636675] hover:bg-[#F7F8FC] hover:text-[#18181B] dark:text-[#9898A6] dark:hover:bg-[#22222A] dark:hover:text-white"
                     }`}
                   >
                     <NavIcon itemKey={item.key} />

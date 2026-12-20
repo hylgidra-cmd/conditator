@@ -56,15 +56,27 @@
     box-shadow 170ms ease;
 }
 
+:global([data-theme="dark"]) .kpiCard {
+  background: #1a1a20;
+  border-color: #272730;
+  color: #f4f4f6;
+}
+
 .kpiCard:hover {
   transform: translateY(-2px);
   border-color: #a5a6f6;
   box-shadow: 0 12px 26px -14px rgba(90, 92, 230, 0.18);
 }
 
-/* Lavender Featured Card (matches mockup hero KPI) */
+/* Lavender Featured Card (matches mockup hero KPI in both Light & Dark) */
 .kpiCardAmber {
   composes: kpiCard;
+  background: #a5a6f6;
+  border-color: #9192f2;
+  color: #18181b;
+}
+
+:global([data-theme="dark"]) .kpiCardAmber {
   background: #a5a6f6;
   border-color: #9192f2;
   color: #18181b;
@@ -81,6 +93,12 @@
   box-shadow: 0 2px 12px -4px rgba(24, 24, 27, 0.04);
 }
 
+:global([data-theme="dark"]) .panel {
+  background: #1a1a20;
+  border-color: #272730;
+  color: #f4f4f6;
+}
+
 /* Animated Progress Bar Fill */
 .progressTrack {
   height: 10px;
@@ -88,6 +106,10 @@
   border-radius: 999px;
   overflow: hidden;
   background: #f2f3f9;
+}
+
+:global([data-theme="dark"]) .progressTrack {
+  background: #272730;
 }
 
 .progressFill {
@@ -110,6 +132,12 @@
     transform 160ms ease,
     border-color 160ms ease,
     box-shadow 160ms ease;
+}
+
+:global([data-theme="dark"]) .quickActionCard {
+  background: #1a1a20;
+  border-color: #272730;
+  color: #f4f4f6;
 }
 
 .quickActionCard:hover {

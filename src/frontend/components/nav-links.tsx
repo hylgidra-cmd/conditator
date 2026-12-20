@@ -34,7 +34,7 @@ export function NavLinks({
               "font-ui relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] whitespace-nowrap transition-all duration-200",
               active
                 ? "bg-[#a5a6f6] font-extrabold text-[#18181b] shadow-xs"
-                : "text-[#71717a] hover:bg-white hover:text-[#18181b] font-semibold",
+                : "font-semibold text-[#71717a] hover:bg-white hover:text-[#18181b] dark:text-[#9898a6] dark:hover:bg-[#24242d] dark:hover:text-white",
               FOCUS_RING,
             )}
           >

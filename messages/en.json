@@ -52,7 +52,9 @@
     "navVacancies": "Vacancies",
     "navDiscover": "Discover",
     "studentBadge": "Student",
-    "employerBadge": "Employer"
+    "employerBadge": "Employer",
+    "themeDark": "Dark mode",
+    "themeLight": "Light mode"
   },
   "LocaleSwitcher": {
     "label": "Language",

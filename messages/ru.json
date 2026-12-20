@@ -52,7 +52,9 @@
     "navVacancies": "Вакансии",
     "navDiscover": "Обзор",
     "studentBadge": "Студент",
-    "employerBadge": "Работодатель"
+    "employerBadge": "Работодатель",
+    "themeDark": "Тёмная тема",
+    "themeLight": "Светлая тема"
   },
   "LocaleSwitcher": {
     "label": "Язык",

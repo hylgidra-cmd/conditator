@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
+import { Logo } from "@/frontend/components/ds/logo";
 import { ThemeToggle } from "@/frontend/components/theme-toggle";
 import { Link, usePathname } from "@/i18n/navigation";
 
@@ -157,13 +158,8 @@ export function AdminStudioShell({
         {/* Exact 7-item Flush Left Sidebar matching the mockup */}
         <aside className="flex shrink-0 flex-col justify-between border-b border-[#ECEEF5] bg-white px-4 py-4 lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:border-r lg:border-b-0 lg:px-4 lg:py-6 dark:border-[#272730] dark:bg-[#1A1A20]">
           <div className="space-y-6">
-            <Link href="/admin" className="flex items-center gap-2.5 px-2">
-              <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#F97316] text-sm font-black text-white shadow-xs">
-                C
-              </span>
-              <span className="text-base font-extrabold tracking-tight text-[#18181B] dark:text-white">
-                Candidator
-              </span>
+            <Link href="/admin" className="inline-flex items-center px-1">
+              <Logo name="Candidator" />
             </Link>
 
             <nav

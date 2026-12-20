@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import type { SkillTestLocale } from "@/backend/skill-tests/catalog";
+import { Logo } from "@/frontend/components/ds/logo";
 import { ThemeToggle } from "@/frontend/components/theme-toggle";
 import { Link, usePathname } from "@/i18n/navigation";
 
@@ -312,13 +313,8 @@ export function HrShell({
               <line x1="4" y1="18" x2="20" y2="18" />
             </svg>
           </button>
-          <Link href="/account" className="flex items-center gap-2">
-            <span className="inline-flex size-7 items-center justify-center rounded-lg bg-[#F97316] text-xs font-black text-white">
-              C
-            </span>
-            <span className="text-sm font-extrabold tracking-tight text-[#18181B] dark:text-white">
-              Candidator
-            </span>
+          <Link href="/account" className="inline-flex items-center">
+            <Logo name="Candidator" />
           </Link>
         </div>
 
@@ -348,13 +344,8 @@ export function HrShell({
           <div className="relative z-10 flex w-64 flex-col justify-between bg-white p-4 shadow-2xl dark:bg-[#1A1A20]">
             <div className="space-y-4">
               <div className="flex items-center justify-between px-1">
-                <Link href="/account" className="flex items-center gap-2.5" onClick={() => setMobileMenuOpen(false)}>
-                  <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#F97316] text-sm font-black text-white">
-                    C
-                  </span>
-                  <span className="text-base font-extrabold text-[#18181B] dark:text-white">
-                    Candidator
-                  </span>
+                <Link href="/account" className="inline-flex items-center" onClick={() => setMobileMenuOpen(false)}>
+                  <Logo name="Candidator" />
                 </Link>
                 <button
                   type="button"
@@ -384,14 +375,9 @@ export function HrShell({
           <div className="space-y-6">
             <Link
               href="/account"
-              className="flex items-center gap-2.5 px-2"
+              className="inline-flex items-center px-1"
             >
-              <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#F97316] text-sm font-black text-white shadow-xs">
-                C
-              </span>
-              <span className="text-base font-extrabold tracking-tight text-[#18181B] dark:text-white">
-                Candidator
-              </span>
+              <Logo name="Candidator" />
             </Link>
             {sidebarNav}
           </div>
